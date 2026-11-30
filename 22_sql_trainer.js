@@ -74,22 +74,26 @@
     function placeInd() {
       if (!navEl) return;
       const act = navEl.querySelector('.nav-tab.active');
-      const old = navEl.querySelector('.nav-ind');
-      if (old) old.remove();
       if (!act) return;
-      const ind = document.createElement('i');
-      ind.className = 'nav-ind';
+      let ind = navEl.querySelector('.nav-ind');
       const l = act.offsetLeft + act.offsetWidth * 0.28;
       const w = act.offsetWidth * 0.44;
-      ind.style.left = (prevInd ? prevInd.l : l) + 'px';
-      ind.style.width = (prevInd ? prevInd.w : w) + 'px';
-      navEl.appendChild(ind);
-      void ind.offsetWidth;
+      if (!ind) {
+        ind = document.createElement('i');
+        ind.className = 'nav-ind';
+        ind.style.left = (prevInd ? prevInd.l : l) + 'px';
+        ind.style.width = (prevInd ? prevInd.w : w) + 'px';
+        navEl.appendChild(ind);
+        void ind.offsetWidth;
+      }
       ind.style.left = l + 'px';
       ind.style.width = w + 'px';
       prevInd = { l, w };
     }
-    const navObs = new MutationObserver(() => placeInd());
+    const navObs = new MutationObserver((muts) => {
+      const hasRealTab = muts.some(m => Array.from(m.addedNodes).some(n => n.nodeType === 1 && !n.classList.contains('nav-ind')));
+      if (hasRealTab) requestAnimationFrame(placeInd);
+    });
     navObs.observe(navEl, { childList: true });
     const onResize = () => { prevInd = null; placeInd(); };
     window.addEventListener('resize', onResize);
