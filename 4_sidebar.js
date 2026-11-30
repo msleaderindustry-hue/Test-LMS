@@ -658,6 +658,15 @@ function _extends() {
     hint: 'От формулы к решению',
     Icon: ChartIcon,
     color: '#34d399'
+  }, {
+    id: 'sql',
+    label: 'Тренажёр SQL',
+    hint: 'Базы данных и ИИ-учитель',
+    Icon: ({ active }) => /*#__PURE__*/React.createElement("svg", { width: "18", height: "18", viewBox: "0 0 24 24", fill: "none" },
+      /*#__PURE__*/React.createElement("ellipse", { cx: "12", cy: "5.5", rx: "7.5", ry: "2.8", stroke: "currentColor", strokeWidth: "1.8" }),
+      /*#__PURE__*/React.createElement("path", { d: "M4.5 5.5v6c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-6M4.5 11.5v6c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-6", stroke: "currentColor", strokeWidth: "1.8" })
+    ),
+    color: '#38bdf8'
   }];
   const MENU_CSS = `
 .ulms-menu,.ulms-menu *{box-sizing:border-box}

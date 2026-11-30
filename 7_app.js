@@ -28,7 +28,7 @@ const {
 } = window;
 
 // Экраны, на которых показывается кнопка-бургер
-const LAUNCHER_VIEWS = ['word', 'assignments', 'menu', 'stats', 'typing', 'hotkeys', 'code', 'flashcards', 'excel', 'chess', 'admin'];
+const LAUNCHER_VIEWS = ['word', 'assignments', 'menu', 'stats', 'typing', 'hotkeys', 'code', 'flashcards', 'excel', 'sql', 'chess', 'admin'];
 
 // Позиция бургера и резерв места под него (48px кнопка + 8px отступ + 8px зазор)
 const LAUNCHER_TOP = 'max(8px, env(safe-area-inset-top))';
@@ -171,6 +171,45 @@ function LazyWordLab(props) {
 }
 
 // Excel загружается только при первом открытии раздела.
+
+// SQL LAB загружается по запросу при первом открытии раздела.
+let sqlModulePromise = null;
+function loadSqlModule() {
+  if (window.SqlTrainerLMS) return Promise.resolve(window.SqlTrainerLMS);
+  if (sqlModulePromise) return sqlModulePromise;
+  sqlModulePromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    let settled = false;
+    const finish = err => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (err) { sqlModulePromise = null; reject(err); }
+      else resolve(window.SqlTrainerLMS);
+    };
+    const timer = setTimeout(() => finish(new Error('Загрузка SQL LAB заняла слишком много времени.')), 60000);
+    script.src = new URL('22_sql_trainer.js?v=1', document.baseURI).href;
+    script.onload = () => finish(window.SqlTrainerLMS ? null : new Error('Не удалось запустить SQL LAB.'));
+    script.onerror = () => finish(new Error('Не удалось загрузить 22_sql_trainer.js.'));
+    document.head.appendChild(script);
+  });
+  return sqlModulePromise;
+}
+function LazySqlTrainer(props) {
+  const [Component, setComponent] = React.useState(() => window.SqlTrainerLMS || null);
+  const [error, setError] = React.useState(null);
+  React.useEffect(() => {
+    if (Component) return;
+    let alive = true;
+    loadSqlModule().then(c => { if (alive) setComponent(() => c); }).catch(e => { if (alive) setError(e.message || 'Ошибка загрузки SQL LAB'); });
+    return () => { alive = false; };
+  }, [Component]);
+  if (Component) return React.createElement(Component, props);
+  return React.createElement('div', {
+    className: 'lms-excel-loading theme-' + (props.theme === 'dark' ? 'dark' : 'light') + (error ? ' is-error' : '')
+  }, React.createElement('h2', null, error || 'Открываем SQL LAB…'));
+}
+
 let excelModulePromise = null;
 function loadExcelModule() {
   if (window.ExcelTrainerLMS) return Promise.resolve(window.ExcelTrainerLMS);
@@ -324,7 +363,7 @@ function App() {
   useEffect(() => {
     setAssignedTask(null);
   }, [window.auth?.currentUser?.uid]);
-  const DEFAULT_MODULES = ['word', 'assignments', 'chat', 'ai_chat', 'typing', 'hotkeys', 'code', 'flashcards', 'excel', 'chess', 'stats'];
+  const DEFAULT_MODULES = ['word', 'assignments', 'chat', 'ai_chat', 'typing', 'hotkeys', 'code', 'flashcards', 'excel', 'sql', 'chess', 'stats'];
   const [view, setView] = useState('loading');
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
   const [sets, setSets] = useState([]);
@@ -612,6 +651,7 @@ function App() {
       flashcards: 'flashcards',
       word: 'word',
       excel: 'excel',
+      sql: 'sql',
       chess: 'chess'
     };
     const requiredModule = viewModule[view];
@@ -702,6 +742,7 @@ function App() {
       code: 'code',
       word: 'word',
       excel: 'excel',
+      sql: 'sql',
       chess: 'chess',
       stats: 'stats',
       admin: 'admin'
@@ -1189,6 +1230,15 @@ function App() {
     }
   }, /*#__PURE__*/React.createElement(LazyExcelTrainer, {
     key: assignedTask?.id || 'practice',
+    theme: theme,
+    onBack: () => setView('menu')
+  })), appReady && view === 'sql' && allowedModules.includes('sql') && /*#__PURE__*/React.createElement(motion.div, {
+    key: "sql_view",
+    initial: { opacity: 0 },
+    animate: { opacity: 1 },
+    exit: { opacity: 0 },
+    style: { width: '100%', maxWidth: '1240px' }
+  }, /*#__PURE__*/React.createElement(LazySqlTrainer, {
     theme: theme,
     onBack: () => setView('menu')
   }))), appReady && allowedModules.includes('ai_chat') && window.AIChatWidget && /*#__PURE__*/React.createElement(AppAssistantHost, null)));
