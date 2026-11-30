@@ -188,7 +188,7 @@ function loadSqlModule() {
       else resolve(window.SqlTrainerLMS);
     };
     const timer = setTimeout(() => finish(new Error('Загрузка SQL LAB заняла слишком много времени.')), 60000);
-    script.src = new URL('22_sql_trainer.js?v=2', document.baseURI).href;
+    script.src = new URL('22_sql_trainer.js?v=3', document.baseURI).href;
     script.onload = () => finish(window.SqlTrainerLMS ? null : new Error('Не удалось запустить SQL LAB.'));
     script.onerror = () => finish(new Error('Не удалось загрузить 22_sql_trainer.js.'));
     document.head.appendChild(script);
@@ -198,16 +198,60 @@ function loadSqlModule() {
 function LazySqlTrainer(props) {
   const [Component, setComponent] = React.useState(() => window.SqlTrainerLMS || null);
   const [error, setError] = React.useState(null);
+  const [attempt, setAttempt] = React.useState(0);
   React.useEffect(() => {
     if (Component) return;
     let alive = true;
+    setError(null);
     loadSqlModule().then(c => { if (alive) setComponent(() => c); }).catch(e => { if (alive) setError(e.message || 'Ошибка загрузки SQL LAB'); });
     return () => { alive = false; };
-  }, [Component]);
+  }, [Component, attempt]);
   if (Component) return React.createElement(Component, props);
-  return React.createElement('div', {
-    className: 'lms-excel-loading theme-' + (props.theme === 'dark' ? 'dark' : 'light') + (error ? ' is-error' : '')
-  }, React.createElement('h2', null, error || 'Открываем SQL LAB…'));
+  const isLight = props && props.theme === 'light';
+  const loaderCss = `
+.lms-sql-loader-wrap{width:100%;min-height:62vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;box-sizing:border-box}
+.lms-sql-loader{position:relative;overflow:hidden;width:100%;max-width:420px;padding:38px 28px;border-radius:24px;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(145deg,rgba(15,25,46,.94),rgba(9,17,34,.96));border:1px solid rgba(56,189,248,.24);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 40px rgba(14,165,233,.12);color:#f0f6ff;animation:lms-sql-in .38s cubic-bezier(.22,1,.36,1) both}
+.lms-sql-loader::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#0ea5e9,#38bdf8,#6366f1,#0ea5e9);background-size:220% 100%;animation:lms-sql-beam 4s linear infinite}
+.lms-sql-loader.theme-light{background:linear-gradient(145deg,#ffffff,#f1f7fe);border-color:rgba(2,132,199,.22);box-shadow:0 18px 48px rgba(12,23,42,.10);color:#0c172a}
+.lms-sql-orb{position:relative;width:76px;height:76px;border-radius:22px;display:grid;place-items:center;margin-bottom:22px;background:linear-gradient(145deg,rgba(14,165,233,.20),rgba(37,99,235,.22));border:1px solid rgba(56,189,248,.38);color:#38bdf8;box-shadow:0 10px 28px rgba(14,165,233,.24)}
+.lms-sql-orb::after{content:'';position:absolute;inset:-6px;border-radius:26px;border:2px solid rgba(56,189,248,.14);border-top-color:#38bdf8;border-right-color:#6366f1;animation:lms-sql-spin 1.15s linear infinite}
+.lms-sql-loader.is-error .lms-sql-orb::after{animation:none;border-color:rgba(239,68,68,.45)}
+.lms-sql-kicker{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#38bdf8;margin:0 0 8px}
+.lms-sql-loader.theme-light .lms-sql-kicker{color:#0284c7}
+.lms-sql-loader h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em}
+.lms-sql-loader p{margin:10px 0 22px;font-size:13px;line-height:1.5;color:#8fa6c9;max-width:310px}
+.lms-sql-loader.theme-light p{color:#475c7a}
+.lms-sql-bar{width:180px;height:4px;border-radius:99px;background:rgba(56,189,248,.16);overflow:hidden}
+.lms-sql-bar span{display:block;width:48%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#0ea5e9,#38bdf8,#6366f1);animation:lms-sql-slide 1.35s ease-in-out infinite}
+.lms-sql-acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;justify-content:center}
+.lms-sql-acts button{height:38px;padding:0 16px;border-radius:12px;border:1px solid rgba(56,189,248,.32);background:rgba(14,165,233,.14);color:inherit;font:700 13px/1 inherit;cursor:pointer}
+.lms-sql-acts button.pri{background:linear-gradient(135deg,#0ea5e9,#2563eb);border-color:transparent;color:#fff}
+@keyframes lms-sql-spin{to{transform:rotate(360deg)}}
+@keyframes lms-sql-slide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@keyframes lms-sql-beam{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+@keyframes lms-sql-in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+`;
+  return React.createElement('div', { className: 'lms-sql-loader-wrap' },
+    React.createElement('style', null, loaderCss),
+    React.createElement('div', {
+      className: 'lms-sql-loader ' + (isLight ? 'theme-light' : 'theme-dark') + (error ? ' is-error' : '')
+    },
+      React.createElement('div', { className: 'lms-sql-orb' },
+        React.createElement('svg', { width: '30', height: '30', viewBox: '0 0 24 24', fill: 'none' },
+          React.createElement('polygon', { points: '12,2.5 21,7.5 12,12.5 3,7.5', stroke: 'currentColor', strokeWidth: '1.9', fill: 'rgba(56,189,248,.16)', strokeLinejoin: 'round' }),
+          React.createElement('path', { d: 'M3 12.2L12 17.2L21 12.2M3 16.6L12 21.6L21 16.6', stroke: 'currentColor', strokeWidth: '1.9', strokeLinecap: 'round', strokeLinejoin: 'round' })
+        )
+      ),
+      React.createElement('div', { className: 'lms-sql-kicker' }, 'SQL LAB • ПРАКТИКА'),
+      React.createElement('h2', null, error ? 'Не удалось загрузить' : 'Открываем SQL LAB'),
+      React.createElement('p', null, error || 'Подготавливаем таблицы, SQL-движок и ИИ-учителя…'),
+      !error && React.createElement('div', { className: 'lms-sql-bar' }, React.createElement('span')),
+      error && React.createElement('div', { className: 'lms-sql-acts' },
+        React.createElement('button', { type: 'button', className: 'pri', onClick: () => setAttempt(a => a + 1) }, 'Повторить'),
+        props && props.onBack && React.createElement('button', { type: 'button', onClick: props.onBack }, 'Назад')
+      )
+    )
+  );
 }
 
 let excelModulePromise = null;
