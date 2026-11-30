@@ -320,6 +320,11 @@ function _extends() {
     label: 'Excel',
     color: '#10b981'
   }, {
+    id: 'sql',
+    icon: 'code',
+    label: 'SQL Lab',
+    color: '#38bdf8'
+  }, {
     id: 'chess',
     icon: 'chess',
     label: 'Шахматы',
@@ -422,6 +427,10 @@ function _extends() {
     id: 'excel',
     label: 'Excel',
     icon: 'barChart'
+  }, {
+    id: 'sql',
+    label: 'SQL Lab',
+    icon: 'code'
   }];
   const KEY_LABELS = {
     level: 'Уровень',
@@ -612,6 +621,7 @@ function _extends() {
     code: 'VS School',
     word: 'Word Lab',
     excel: 'Excel',
+    sql: 'SQL Lab',
     chess: 'Шахматы',
     chat: 'Чат',
     ai_chat: 'ИИ-ассистент',
@@ -652,6 +662,7 @@ function _extends() {
     const names = SUBJECTS.filter(s => chosen.includes(s.id)).map(s => s.label);
     const activity = await loadActivity(user);
     const excel = user.excelProgress || {},
+      sql = user.sqlProgress || {},
       typing = user.typingProgress || {},
       hotkeys = user.hotkeyProgress || {};
     const avg = average(user);
@@ -673,7 +684,7 @@ function _extends() {
       rows: [['Настройка', 'Значение'], ...AVAILABLE_MODULES.map(module => [`Модуль · ${module.label}`, modulesOf(user).includes(module.id) ? 'Открыт' : 'Закрыт']), ['Подсказки Excel', user.excelHintsEnabled !== false ? 'Включены' : 'Отключены'], ['Подсказки горячих клавиш', user.hotkeyHintsEnabled !== false ? 'Включены' : 'Отключены'], ['Контакты чата', mode === 'all' ? 'Все пользователи' : mode === 'teachers' ? 'Только преподаватели' : 'Только выбранные'], ['Разрешённые контакты', mode === 'selected' ? allowedNames.join(', ') || 'Никто' : 'Определяются режимом']]
     }, {
       name: 'Сводка статистики',
-      rows: [['Показатель', 'Значение'], ['Тесты · попыток', array(user.testHistory).length], ['Тесты · средний результат', avg === null ? 'Нет данных' : `${avg}%`], ['Тесты · назначено', testsOf(user).length], ['Excel · уровень', number(excel.level, 1)], ['Excel · XP', number(excel.xp)], ['Excel · пройдено', Array.isArray(excel.completedLessons) ? excel.completedLessons.length : number(excel.completedLessons)], ['Excel · серия', number(excel.streak)], ['Печать · лучшая скорость WPM', number(typing.maxWpm)], ['Печать · лучшее комбо', number(typing.maxCombo)], ['Печать · тренировок', number(typing.testsCompleted)], ['Горячие клавиши · очков', number(hotkeys.totalScore)], ['Горячие клавиши · лучший результат', number(hotkeys.maxScore)], ['Горячие клавиши · сессий', number(hotkeys.sessionsPlayed)], ['Событий активности в отчёте', activity.length]]
+      rows: [['Показатель', 'Значение'], ['Тесты · попыток', array(user.testHistory).length], ['Тесты · средний результат', avg === null ? 'Нет данных' : `${avg}%`], ['Тесты · назначено', testsOf(user).length], ['Excel · уровень', number(excel.level, 1)], ['Excel · XP', number(excel.xp)], ['Excel · пройдено', Array.isArray(excel.completedLessons) ? excel.completedLessons.length : number(excel.completedLessons)], ['Excel · серия', number(excel.streak)], ['SQL · пройдено уроков', Array.isArray(sql.solved) ? sql.solved.length : 0], ['SQL · XP', number(sql.xp)], ['SQL · лучший экзамен', `${number(sql.bestExam)}%`], ['Печать · лучшая скорость WPM', number(typing.maxWpm)], ['Печать · лучшее комбо', number(typing.maxCombo)], ['Печать · тренировок', number(typing.testsCompleted)], ['Горячие клавиши · очков', number(hotkeys.totalScore)], ['Горячие клавиши · лучший результат', number(hotkeys.maxScore)], ['Горячие клавиши · сессий', number(hotkeys.sessionsPlayed)], ['Событий активности в отчёте', activity.length]]
     }, activitySheet(activity)];
     if (chosen.includes('tests')) sheets.push(tableSheet('Тесты · история', user.testHistory), tableSheet('Тесты · назначенные', testsOf(user).map(t => ({
       id: String(t.id),
@@ -683,6 +694,7 @@ function _extends() {
     if (chosen.includes('hotkeys')) sheets.push(...objectSheets('Горячие клавиши', user.hotkeyProgress));
     if (chosen.includes('typing')) sheets.push(...objectSheets('Печать', user.typingProgress));
     if (chosen.includes('excel')) sheets.push(...objectSheets('Excel', user.excelProgress));
+    if (chosen.includes('sql')) sheets.push(...objectSheets('SQL Lab', user.sqlProgress));
     const url = URL.createObjectURL(buildXlsx(sheets)),
       link = document.createElement('a');
     const who = nameOf(user).split('@')[0].replace(/[^\p{L}\p{N}_-]+/gu, '_').slice(0, 40) || 'user';
@@ -1492,7 +1504,7 @@ function _extends() {
       selected: 'выбранные'
     }[patch.chatContactMode] || 'изменены'}`);
     if ('chatAllowedUsers' in patch) out.push(`Выбранных контактов: ${array(patch.chatAllowedUsers).length}`);
-    [['testHistory', 'Тесты'], ['excelProgress', 'Excel'], ['typingProgress', 'Печать'], ['hotkeyProgress', 'Хоткеи']].forEach(([key, label]) => {
+    [['testHistory', 'Тесты'], ['excelProgress', 'Excel'], ['sqlProgress', 'SQL Lab'], ['typingProgress', 'Печать'], ['hotkeyProgress', 'Хоткеи']].forEach(([key, label]) => {
       if (key in patch) out.push(`${label}: статистика сброшена`);
     });
     return out.slice(0, 20);
@@ -1523,11 +1535,13 @@ function _extends() {
       tests: `${array(user.testHistory).length} попыток`,
       hotkeys: `${number((user.hotkeyProgress || {}).sessionsPlayed)} сессий`,
       typing: `${number((user.typingProgress || {}).testsCompleted)} тренировок`,
-      excel: `${number((user.excelProgress || {}).level, 1)} уровень · ${number((user.excelProgress || {}).xp)} XP`
+      excel: `${number((user.excelProgress || {}).level, 1)} уровень · ${number((user.excelProgress || {}).xp)} XP`,
+      sql: `${array((user.sqlProgress || {}).solved).length} уроков · ${number((user.sqlProgress || {}).xp)} XP · экзамен ${number((user.sqlProgress || {}).bestExam)}%`
     };
     const tests = testsOf(user),
       avg = average(user);
     const excel = user.excelProgress || {},
+      sql = user.sqlProgress || {},
       typing = user.typingProgress || {},
       hotkeys = user.hotkeyProgress || {};
     const contactMode = chatModeOf(user),
@@ -1711,6 +1725,13 @@ function _extends() {
       name: "barChart",
       size: 16
     }), "Excel"), /*#__PURE__*/React.createElement("strong", null, number(excel.level, 1), /*#__PURE__*/React.createElement("small", null, "\u0443\u0440\u043E\u0432\u0435\u043D\u044C")), /*#__PURE__*/React.createElement("p", null, number(excel.xp), " XP \xB7 ", Array.isArray(excel.completedLessons) ? excel.completedLessons.length : number(excel.completedLessons), " \u0437\u0430\u0434\u0430\u043D\u0438\u0439"), /*#__PURE__*/React.createElement("p", null, "\u0421\u0435\u0440\u0438\u044F: ", number(excel.streak))), /*#__PURE__*/React.createElement("div", {
+      className: "adm-stat"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "adm-stat-title"
+    }, /*#__PURE__*/React.createElement(AdminIcon, {
+      name: "code",
+      size: 16
+    }), "SQL Lab"), /*#__PURE__*/React.createElement("strong", null, array(sql.solved).length, /*#__PURE__*/React.createElement("small", null, "уроков")), /*#__PURE__*/React.createElement("p", null, number(sql.xp), " XP · ИИ-уроков: ", array(sql.customLessons).length), /*#__PURE__*/React.createElement("p", null, "Лучший экзамен: ", number(sql.bestExam), "%")), /*#__PURE__*/React.createElement("div", {
       className: "adm-stat"
     }, /*#__PURE__*/React.createElement("div", {
       className: "adm-stat-title"
@@ -3949,6 +3970,12 @@ function _extends() {
             xp: 0,
             completedLessons: 0,
             streak: 0
+          };
+          if (job.parts.includes('sql')) patch.sqlProgress = {
+            solved: [],
+            xp: 0,
+            bestExam: 0,
+            customLessons: []
           };
           if (job.parts.includes('typing')) patch.typingProgress = {
             maxWpm: 0,
