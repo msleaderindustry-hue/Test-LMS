@@ -1539,7 +1539,7 @@ function mountSqlLab(rootEl) {
         <p class="sql-hero-sub">Связанные таблицы, визуальный пайплайн запроса, экзамены на время и бесконечные задачи от ИИ-учителя.</p>
         <div class="hero-actions">
           <button type="button" class="btn primary glow" id="startNextBtn">${ic('play', 14)}<span>${saved.solved.length ? 'Продолжить: Урок ' + next.id : 'Начать с Урока 1'}</span></button>
-          <button type="button" class="btn good" id="openIntroHeroBtn">${ic('bulb', 15)}<span>С нуля: азы БД</span></button>
+          <button type="button" class="btn good" id="openIntroHeroBtn">${ic('bulb', 15)}<span>С нуля: Базы БД</span></button>
           <button type="button" class="btn soft" id="openAiTeacherBtn">${ic('sparkle', 15)}<span>Урок с ИИ</span></button>
           <button type="button" class="btn" id="openExamQuickBtn">${ic('timer', 15)}<span>Спринт-экзамен</span></button>
         </div>
