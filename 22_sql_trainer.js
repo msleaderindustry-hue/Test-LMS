@@ -68,7 +68,7 @@ const SQL_LAB_CSS = String.raw`
 :root{color:var(--text);font-family:'Montserrat',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;width:100%;position:relative}
 *,*::before,*::after{box-sizing:border-box}
 button,input,textarea,select{font-family:inherit;-webkit-tap-highlight-color:transparent}
-button{cursor:pointer;touch-action:manipulation}
+button{appearance:none;-webkit-appearance:none;margin:0;padding:0;height:auto;min-height:0;min-width:0;max-width:none;background:none;border:0;box-shadow:none;letter-spacing:normal;text-transform:none;line-height:normal;cursor:pointer;touch-action:manipulation}
 button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 svg{display:block;flex-shrink:0}
 ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:99px}::-webkit-scrollbar-track{background:transparent}
@@ -231,7 +231,7 @@ svg{display:block;flex-shrink:0}
 .lesson-grid.no-line{padding-left:0}
 .lesson-grid::before{content:"";position:absolute;left:10px;top:20px;bottom:20px;width:2px;background:linear-gradient(180deg,#0ea5e9,#38bdf8 50%,#10b981);opacity:.42;border-radius:99px;pointer-events:none}
 .lesson-grid.no-line::before,.lesson-grid.no-line .lesson-btn::before{display:none}
-.lesson-btn{width:100%;text-align:left;display:grid;grid-template-columns:32px minmax(0,1fr) 82px;align-items:center;gap:12px;padding:11px 13px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);transition:transform .25s var(--ease),border-color .2s,background .2s;position:relative;overflow:hidden}
+.lesson-btn{width:100%;height:auto;flex-shrink:0;text-align:left;display:grid;grid-template-columns:32px minmax(0,1fr) 82px;align-items:center;gap:12px;padding:11px 13px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);transition:transform .25s var(--ease),border-color .2s,background .2s;position:relative;overflow:hidden}
 .lesson-btn::before{content:"";position:absolute;left:-12px;top:50%;width:12px;height:2px;background:linear-gradient(90deg,rgba(14,165,233,.55),var(--border-2));transform:translateY(-50%)}
 .lesson-btn.solved::before{background:linear-gradient(90deg,#10b981,rgba(16,185,129,.75))}
 .lesson-btn::after{content:"";position:absolute;top:0;left:0;width:36%;height:100%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(56,189,248,.12),transparent);transform:translateX(-120%) skewX(-20deg)}
@@ -355,7 +355,7 @@ code{font-family:'JetBrains Mono',monospace}
 .schema-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--card-shadow)}
 .schema-col-list{display:flex;flex-direction:column;gap:6px}
 .schema-col-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;border-radius:11px;background:var(--surface-2);border:1px solid var(--border);color:var(--text)}
-button.schema-col-row{width:100%;text-align:left;transition:border-color .15s}button.schema-col-row:hover{border-color:var(--accent-ring)}
+button.schema-col-row{display:flex;align-items:center;justify-content:space-between;width:100%;height:auto;flex-shrink:0;text-align:left;transition:border-color .15s}button.schema-col-row:hover{border-color:var(--accent-ring)}
 .schema-col-row code{font-size:12px;font-weight:700}.schema-col-row small{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted);font-weight:700}
 .pk-tag,.fk-tag{display:inline-block;padding:1px 6px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:800;margin-left:4px}
 .pk-tag{background:var(--amber-soft);color:var(--amber-bright)}.fk-tag{background:var(--cyan-soft);color:var(--cyan-bright)}
@@ -369,9 +369,10 @@ button.schema-col-row{width:100%;text-align:left;transition:border-color .15s}bu
 .cheat-code{padding:11px 13px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
 .sb-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:16px;align-items:start}
 .hist-list{display:flex;flex-direction:column;gap:8px;max-height:460px;overflow:auto}
-.hist-item{width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.45;word-break:break-word;transition:border-color .15s,background .15s}
+.hist-item{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;width:100%;height:auto;min-height:0;flex-shrink:0;text-align:left;padding:11px 13px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.48;white-space:normal;overflow-wrap:anywhere;word-break:break-word;overflow:hidden;transition:border-color .15s,background .15s}
 .hist-item:hover{border-color:var(--accent-ring);background:var(--surface-hover)}
-.hist-item small{display:block;margin-top:5px;font-family:'Montserrat',sans-serif;font-size:10.5px;color:var(--muted)}
+.hist-sql{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;width:100%}
+.hist-item small{display:block;width:100%;margin:0;padding-top:4px;border-top:1px solid var(--border);font-family:'Montserrat',sans-serif;font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap}
 
 .ai-studio-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px;align-items:start}
 .ai-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
@@ -1789,7 +1790,7 @@ function mountSqlLab(rootEl) {
     appEl.querySelectorAll('#sbTblTabs [data-sbt]').forEach(b => { b.onclick = () => { sbRefTable = b.dataset.sbt; renderSandbox(); }; });
     appEl.querySelectorAll('#sbRefCols [data-ins]').forEach(b => { b.onclick = () => insertIntoTa($('sbTa'), b.dataset.ins, v => { sandboxSql = v; }); });
     $('sbQuickSelectBtn').onclick = () => exec('SELECT * FROM ' + sbRefTable + ';');
-    const hl = $('sbHistList'); (saved.history || []).forEach(h => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hist-item'; b.innerHTML = esc(h.sql) + '<small>' + h.rows + ' строк · ' + new Date(h.at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) + '</small>'; b.onclick = () => exec(h.sql); hl.appendChild(b); });
+    const hl = $('sbHistList'); (saved.history || []).forEach(h => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hist-item'; b.innerHTML = '<span class="hist-sql">' + esc(h.sql) + '</span><small>' + h.rows + ' строк · ' + new Date(h.at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) + '</small>'; b.onclick = () => exec(h.sql); hl.appendChild(b); });
   }
 
   /* ---------- ИИ-УЧИТЕЛЬ ---------- */
