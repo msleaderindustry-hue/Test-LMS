@@ -1800,7 +1800,7 @@ function _extends() {
       size: 18
     }), /*#__PURE__*/React.createElement("span", {
       className: "adm-module-name"
-    }, "\u0412\u0441\u0435 \u0440\u0430\u0437\u0434\u0435\u043B\u044B", /*#__PURE__*/React.createElement("small", null, "\u0422\u0435\u0441\u0442\u044B, \u0445\u043E\u0442\u043A\u0435\u0438, \u043F\u0435\u0447\u0430\u0442\u044C \u0438 Excel")), /*#__PURE__*/React.createElement("span", {
+    }, "\u0412\u0441\u0435 \u0440\u0430\u0437\u0434\u0435\u043B\u044B", /*#__PURE__*/React.createElement("small", null, "\u0422\u0435\u0441\u0442\u044B, \u0445\u043E\u0442\u043A\u0435\u0438, \u043F\u0435\u0447\u0430\u0442\u044C, Excel \u0438 SQL Lab")), /*#__PURE__*/React.createElement("span", {
       className: "adm-check"
     }, /*#__PURE__*/React.createElement(AdminIcon, {
       name: "check",
@@ -3975,7 +3975,12 @@ function _extends() {
             solved: [],
             xp: 0,
             bestExam: 0,
-            customLessons: []
+            introDone: false,
+            attempts: {},
+            streak: { count: 0, last: '' },
+            customLessons: [],
+            resetAt: Date.now(),
+            updatedAt: Date.now()
           };
           if (job.parts.includes('typing')) patch.typingProgress = {
             maxWpm: 0,

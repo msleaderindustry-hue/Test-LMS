@@ -13,7 +13,7 @@ function esc(s) {
 }
 /* Разрешает только безопасные теги <code>, <b>, <i>, <br> — защита от XSS из ответов ИИ */
 function safeHtml(s) {
-  return esc(s).replace(/&lt;(\/?)(code|b|i|br)\s*&gt;/gi, '<$1$2>');
+  return esc(s).replace(/&lt;(\/?)(code|b|i|br|pre)\s*&gt;/gi, '<$1$2>');
 }
 function lev(a, b) {
   const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
@@ -385,6 +385,7 @@ button.schema-col-row{display:flex;align-items:center;justify-content:space-betw
 .ai-loading-bar i{display:block;height:100%;background:linear-gradient(90deg,transparent,#0ea5e9,#38bdf8,#10b981,transparent);background-size:200% 100%;animation:slScan 1.1s linear infinite}
 .ai-chat-log{display:flex;flex-direction:column;gap:10px;max-height:360px;overflow:auto;padding:12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:12px}
 .ai-msg{padding:11px 14px;border-radius:14px;font-size:13px;line-height:1.55;max-width:92%}
+.ai-msg pre{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border-2);font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:var(--accent-2);overflow-x:auto;white-space:pre-wrap}
 .ai-msg.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);animation:slMsgL .4s var(--ease)}
 .ai-msg.user{align-self:flex-end;background:linear-gradient(135deg,rgba(14,165,233,.24),rgba(37,99,235,.18));border:1px solid rgba(14,165,233,.38);animation:slMsgR .35s var(--ease)}
 .ai-dots{display:inline-flex;gap:5px;padding:12px 15px;border-radius:14px;background:var(--surface);border:1px solid var(--border);align-self:flex-start}
@@ -432,7 +433,7 @@ button.schema-col-row{display:flex;align-items:center;justify-content:space-betw
 .mini-demo-tbl td{padding:8px 10px;border-top:1px solid var(--border);background:var(--surface-2)}
 .mini-demo-tbl tr.hl td{background:rgba(16,185,129,.12);color:var(--green-bright);font-weight:700}
 
-.xp-burst{position:fixed;top:78px;left:50%;z-index:1000;padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-size:13px;font-weight:800;box-shadow:0 10px 30px rgba(16,185,129,.45);pointer-events:none;animation:slToast 2.2s var(--ease) forwards;max-width:90vw;text-align:center}
+.ai-code-block{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border-2);font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:var(--accent-2);overflow-x:auto;white-space:pre}
 .sl-confetti{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden}
 .sl-confetti i{position:absolute;top:0;width:8px;height:12px;border-radius:2px;animation:slConf var(--t) ease-in forwards;animation-delay:var(--d)}
 .lms-modal-backdrop{position:fixed;inset:0;z-index:1001;background:rgba(4,8,18,.68);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
@@ -1226,8 +1227,9 @@ function mountSqlLab(rootEl) {
   const appEl = $('sqlLabApp'), navEl = $('sqlLabNav');
 
   /* ---------- состояние и сохранение ---------- */
-  let saved = { solved: [], xp: 0, history: [], customLessons: [], aiChat: [], bestExam: 0, introDone: false, attempts: {}, streak: { count: 0, last: '' }, resetAt: 0 };
-  try { const raw = localStorage.getItem(STORE_KEY); if (raw) saved = Object.assign(saved, JSON.parse(raw)); } catch (_) {}
+  let saved = { solved: [], xp: 0, customLessons: [], bestExam: 0, introDone: false, attempts: {}, streak: { count: 0, last: '' }, resetAt: 0 };
+  try { const raw = localStorage.getItem(STORE_KEY); if (raw) { const p = JSON.parse(raw); delete p.aiChat; delete p.history; saved = Object.assign(saved, p); } } catch (_) {}
+  let sessionHistory = [], sessionAiChat = [];
   if (!Array.isArray(saved.solved)) saved.solved = [];
   if (!saved.attempts || typeof saved.attempts !== 'object') saved.attempts = {};
   if (!saved.streak || typeof saved.streak !== 'object') saved.streak = { count: 0, last: '' };
@@ -1253,7 +1255,17 @@ function mountSqlLab(rootEl) {
         const sp = doc.exists && doc.data() && doc.data().sqlProgress; if (!sp) { cloudPush(); return; }
         const cr = sp.resetAt || 0, lr = saved.resetAt || 0;
         if (cr > lr) {
-          saved.solved = sp.solved || []; saved.xp = sp.xp || 0; saved.bestExam = sp.bestExam || 0; saved.attempts = sp.attempts || {}; saved.streak = sp.streak || { count: 0, last: '' }; saved.introDone = !!sp.introDone; saved.resetAt = cr;
+          saved.solved = Array.isArray(sp.solved) ? sp.solved : [];
+          saved.xp = Number(sp.xp || 0);
+          saved.bestExam = Number(sp.bestExam || 0);
+          saved.attempts = sp.attempts || {};
+          saved.streak = sp.streak || { count: 0, last: '' };
+          saved.introDone = !!sp.introDone;
+          saved.customLessons = Array.isArray(sp.customLessons) ? sp.customLessons : [];
+          saved.resetAt = cr;
+          try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (_) {}
+          if (view !== 'exam' || !examState || examState.phase !== 'active') render();
+          return;
         } else if (cr === lr) {
           saved.solved = Array.from(new Set([].concat(saved.solved, sp.solved || [])));
           saved.xp = Math.max(saved.xp || 0, sp.xp || 0); saved.bestExam = Math.max(saved.bestExam || 0, sp.bestExam || 0);
@@ -1301,8 +1313,22 @@ function mountSqlLab(rootEl) {
 
   function scrollTop() { try { rootEl.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' }); } catch (_) {} }
   function toast(txt) {
-    const el = document.createElement('div'); el.className = 'xp-burst'; el.setAttribute('role', 'status'); el.textContent = txt;
-    rootEl.appendChild(el); later(() => el.remove(), 2300);
+    let host = document.getElementById('slCenterToastHost');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'slCenterToastHost';
+      host.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;pointer-events:none;padding:16px;';
+      document.body.appendChild(host);
+    }
+    host.innerHTML = '';
+    const el = document.createElement('div');
+    el.setAttribute('role', 'status');
+    el.style.cssText = 'display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:18px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font:800 15px/1.35 Montserrat,system-ui,sans-serif;box-shadow:0 20px 50px rgba(16,185,129,.45),0 0 0 1px rgba(255,255,255,.22);text-align:center;max-width:90vw;opacity:0;transform:scale(.86) translateY(8px);transition:opacity .26s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1);';
+    el.innerHTML = ic('check', 18) + '<span>' + esc(txt) + '</span>';
+    host.appendChild(el);
+    requestAnimationFrame(() => { el.style.opacity = '1'; el.style.transform = 'scale(1) translateY(0)'; });
+    later(() => { el.style.opacity = '0'; el.style.transform = 'scale(.94) translateY(-10px)'; }, 1850);
+    later(() => { if (el.parentNode === host) el.remove(); }, 2250);
   }
   function celebrate() {
     try { if (typeof window.confetti === 'function') { window.confetti({ particleCount: 60, spread: 75, origin: { y: 0.35 }, colors: ['#0ea5e9', '#34d399', '#38bdf8', '#fbbf24'] }); return; } } catch (_) {}
@@ -1747,7 +1773,7 @@ function mountSqlLab(rootEl) {
     try {
       sandboxRes = runSQL(sandboxSql, { db: sandboxDb });
       const sql = sandboxSql.trim();
-      saved.history = [{ sql, rows: sandboxRes.rows.length, at: Date.now() }].concat((saved.history || []).filter(h => h.sql !== sql)).slice(0, 12);
+      sessionHistory = [{ sql, rows: sandboxRes.rows.length, at: Date.now() }].concat((sessionHistory || []).filter(h => h.sql !== sql)).slice(0, 12);
       persist();
     } catch (e) { sandboxErr = e.message; }
   }
@@ -1776,8 +1802,8 @@ function mountSqlLab(rootEl) {
         <div class="seg-tabs" style="margin-bottom:10px;width:100%;display:grid;grid-template-columns:repeat(3,1fr)" id="sbTblTabs">${Object.keys(sandboxDb).map(k => '<button type="button" class="seg-tab ' + (sbRefTable === k ? 'active' : '') + '" data-sbt="' + k + '">' + k + '</button>').join('')}</div>
         <div class="schema-col-list" id="sbRefCols">${tb.cols.map(c => '<button type="button" class="schema-col-row" data-ins="' + esc(c.name) + '"><div><code>' + esc(c.name) + '</code> ' + (c.key === 'PK' ? '<span class="pk-tag">PK</span>' : c.key === 'FK' ? '<span class="fk-tag">FK</span>' : '') + '<div style="font-size:10px;color:var(--muted);margin-top:1px">' + esc(c.desc) + '</div></div><small>' + esc(c.type) + '</small></button>').join('')}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px"><span class="card-sub">Строк сейчас: <b>${tb.rows.length}</b></span><button type="button" class="btn sm soft" id="sbQuickSelectBtn">${ic('play', 12)}<span>Показать всю таблицу</span></button></div></article>
-      <article class="card"><div class="card-head"><span class="card-title">${ic('refresh', 15)}<span>История запросов</span></span>${(saved.history || []).length ? '<button type="button" class="btn sm" id="sbClearHist">Очистить</button>' : ''}</div>
-        <div class="hist-list" id="sbHistList">${!(saved.history || []).length ? '<div class="card-sub">Выполненные запросы появятся здесь.</div>' : ''}</div></article>
+      <article class="card"><div class="card-head"><span class="card-title">${ic('refresh', 15)}<span>История запросов</span></span>${(sessionHistory || []).length ? '<button type="button" class="btn sm" id="sbClearHist">Очистить</button>' : ''}</div>
+        <div class="hist-list" id="sbHistList">${!(sessionHistory || []).length ? '<div class="card-sub">Выполненные запросы появятся здесь.</div>' : ''}</div></article>
     </aside></div>`;
     $('sbEditorHost').innerHTML = editorHtml('sb', sandboxSql, 'SELECT * FROM students;', 'Выполнить');
     fillKeywords('sb', kw => insertIntoTa($('sbTa'), kw));
@@ -1786,11 +1812,11 @@ function mountSqlLab(rootEl) {
     const pre = $('sbPresets'); SANDBOX_PRESETS.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.className = 'kw-btn col'; b.textContent = p.label; b.onclick = () => exec(p.sql); pre.appendChild(b); });
     $('sbResetDbBtn').onclick = () => { sandboxDb = cloneDb(); sandboxRes = null; sandboxErr = ''; toast('База данных восстановлена'); renderSandbox(); };
     const csv = $('sbCsv'); if (csv) csv.onclick = () => exportCsv(sandboxRes);
-    const ch = $('sbClearHist'); if (ch) ch.onclick = () => { saved.history = []; persist(); renderSandbox(); };
+    const ch = $('sbClearHist'); if (ch) ch.onclick = () => { sessionHistory = []; persist(); renderSandbox(); };
     appEl.querySelectorAll('#sbTblTabs [data-sbt]').forEach(b => { b.onclick = () => { sbRefTable = b.dataset.sbt; renderSandbox(); }; });
     appEl.querySelectorAll('#sbRefCols [data-ins]').forEach(b => { b.onclick = () => insertIntoTa($('sbTa'), b.dataset.ins, v => { sandboxSql = v; }); });
     $('sbQuickSelectBtn').onclick = () => exec('SELECT * FROM ' + sbRefTable + ';');
-    const hl = $('sbHistList'); (saved.history || []).forEach(h => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hist-item'; b.innerHTML = '<span class="hist-sql">' + esc(h.sql) + '</span><small>' + h.rows + ' строк · ' + new Date(h.at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) + '</small>'; b.onclick = () => exec(h.sql); hl.appendChild(b); });
+    const hl = $('sbHistList'); (sessionHistory || []).forEach(h => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hist-item'; b.innerHTML = '<span class="hist-sql">' + esc(h.sql) + '</span><small>' + h.rows + ' строк · ' + new Date(h.at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) + '</small>'; b.onclick = () => exec(h.sql); hl.appendChild(b); });
   }
 
   /* ---------- ИИ-УЧИТЕЛЬ ---------- */
@@ -1849,7 +1875,7 @@ function mountSqlLab(rootEl) {
   }
   const GREETING = 'Привет! Я твой ИИ-учитель SQL. Могу объяснить тему простыми словами, разобрать ошибку или создать бесконечное число новых уроков под твой уровень. О чём спросим?';
   function chatHtml() {
-    const chat = saved.aiChat && saved.aiChat.length ? saved.aiChat : [{ role: 'bot', text: GREETING }];
+    const chat = sessionAiChat && sessionAiChat.length ? sessionAiChat : [{ role: 'bot', text: GREETING }];
     return chat.map(m => '<div class="ai-msg ' + (m.role === 'bot' ? 'bot' : 'user') + '">' + (m.role === 'bot' ? safeHtml(m.text) : esc(m.text)) + '</div>').join('');
   }
   function renderAi() {
@@ -1868,7 +1894,7 @@ function mountSqlLab(rootEl) {
         <div class="lesson-grid no-line" id="aiSavedList">${!custom.length ? '<div class="empty-box" style="padding:18px">Нажми «Создать урок и открыть» — здесь сохранятся все сгенерированные уроки.</div>' : ''}</div></article>
     </div><div class="ws-col">
       <article class="card top-bar">${artOf('waves')}
-        <div class="card-head"><div><span class="card-title">${ic('award', 16)}<span>Чат с ИИ-учителем SQL</span></span><div class="card-sub" style="margin-top:3px">Задай любой вопрос по SQL или попроси разобрать запрос.</div></div></div>
+        <div class="card-head"><div><span class="card-title">${ic('award', 16)}<span>Чат с ИИ-учителем SQL</span></span><div class="card-sub" style="margin-top:3px">История очищается автоматически после сессии.</div></div>${sessionAiChat.length ? '<button type="button" class="btn sm" id="clearAiChatBtn">' + ic('trash', 13) + '<span>Очистить</span></button>' : ''}</div>
         <div class="kw-bar" id="aiQuickPrompts"></div>
         <div class="ai-chat-log" id="aiChatLog" aria-live="polite">${chatHtml()}</div>
         <div class="ai-chat-bar"><input type="text" class="ai-input" id="aiChatInput" maxlength="400" placeholder="Спроси ИИ-учителя о SQL…" aria-label="Вопрос ИИ-учителю"><button type="button" class="btn primary" id="aiChatSendBtn" aria-label="Отправить">${ic('next', 15)}</button></div></article>
@@ -1891,16 +1917,22 @@ function mountSqlLab(rootEl) {
     async function sendChat(text) {
       const inp = $('aiChatInput'), q = String(text == null ? inp.value : text).trim(); if (!q || sending) return;
       sending = true; inp.value = '';
-      saved.aiChat = (saved.aiChat && saved.aiChat.length ? saved.aiChat : [{ role: 'bot', text: GREETING }]).concat([{ role: 'user', text: q }]).slice(-20); persist();
+      sessionAiChat = (sessionAiChat && sessionAiChat.length ? sessionAiChat : [{ role: 'bot', text: GREETING }]).concat([{ role: 'user', text: q }]).slice(-20); persist();
       log.innerHTML = chatHtml() + '<div class="ai-dots" id="aiDots"><i></i><i></i><i></i></div>'; log.scrollTop = log.scrollHeight;
       let reply;
       try { reply = await askAI('Ты дружелюбный ИИ-учитель SQL в Ultimate LMS (без эмодзи). Ученик прошёл ' + saved.solved.length + ' из ' + allLessons().length + ' уроков (' + saved.xp + ' XP). В базе 3 таблицы: students, products, orders. Вопрос ученика: "' + q + '". Ответь понятно, кратко (3-5 предложений) с коротким SQL-примером.'); }
       catch (_) { reply = 'Не получилось связаться с ИИ — вот короткая справка. Порядок выполнения SQL: FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT. WHERE фильтрует строки ДО группировки, а HAVING — готовые группы после GROUP BY. Попробуй закрепить это в уроке!'; }
       if (disposed) return;
-      saved.aiChat = saved.aiChat.concat([{ role: 'bot', text: esc(reply).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\n/g, '<br>') }]).slice(-20); persist();
+      const fmtReply = esc(reply)
+        .replace(/```(?:sql)?\s*\n?([\s\S]*?)```/gi, (_, blk) => '<pre>' + blk.trim() + '</pre>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\n/g, '<br>');
+      sessionAiChat = sessionAiChat.concat([{ role: 'bot', text: fmtReply }]).slice(-20);
       sending = false;
       const lg = $('aiChatLog'); if (lg) { lg.innerHTML = chatHtml(); lg.scrollTop = lg.scrollHeight; }
     }
+    const clrChat = $('clearAiChatBtn');
+    if (clrChat) clrChat.onclick = () => { sessionAiChat = []; renderAi(); };
     $('aiChatSendBtn').onclick = () => sendChat();
     $('aiChatInput').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); sendChat(); } };
   }
@@ -2050,6 +2082,7 @@ function mountSqlLab(rootEl) {
     window.removeEventListener('resize', onResize); document.removeEventListener('keydown', onKey); rootEl.removeEventListener('pointerdown', onRipple, true);
     if (cloudTimer) { clearTimeout(cloudTimer); cloudPush(); }
     if (unsubAuth) { try { unsubAuth(); } catch (_) {} }
+    const th = document.getElementById('slCenterToastHost'); if (th) th.remove();
     cleanups.forEach(fn => { try { fn(); } catch (_) {} });
   };
 }
