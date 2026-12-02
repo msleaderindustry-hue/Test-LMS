@@ -248,7 +248,20 @@ svg{display:block;flex-shrink:0}
 .lesson-btn .badge{width:82px}
 
 .ws-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:16px}
-.ws-crumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ws-lesson-nav{display:flex;align-items:center;gap:8px}
+.ws-crumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ws-lesson-nav{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border)}
+.ws-step-btn{height:32px;padding:0 11px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--text);font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:all .18s var(--ease);white-space:nowrap}
+.ws-step-btn:hover:not(:disabled){background:var(--surface-hover);border-color:var(--border-2)}
+.ws-step-btn:active:not(:disabled){transform:scale(.96)}
+.ws-step-btn:disabled{opacity:.32;cursor:not-allowed}
+.ws-step-btn.next:not(:disabled){background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;box-shadow:0 3px 12px rgba(14,165,233,.28)}
+.ws-step-btn.next:hover:not(:disabled){filter:brightness(1.08);box-shadow:0 5px 16px rgba(14,165,233,.40)}
+.ws-step-btn.done:not(:disabled){background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 3px 12px rgba(16,185,129,.28)}
+.ws-step-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 12px;min-width:96px;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.ws-step-mid b{font-size:12px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;line-height:1}
+.ws-step-mid b span{color:var(--muted);font-weight:600}
+.ws-step-bar{width:70px;height:3px;border-radius:99px;background:var(--border);overflow:hidden}
+.ws-step-bar i{display:block;height:100%;background:linear-gradient(90deg,#0ea5e9,#38bdf8,#34d399);border-radius:99px;transition:width .35s var(--ease)}
 .ws-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:16px;align-items:start}
 .ws-col{display:flex;flex-direction:column;gap:16px;min-width:0}
 .theory-box{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
@@ -1631,9 +1644,14 @@ function mountSqlLab(rootEl) {
         <span class="badge ${l.cls}">${esc(l.level)} · +${l.xp} XP</span>
         ${solved ? '<span class="badge easy">' + ic('check', 12) + '<span>Пройдено</span></span>' : ''}
         ${att ? '<span class="badge cyan" title="Количество запусков">Попыток: ' + att + '</span>' : ''}</div>
-      <div class="ws-lesson-nav"><button type="button" class="btn sm" id="prevLBtn" ${idx <= 0 ? 'disabled' : ''}>${ic('back', 13)}<span>Пред.</span></button>
-        <span class="card-sub">Урок ${idx + 1} из ${allL.length}${l.isAI ? ' · ИИ' : ''}</span>
-        <button type="button" class="btn sm" id="nextLBtn" ${idx >= allL.length - 1 ? 'disabled' : ''}><span>След.</span>${ic('next', 13)}</button></div>
+      <div class="ws-lesson-nav" aria-label="Навигация по урокам">
+        <button type="button" class="ws-step-btn" id="prevLBtn" ${idx <= 0 ? 'disabled' : ''} title="Предыдущий урок">${ic('back', 14)}<span>Назад</span></button>
+        <div class="ws-step-mid">
+          <b>${idx + 1} <span>/ ${allL.length}${l.isAI ? ' · ИИ' : ''}</span></b>
+          <span class="ws-step-bar"><i style="width:${Math.round(((idx + 1) / Math.max(1, allL.length)) * 100)}%"></i></span>
+        </div>
+        <button type="button" class="ws-step-btn next" id="nextLBtn" ${idx >= allL.length - 1 ? 'disabled' : ''} title="Следующий урок"><span>Далее</span>${ic('next', 14)}</button>
+      </div>
     </div>
     <div class="ws-grid">
       <div class="ws-col">
@@ -2074,8 +2092,14 @@ function mountSqlLab(rootEl) {
       <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary sm" id="runIntroDemoBtn">${ic('play', 13)}<span>Запустить пример</span></button><button type="button" class="btn good sm" id="finishIntroBtn">${ic('check', 14)}<span>Всё понятно — начать Урок 1!</span></button></div>
       <div class="tbl-wrap" style="margin-top:12px">${demo ? tableHtml(demo) : '<div class="empty-box" style="padding:18px">Нажми «Запустить пример», чтобы увидеть, как SQL мгновенно фильтрует таблицу.</div>'}</div></article></div>`; }
     appEl.innerHTML = `<div class="ws-top"><div class="ws-crumb"><button type="button" class="btn sm" id="introBackCourse">${ic('back', 14)}<span>К карте курса</span></button><span class="badge easy">Вводный курс · С нуля</span></div>
-      <div class="ws-lesson-nav"><button type="button" class="btn sm" id="introPrevBtn" ${introStep <= 0 ? 'disabled' : ''}>${ic('back', 13)}<span>Назад</span></button><span class="card-sub">Шаг ${introStep + 1} из ${steps.length}</span>
-      ${introStep < steps.length - 1 ? '<button type="button" class="btn primary sm" id="introNextBtn"><span>Далее</span>' + ic('next', 13) + '</button>' : '<button type="button" class="btn good sm" id="introDoneTopBtn"><span>К Уроку 1</span>' + ic('next', 13) + '</button>'}</div></div>
+      <div class="ws-lesson-nav" aria-label="Шаги вводного курса">
+        <button type="button" class="ws-step-btn" id="introPrevBtn" ${introStep <= 0 ? 'disabled' : ''}>${ic('back', 14)}<span>Назад</span></button>
+        <div class="ws-step-mid">
+          <b>${introStep + 1} <span>/ ${steps.length}</span></b>
+          <span class="ws-step-bar"><i style="width:${Math.round(((introStep + 1) / steps.length) * 100)}%"></i></span>
+        </div>
+        ${introStep < steps.length - 1 ? '<button type="button" class="ws-step-btn next" id="introNextBtn"><span>Далее</span>' + ic('next', 14) + '</button>' : '<button type="button" class="ws-step-btn done" id="introDoneTopBtn"><span>К Уроку 1</span>' + ic('next', 14) + '</button>'}
+      </div></div>
       <div class="intro-steps-bar" id="introStepsBar">${steps.map((s, i) => '<button type="button" class="intro-step-pill ' + (i === introStep ? 'active' : '') + '" data-is="' + i + '"><small>' + s[0] + '</small><strong>' + s[1] + '</strong></button>').join('')}</div>${body}`;
     const finish = () => { if (!saved.introDone) { saved.introDone = true; saved.xp += 10; bumpStreak(); persist(); updateTopStats(); toast('+10 XP · База изучена!'); celebrate(); } openLesson(1); };
     $('introBackCourse').onclick = () => go('course');

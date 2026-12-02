@@ -188,7 +188,7 @@ function loadSqlModule() {
       else resolve(window.SqlTrainerLMS);
     };
     const timer = setTimeout(() => finish(new Error('Загрузка SQL LAB заняла слишком много времени.')), 60000);
-    script.src = new URL('22_sql_trainer.js?v=8', document.baseURI).href;
+    script.src = new URL('22_sql_trainer.js?v=9', document.baseURI).href;
     script.onload = () => finish(window.SqlTrainerLMS ? null : new Error('Не удалось запустить SQL LAB.'));
     script.onerror = () => finish(new Error('Не удалось загрузить 22_sql_trainer.js.'));
     document.head.appendChild(script);
