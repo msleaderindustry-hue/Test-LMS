@@ -1226,65 +1226,92 @@ function mountSqlLab(rootEl) {
     </div>`;
   const appEl = $('sqlLabApp'), navEl = $('sqlLabNav');
 
-  /* ---------- состояние и сохранение ---------- */
-  let saved = { solved: [], xp: 0, customLessons: [], bestExam: 0, introDone: false, attempts: {}, streak: { count: 0, last: '' }, resetAt: 0 };
-  try { const raw = localStorage.getItem(STORE_KEY); if (raw) { const p = JSON.parse(raw); delete p.aiChat; delete p.history; saved = Object.assign(saved, p); } } catch (_) {}
+  /* ---------- состояние и сохранение (строго Firestore per-UID, без localStorage!) ---------- */
+  try { localStorage.removeItem(STORE_KEY); } catch (_) {}
+  function emptySaved() {
+    return { solved: [], xp: 0, customLessons: [], bestExam: 0, introDone: false, attempts: {}, streak: { count: 0, last: '' }, resetAt: 0 };
+  }
+  let saved = emptySaved();
   let sessionHistory = [], sessionAiChat = [];
-  if (!Array.isArray(saved.solved)) saved.solved = [];
-  if (!saved.attempts || typeof saved.attempts !== 'object') saved.attempts = {};
-  if (!saved.streak || typeof saved.streak !== 'object') saved.streak = { count: 0, last: '' };
+  let activeUid = null, cloudReady = false, cloudTimer = null, unsubAuth = null, unsubDoc = null;
 
-  let cloudTimer = null, unsubAuth = null;
   function cloudPayload() {
-    return { solved: saved.solved, xp: saved.xp, bestExam: saved.bestExam || 0, introDone: !!saved.introDone, attempts: saved.attempts, streak: saved.streak, resetAt: saved.resetAt || 0, customLessons: (saved.customLessons || []).slice(-30), updatedAt: Date.now() };
+    return {
+      solved: saved.solved || [],
+      xp: Number(saved.xp || 0),
+      bestExam: Number(saved.bestExam || 0),
+      introDone: !!saved.introDone,
+      attempts: saved.attempts || {},
+      streak: saved.streak || { count: 0, last: '' },
+      resetAt: saved.resetAt || 0,
+      customLessons: (saved.customLessons || []).slice(-30),
+      updatedAt: Date.now()
+    };
   }
   function cloudPush() {
     try {
       const u = window.auth && window.auth.currentUser;
-      if (u && window.db) window.db.collection('users').doc(u.uid).set({ sqlProgress: cloudPayload() }, { merge: true }).catch(() => {});
+      if (!u || !window.db || !cloudReady || u.uid !== activeUid) return;
+      window.db.collection('users').doc(u.uid).set({ sqlProgress: cloudPayload() }, { merge: true }).catch(() => {});
     } catch (_) {}
   }
   function persist() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (_) {}
-    clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudPush, 900);
+    if (!cloudReady) return;
+    clearTimeout(cloudTimer);
+    cloudTimer = setTimeout(cloudPush, 350);
   }
-  function loadCloud(u) {
-    try {
-      window.db.collection('users').doc(u.uid).get().then(doc => {
-        if (disposed) return;
-        const sp = doc.exists && doc.data() && doc.data().sqlProgress; if (!sp) { cloudPush(); return; }
-        const cr = sp.resetAt || 0, lr = saved.resetAt || 0;
-        if (cr > lr) {
-          saved.solved = Array.isArray(sp.solved) ? sp.solved : [];
-          saved.xp = Number(sp.xp || 0);
-          saved.bestExam = Number(sp.bestExam || 0);
-          saved.attempts = sp.attempts || {};
-          saved.streak = sp.streak || { count: 0, last: '' };
-          saved.introDone = !!sp.introDone;
-          saved.customLessons = Array.isArray(sp.customLessons) ? sp.customLessons : [];
-          saved.resetAt = cr;
-          try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (_) {}
-          if (view !== 'exam' || !examState || examState.phase !== 'active') render();
-          return;
-        } else if (cr === lr) {
-          saved.solved = Array.from(new Set([].concat(saved.solved, sp.solved || [])));
-          saved.xp = Math.max(saved.xp || 0, sp.xp || 0); saved.bestExam = Math.max(saved.bestExam || 0, sp.bestExam || 0);
-          saved.introDone = saved.introDone || !!sp.introDone;
-          saved.attempts = Object.assign({}, sp.attempts || {}, saved.attempts);
-          if (sp.streak && (sp.streak.last || '') > (saved.streak.last || '')) saved.streak = sp.streak;
-        }
-        if (Array.isArray(sp.customLessons) && sp.customLessons.length > (saved.customLessons || []).length) saved.customLessons = sp.customLessons;
-        try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (_) {}
-        cloudPush();
-        if (view !== 'exam' || !examState || examState.phase !== 'active') render();
-      }).catch(() => {});
-    } catch (_) {}
+  function applyCloudDoc(sp) {
+    if (!sp || typeof sp !== 'object') {
+      saved = emptySaved();
+    } else {
+      saved = {
+        solved: Array.isArray(sp.solved) ? sp.solved : [],
+        xp: Number(sp.xp || 0),
+        customLessons: Array.isArray(sp.customLessons) ? sp.customLessons : [],
+        bestExam: Number(sp.bestExam || 0),
+        introDone: !!sp.introDone,
+        attempts: sp.attempts && typeof sp.attempts === 'object' ? sp.attempts : {},
+        streak: sp.streak && typeof sp.streak === 'object' ? sp.streak : { count: 0, last: '' },
+        resetAt: Number(sp.resetAt || 0)
+      };
+    }
+    prevPill = { xp: saved.xp, done: saved.solved.length };
+    if (view !== 'exam' || !examState || examState.phase !== 'active') render();
+    else updateTopStats();
+  }
+  function bindUserCloud(u) {
+    if (unsubDoc) { try { unsubDoc(); } catch (_) {} unsubDoc = null; }
+    clearTimeout(cloudTimer);
+    saved = emptySaved();
+    sessionHistory = [];
+    sessionAiChat = [];
+    activeUid = u ? u.uid : null;
+    cloudReady = false;
+    if (!u || !window.db) { render(); return; }
+    const ref = window.db.collection('users').doc(u.uid);
+    if (typeof ref.onSnapshot === 'function') {
+      unsubDoc = ref.onSnapshot(doc => {
+        if (disposed || activeUid !== u.uid) return;
+        cloudReady = true;
+        applyCloudDoc(doc.exists && doc.data() ? doc.data().sqlProgress : null);
+      }, () => { cloudReady = true; });
+    } else {
+      ref.get().then(doc => {
+        if (disposed || activeUid !== u.uid) return;
+        cloudReady = true;
+        applyCloudDoc(doc.exists && doc.data() ? doc.data().sqlProgress : null);
+      }).catch(() => { cloudReady = true; });
+    }
   }
   function initCloud() {
-    const a = window.auth; if (!a || !window.db) return;
-    if (a.currentUser) { loadCloud(a.currentUser); return; }
+    const a = window.auth;
+    if (!a || !window.db) { cloudReady = true; return; }
+    if (a.currentUser) bindUserCloud(a.currentUser);
     if (typeof a.onAuthStateChanged === 'function') {
-      unsubAuth = a.onAuthStateChanged(u => { if (u && !disposed) { if (unsubAuth) { unsubAuth(); unsubAuth = null; } loadCloud(u); } });
+      unsubAuth = a.onAuthStateChanged(u => {
+        if (disposed) return;
+        if ((u ? u.uid : null) !== activeUid) bindUserCloud(u);
+      });
     }
   }
 
@@ -2066,7 +2093,7 @@ function mountSqlLab(rootEl) {
   $('sqlCancelReset').onclick = closeModal;
   $('sqlConfirmReset').onclick = () => {
     saved.solved = []; saved.xp = 0; saved.bestExam = 0; saved.attempts = {}; saved.streak = { count: 0, last: '' }; saved.resetAt = Date.now();
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (_) {} clearTimeout(cloudTimer); cloudPush();
+    clearTimeout(cloudTimer); cloudPush();
     closeModal(); prevPill = { xp: 0, done: 0 }; render(); toast('Прогресс сброшен');
   };
   $('sqlResetModal').onclick = e => { if (e.target === $('sqlResetModal')) closeModal(); };
@@ -2081,6 +2108,7 @@ function mountSqlLab(rootEl) {
     stopExamTimer(); if (tickerId) clearInterval(tickerId);
     window.removeEventListener('resize', onResize); document.removeEventListener('keydown', onKey); rootEl.removeEventListener('pointerdown', onRipple, true);
     if (cloudTimer) { clearTimeout(cloudTimer); cloudPush(); }
+    if (unsubDoc) { try { unsubDoc(); } catch (_) {} }
     if (unsubAuth) { try { unsubAuth(); } catch (_) {} }
     const th = document.getElementById('slCenterToastHost'); if (th) th.remove();
     cleanups.forEach(fn => { try { fn(); } catch (_) {} });
