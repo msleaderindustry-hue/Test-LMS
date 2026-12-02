@@ -1539,7 +1539,7 @@ function mountSqlLab(rootEl) {
         <p class="sql-hero-sub">Связанные таблицы, визуальный пайплайн запроса, экзамены на время и бесконечные задачи от ИИ-учителя.</p>
         <div class="hero-actions">
           <button type="button" class="btn primary glow" id="startNextBtn">${ic('play', 14)}<span>${saved.solved.length ? 'Продолжить: Урок ' + next.id : 'Начать с Урока 1'}</span></button>
-          <button type="button" class="btn good" id="openIntroHeroBtn">${ic('bulb', 15)}<span>С нуля: Базы БД</span></button>
+          <button type="button" class="btn soft" id="openIntroHeroBtn">${ic('book', 15)}<span>Введение в SQL</span></button>
           <button type="button" class="btn soft" id="openAiTeacherBtn">${ic('sparkle', 15)}<span>Урок с ИИ</span></button>
           <button type="button" class="btn" id="openExamQuickBtn">${ic('timer', 15)}<span>Спринт-экзамен</span></button>
         </div>
@@ -1557,7 +1557,7 @@ function mountSqlLab(rootEl) {
         <g transform="translate(376,78)"><rect class="gs-node" width="68" height="64" rx="14" stroke="#34d399"/><text class="gs-title" x="34" y="30" text-anchor="middle" fill="#34d399">${pct}%</text><text class="gs-sub" x="34" y="48" text-anchor="middle">КУРС</text></g>
       </svg><div class="graph-ticker"><span class="graph-ticker-txt" id="heroSqlTicker">${esc(HERO_QUERIES[0])}</span><span class="graph-ticker-live"><i></i>LIVE</span></div></div>
     </section>
-    ${!saved.introDone ? `<section class="intro-banner"><div class="intro-banner-left"><div class="intro-ic">${ic('bulb', 22)}</div><div><strong style="font-size:15px;display:block">Впервые видишь базы данных и SQL? Начни с вводного гида!</strong><span class="card-sub">За 3 минуты простыми словами: таблицы, строки, столбцы, ключи PK/FK и первый SQL-запрос.</span></div></div><button type="button" class="btn primary sm" id="openIntroBannerBtn">${ic('play', 13)}<span>Пройти «С нуля» (+10 XP)</span></button></section>` : ''}
+    ${!saved.introDone ? `<section class="intro-banner"><div class="intro-banner-left"><div class="intro-ic">${ic('bulb', 22)}</div><div><strong style="font-size:15px;display:block">Новичок в SQL? Пройди короткое введение!</strong><span class="card-sub">За 3 минуты простыми словами: таблицы, строки, столбцы, ключи PK/FK и первый SQL-запрос.</span></div></div><button type="button" class="btn primary sm" id="openIntroBannerBtn">${ic('play', 13)}<span>Открыть введение (+10 XP)</span></button></section>` : ''}
     <section class="kpi-grid">
       <div class="kpi-card"><div class="kpi-ic violet">${ic('book', 20)}</div><div class="kpi-meta"><span class="kpi-label">Пройдено уроков</span><strong class="kpi-val">${cs} / ${CORE_COUNT}</strong></div></div>
       <div class="kpi-card"><div class="kpi-ic emerald">${ic('check', 20)}</div><div class="kpi-meta"><span class="kpi-label">Прогресс курса</span><strong class="kpi-val">${pct}%</strong></div></div>
@@ -2091,7 +2091,7 @@ function mountSqlLab(rootEl) {
       <article class="card"><div class="card-head"><span class="card-title">${ic('play', 16)}<span>Первый запуск прямо сейчас</span></span></div><div class="theory-example">SELECT name, score, city FROM students WHERE score >= 90 ORDER BY score DESC;<span class="cm">-- найдёт отличников (балл ≥ 90) по убыванию</span></div>
       <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary sm" id="runIntroDemoBtn">${ic('play', 13)}<span>Запустить пример</span></button><button type="button" class="btn good sm" id="finishIntroBtn">${ic('check', 14)}<span>Всё понятно — начать Урок 1!</span></button></div>
       <div class="tbl-wrap" style="margin-top:12px">${demo ? tableHtml(demo) : '<div class="empty-box" style="padding:18px">Нажми «Запустить пример», чтобы увидеть, как SQL мгновенно фильтрует таблицу.</div>'}</div></article></div>`; }
-    appEl.innerHTML = `<div class="ws-top"><div class="ws-crumb"><button type="button" class="btn sm" id="introBackCourse">${ic('back', 14)}<span>К карте курса</span></button><span class="badge easy">Вводный курс · С нуля</span></div>
+    appEl.innerHTML = `<div class="ws-top"><div class="ws-crumb"><button type="button" class="btn sm" id="introBackCourse">${ic('back', 14)}<span>К карте курса</span></button><span class="badge easy">Введение в SQL</span></div>
       <div class="ws-lesson-nav" aria-label="Шаги вводного курса">
         <button type="button" class="ws-step-btn" id="introPrevBtn" ${introStep <= 0 ? 'disabled' : ''}>${ic('back', 14)}<span>Назад</span></button>
         <div class="ws-step-mid">
