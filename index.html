@@ -9,10 +9,14 @@
 <link rel="stylesheet" href="styles.css">
 
 <script src="error_tracker.js"></script>
-<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-<script src="https://unpkg.com/@babel/standalone@7.23.6/babel.min.js"></script>
-<script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+<!-- Надёжный CDN (Cloudflare cdnjs) + автоматический резерв (jsDelivr) -->
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script>window.React || document.write('<script crossorigin src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"><\/script>');</script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script>window.ReactDOM || document.write('<script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"><\/script>');</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.6/babel.min.js"></script>
+<script>window.Babel || document.write('<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.23.6/babel.min.js"><\/script>');</script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@10.16.4/dist/framer-motion.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -66,7 +70,8 @@ window.db = firebase.firestore();
 
 window.db.settings({
   experimentalAutoDetectLongPolling: false,
-  experimentalForceLongPolling: true
+  experimentalForceLongPolling: true,
+  merge: true
 });
 
     </script>
@@ -84,7 +89,7 @@ window.db.settings({
 <script type="text/babel" src="10_chat.js"></script>
 <script type="text/babel" src="11_typing.js"></script>
 <script type="text/babel" src="12_hotkeys.js"></script>
-<script type="text/babel" src="13_code_playground.js"></script>
+<script src="13_code_playground.js" charset="utf-8"></script>
 <script type="text/babel" src="14_flashcards.js"></script>
 <!-- Excel загружается по запросу из 7_app.js обычным JavaScript. -->
 <script type="text/babel" src="16_ai_chat.js"></script>
