@@ -687,7 +687,7 @@ window.reportLmsError?.(e, {"section":"stats","source":"9_stats_views.js","line"
             stopColor: 'var(--up-accent)'
           }} /></linearGradient></defs><circle className="usp-ring-orbit" cx="90" cy="90" r="87" /><circle className="usp-ring-track" cx="90" cy="90" r="76" /><circle className="usp-ring-fill" cx="90" cy="90" r="76" style={{
           stroke: `url(#${gradientId})`
-        }} strokeDasharray={circumference} strokeDashoffset={circumference * (1 - (visible ? ratio : 0))} /></svg><div className="usp-ring-center" aria-hidden="true"><strong><AnimatedNumber value={display ?? value} />{unit === '%' ? '%' : ''}</strong><small>{unit === '%' ? 'от всех попыток' : unit || label}</small></div></div>;
+        }} strokeDasharray={circumference} strokeDashoffset={circumference * (1 - (visible ? ratio : 0))} /></svg><div className="usp-ring-center" aria-hidden="true"><strong><AnimatedNumber value={display ?? value} />{unit && unit.startsWith('%') ? '%' : ''}</strong><small>{unit === '%' ? 'от всех попыток' : (unit && unit.startsWith('% ') ? unit.slice(2) : unit || label)}</small></div></div>;
   }
   function BestChart({
     rows
@@ -797,11 +797,11 @@ window.reportLmsError?.(e, {"section":"stats","source":"9_stats_views.js","line"
         count: Array.isArray(sql.solved) ? sql.solved.length : 0,
         countLabel: 'Пройдено уроков',
         hint: 'Попробуй пройти спринт-экзамен на время или сгенерируй новый урок у ИИ-учителя.',
-        value: Math.min(20, Array.isArray(sql.solved) ? sql.solved.length : 0),
-        max: 20,
-        display: `${Math.min(100, Math.round(((Array.isArray(sql.solved) ? sql.solved.length : 0) / 20) * 100))}%`,
-        unit: 'базы SQL',
-        ringNote: `Базовых уроков: ${Math.min(20, Array.isArray(sql.solved) ? sql.solved.length : 0)} из 20 · ИИ-уроков: ${Array.isArray(sql.customLessons) ? sql.customLessons.length : 0}.`,
+        value: Math.min(21, Array.isArray(sql.solved) ? sql.solved.length : 0),
+        max: 21,
+        display: Math.min(100, Math.round(((Array.isArray(sql.solved) ? sql.solved.length : 0) / 21) * 100)),
+        unit: '% базы SQL',
+        ringNote: `Базовых уроков: ${Math.min(21, Array.isArray(sql.solved) ? sql.solved.length : 0)} из 21 · ИИ-уроков: ${Array.isArray(sql.customLessons) ? sql.customLessons.length : 0}.`,
         metrics: [{
           label: 'Пройдено уроков',
           value: Array.isArray(sql.solved) ? sql.solved.length : 0,
