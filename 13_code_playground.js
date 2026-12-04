@@ -1,18 +1,20 @@
-/* VS School v11 — Clean Encyclopedia (215 commands), Notebook Reference, Sticky Live Lab, AI Trainer & Sandbox */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+// VS School Deluxe v12 — Encyclopedia & AI Studio for Ultimate LMS (React 18 UMD).
 (function () {
+  'use strict';
   if (typeof React === 'undefined') return;
-  const { useState, useEffect, useRef, useMemo, useCallback } = React;
 
+  const { useState, useEffect, useRef, useMemo, useCallback } = React;
   const REQUIRED_MASTERY = 2;
-  const AI_WORKER_URL = 'https://gemini-proxy-lms.msleaderindustry.workers.dev';
+
   const WEB_DATABASE = {"HTML · Текст и заголовки": [["<h1>–<h6>", "html", "easy", "Заголовки 6 уровней"], ["<p>", "html", "easy", "Абзац текста"], ["<span>", "html", "easy", "Строчный контейнер"], ["<strong>", "html", "easy", "Важный жирный текст"], ["<em>", "html", "easy", "Логический курсив"], ["<mark>", "html", "easy", "Выделение маркером"], ["<small>", "html", "easy", "Мелкий примечательный текст"], ["<blockquote>", "html", "easy", "Блочная цитата"], ["<q>", "html", "easy", "Строчная цитата"], ["<code>", "html", "easy", "Фрагмент кода"], ["<pre>", "html", "easy", "Предформатированный текст"], ["<br>", "html", "easy", "Перенос строки"], ["<hr>", "html", "easy", "Горизонтальный разделитель"], ["<abbr>", "html", "medium", "Аббревиатура с title"], ["<time>", "html", "medium", "Машиночитаемая дата/время"], ["<sup>", "html", "easy", "Верхний индекс (степень)"], ["<sub>", "html", "easy", "Нижний индекс (формула)"], ["<del> / <ins>", "html", "medium", "Удалённый и добавленный текст"]], "HTML · Списки, ссылки и медиа": [["<ul>", "html", "easy", "Маркированный список"], ["<ol>", "html", "easy", "Нумерованный список"], ["<li>", "html", "easy", "Пункт списка"], ["<dl> / <dt> / <dd>", "html", "medium", "Список определений"], ["<a>", "html", "easy", "Гиперссылка и якорь"], ["<img>", "html", "easy", "Изображение (src, alt)"], ["<picture>", "html", "medium", "Адаптивные изображения"], ["<figure>", "html", "easy", "Контейнер иллюстрации"], ["<figcaption>", "html", "easy", "Подпись к figure"], ["<svg>", "html", "medium", "Векторная графика"], ["<audio>", "html", "medium", "Аудиоплеер HTML5"], ["<video>", "html", "medium", "Видеоплеер HTML5"], ["<source>", "html", "medium", "Источник медиафайла"], ["<iframe>", "html", "medium", "Встроенный фрейм"], ["<canvas>", "html", "hard", "Холст для 2D/3D графики"], ["<map> / <area>", "html", "hard", "Карта кликабельных областей"], ["<embed>", "html", "medium", "Встраивание внешнего контента"]], "HTML · Таблицы и формы": [["<table>", "html", "easy", "Таблица данных"], ["<thead>", "html", "easy", "Шапка таблицы"], ["<tbody>", "html", "easy", "Основное тело таблицы"], ["<tfoot>", "html", "medium", "Итоговая строка таблицы"], ["<tr>", "html", "easy", "Строка таблицы"], ["<th>", "html", "easy", "Ячейка-заголовок"], ["<td>", "html", "easy", "Ячейка данных"], ["<caption>", "html", "easy", "Название таблицы"], ["<form>", "html", "easy", "Форма отправки данных"], ["<label>", "html", "easy", "Подпись к полю формы"], ["<input>", "html", "easy", "Поле ввода (text/email/...)"], ["<textarea>", "html", "easy", "Многострочное текстовое поле"], ["<select>", "html", "easy", "Выпадающий список"], ["<option>", "html", "easy", "Пункт выпадающего списка"], ["<optgroup>", "html", "medium", "Группа пунктов в select"], ["<button>", "html", "easy", "Интерактивная кнопка"], ["<fieldset>", "html", "medium", "Группа полей формы"], ["<legend>", "html", "medium", "Заголовок fieldset"], ["<datalist>", "html", "medium", "Автодополнение для input"], ["<progress>", "html", "medium", "Индикатор выполнения"], ["<meter>", "html", "medium", "Шкала измерения значения"]], "HTML · Семантика и атрибуты": [["<header>", "html", "easy", "Шапка сайта или секции"], ["<nav>", "html", "easy", "Навигационное меню"], ["<main>", "html", "easy", "Главный контент страницы"], ["<section>", "html", "easy", "Тематический раздел"], ["<article>", "html", "easy", "Независимая карточка/статья"], ["<aside>", "html", "easy", "Боковая панель"], ["<footer>", "html", "easy", "Подвал страницы"], ["<div>", "html", "easy", "Универсальный блочный контейнер"], ["<details>", "html", "easy", "Раскрывающийся спойлер"], ["<summary>", "html", "easy", "Заголовок спойлера details"], ["<dialog>", "html", "medium", "Нативное модальное окно"], ["<template>", "html", "hard", "HTML-шаблон для JS"], ["class / id", "html", "easy", "Идентификация для CSS и JS"], ["data-*", "html", "medium", "Пользовательские атрибуты"], ["aria-label", "html", "medium", "Доступность для скринридеров"], ["<meta>", "html", "medium", "Метаданные и viewport"]], "CSS · Текст, шрифты и цвета": [["color", "css", "easy", "Цвет текста"], ["background", "css", "easy", "Фон элемента (цвет/градиент)"], ["background-color", "css", "easy", "Сплошной цвет фона"], ["background-image", "css", "medium", "Фоновая картинка или градиент"], ["background-size", "css", "medium", "Масштаб фона (cover/contain)"], ["linear-gradient()", "css", "medium", "Линейный градиент"], ["radial-gradient()", "css", "medium", "Радиальный градиент"], ["font-family", "css", "easy", "Семейство шрифтов"], ["font-size", "css", "easy", "Размер шрифта"], ["font-weight", "css", "easy", "Жирность начертания (100–900)"], ["font-style", "css", "easy", "Курсив / обычный стиль"], ["line-height", "css", "easy", "Межстрочный интервал"], ["letter-spacing", "css", "easy", "Межбуквенный интервал"], ["text-align", "css", "easy", "Выравнивание текста"], ["text-decoration", "css", "easy", "Подчёркивание и линии текста"], ["text-transform", "css", "easy", "Регистр букв (uppercase)"], ["text-overflow", "css", "medium", "Многоточие при обрезке"], ["opacity", "css", "easy", "Прозрачность элемента (0..1)"]], "CSS · Блочная модель и позиция": [["width / height", "css", "easy", "Ширина и высота блока"], ["min-width / max-width", "css", "easy", "Ограничения ширины"], ["padding", "css", "easy", "Внутренний отступ"], ["margin", "css", "easy", "Внешний отступ"], ["border", "css", "easy", "Рамка вокруг блока"], ["border-radius", "css", "easy", "Скругление углов"], ["outline", "css", "medium", "Внешняя обводка фокуса"], ["box-sizing", "css", "easy", "Расчёт ширины (border-box)"], ["display", "css", "easy", "Тип отображения блока"], ["position: relative", "css", "medium", "Относительное позиционирование"], ["position: absolute", "css", "medium", "Абсолютное позиционирование"], ["position: fixed", "css", "medium", "Фиксация к окну браузера"], ["position: sticky", "css", "medium", "Липкий блок при скролле"], ["top / right / bottom / left", "css", "medium", "Координаты смещения"], ["z-index", "css", "medium", "Порядок наложения слоёв"], ["overflow", "css", "easy", "Поведение переполнения (hidden/auto)"], ["aspect-ratio", "css", "medium", "Соотношение сторон блока"], ["object-fit", "css", "medium", "Вписывание фото (cover/contain)"]], "CSS · Flexbox и Grid": [["display: flex", "css", "easy", "Включение Flexbox-контейнера"], ["flex-direction", "css", "easy", "Направление оси (row/column)"], ["flex-wrap", "css", "easy", "Перенос элементов на строки"], ["justify-content", "css", "easy", "Выравнивание по главной оси"], ["align-items", "css", "easy", "Выравнивание по поперечной оси"], ["align-self", "css", "medium", "Личное выравнивание элемента"], ["flex", "css", "medium", "Сокращение grow / shrink / basis"], ["flex-grow", "css", "medium", "Растяжение свободного места"], ["order", "css", "medium", "Порядок элемента без правки HTML"], ["gap", "css", "easy", "Отступ между элементами сетки"], ["display: grid", "css", "medium", "Включение CSS Grid-сетки"], ["grid-template-columns", "css", "medium", "Колонки сетки (fr, repeat)"], ["grid-template-rows", "css", "medium", "Строки сетки"], ["grid-column", "css", "medium", "Объединение колонок (span)"], ["grid-row", "css", "medium", "Объединение строк"], ["grid-template-areas", "css", "hard", "Именованные зоны макета"], ["place-items", "css", "easy", "Центрирование в Grid одной строкой"], ["repeat() / minmax()", "css", "hard", "Автоадаптивные колонки Grid"]], "CSS · Эффекты, анимации и адаптив": [["box-shadow", "css", "easy", "Тень вокруг блока"], ["text-shadow", "css", "easy", "Тень текста"], ["filter", "css", "medium", "Фильтры (blur, brightness)"], ["backdrop-filter", "css", "medium", "Размытие фона (стекло)"], ["transform", "css", "medium", "Сдвиг, поворот, масштаб"], ["transition", "css", "easy", "Плавный переход стилей"], ["@keyframes", "css", "medium", "Ключевые кадры анимации"], ["animation", "css", "medium", "Запуск анимации keyframes"], [":hover", "css", "easy", "Стиль при наведении курсора"], [":focus", "css", "easy", "Стиль активного фокуса"], [":active", "css", "easy", "Стиль в момент нажатия"], [":nth-child()", "css", "medium", "Выбор элемента по номеру"], ["::before / ::after", "css", "medium", "Псевдоэлементы контента"], [":root / var()", "css", "medium", "CSS-переменные палитры"], ["@media", "css", "medium", "Медиазапросы для адаптива"], ["clamp()", "css", "hard", "Плавный адаптивный размер"], ["calc()", "css", "medium", "Математика внутри CSS"], ["cursor", "css", "easy", "Вид курсора (pointer)"]], "JS · Основы, условия и функции": [["const", "js", "easy", "Константа (неизменяемая ссылка)"], ["let", "js", "easy", "Изменяемая переменная"], ["typeof", "js", "easy", "Определение типа значения"], ["Шаблонные строки", "js", "easy", "Подстановка `${...}` в ``"], ["if / else", "js", "easy", "Условное ветвление"], ["Тернарный ? :", "js", "easy", "Короткое условие в строку"], ["switch / case", "js", "medium", "Выбор по точному совпадению"], ["&& / || / !", "js", "easy", "Логические И, ИЛИ, НЕ"], ["=== / !==", "js", "easy", "Строгое сравнение с типом"], ["?? (Nullish)", "js", "medium", "Значение по умолчанию для null"], ["?. (Optional Chaining)", "js", "medium", "Безопасный доступ к полям"], ["try / catch", "js", "medium", "Перехват и обработка ошибок"], ["throw new Error", "js", "medium", "Генерация собственной ошибки"], ["function", "js", "easy", "Объявление функции и return"], ["=> (Стрелочная)", "js", "easy", "Краткий синтаксис функции ES6"], ["Параметры по умолчанию", "js", "easy", "Значения аргументов по умолчанию"], ["...spread / ...rest", "js", "medium", "Распаковка и сбор аргументов"], ["Деструктуризация", "js", "medium", "Быстрое извлечение из {} и []"]], "JS · Циклы, массивы и объекты": [["for", "js", "easy", "Классический цикл со счётчиком"], ["for...of", "js", "easy", "Перебор значений массива"], ["for...in", "js", "medium", "Перебор ключей объекта"], ["while", "js", "easy", "Цикл с проверкой условия"], ["Array.push / pop", "js", "easy", "Добавить/удалить с конца"], ["Array.shift / unshift", "js", "easy", "Удалить/добавить в начало"], ["Array.splice()", "js", "medium", "Удаление/вставка по индексу"], ["Array.slice()", "js", "easy", "Копирование части массива"], ["Array.forEach()", "js", "easy", "Проход по каждому элементу"], ["Array.map()", "js", "medium", "Преобразование массива"], ["Array.filter()", "js", "medium", "Фильтрация по условию"], ["Array.reduce()", "js", "hard", "Свёртка массива в одно значение"], ["Array.find()", "js", "medium", "Поиск первого совпадения"], ["Array.some / every", "js", "medium", "Проверка хотя бы одного / всех"], ["Array.sort()", "js", "medium", "Сортировка массива"], ["Array.includes()", "js", "easy", "Проверка наличия элемента"], ["Object.keys / values / entries", "js", "medium", "Получение ключей и пар объекта"], ["Set / Map", "js", "hard", "Уникальные коллекции и словари"]], "JS · Строки, числа, даты и таймеры": [["String.trim()", "js", "easy", "Удаление пробелов по краям"], ["String.split()", "js", "easy", "Разбиение строки в массив"], ["Array.join()", "js", "easy", "Склейка массива в строку"], ["String.replace / replaceAll", "js", "easy", "Замена подстроки"], ["String.toUpperCase / Lower", "js", "easy", "Смена регистра символов"], ["String.includes / startsWith", "js", "easy", "Поиск подстроки в тексте"], ["String.slice()", "js", "easy", "Вырезание фрагмента строки"], ["Number / parseInt / parseFloat", "js", "easy", "Преобразование строки в число"], ["Number.toFixed()", "js", "easy", "Округление до N знаков"], ["Math.round / floor / ceil", "js", "easy", "Округление чисел"], ["Math.random()", "js", "easy", "Случайное число 0..1"], ["Math.max / min / abs", "js", "easy", "Максимум, минимум и модуль"], ["new Date()", "js", "medium", "Работа с датой и временем"], ["Date.now()", "js", "easy", "Текущее время в миллисекундах"], ["setTimeout()", "js", "medium", "Отложенный запуск функции"], ["setInterval()", "js", "medium", "Повторяющийся таймер"], ["JSON.stringify / parse", "js", "medium", "Упаковка и чтение JSON"]], "JS · DOM, события и Full-Stack API": [["document.getElementById()", "js", "easy", "Поиск элемента по id"], ["document.querySelector()", "js", "easy", "Поиск первого элемента по CSS"], ["document.querySelectorAll()", "js", "medium", "Поиск всех элементов по CSS"], ["element.textContent", "js", "easy", "Безопасная замена текста"], ["element.innerHTML", "js", "medium", "Вставка HTML-разметки"], ["element.style", "js", "easy", "Изменение inline-стилей"], ["element.classList", "js", "easy", "add / remove / toggle классов"], ["element.setAttribute()", "js", "medium", "Установка HTML-атрибута"], ["element.dataset", "js", "medium", "Чтение data-* атрибутов"], ["document.createElement()", "js", "medium", "Создание нового DOM-узла"], ["appendChild / remove", "js", "medium", "Вставка и удаление из DOM"], ["addEventListener()", "js", "easy", "Подписка на события UI"], ["e.preventDefault()", "js", "medium", "Отмена перезагрузки формы"], ["e.target.closest()", "js", "hard", "Делегирование событий"], ["new Promise()", "js", "hard", "Асинхронное обещание"], ["async / await", "js", "hard", "Современная асинхронность"], ["fetch() GET / POST", "js", "hard", "HTTP-запросы к Backend API"], ["localStorage", "js", "medium", "Локальное хранилище браузера"]]};
   const CATEGORY_META = {"HTML · Текст и заголовки": {"lang": "html", "color": "#f97316"}, "HTML · Списки, ссылки и медиа": {"lang": "html", "color": "#fb923c"}, "HTML · Таблицы и формы": {"lang": "html", "color": "#ea580c"}, "HTML · Семантика и атрибуты": {"lang": "html", "color": "#f59e0b"}, "CSS · Текст, шрифты и цвета": {"lang": "css", "color": "#38bdf8"}, "CSS · Блочная модель и позиция": {"lang": "css", "color": "#0ea5e9"}, "CSS · Flexbox и Grid": {"lang": "css", "color": "#6366f1"}, "CSS · Эффекты, анимации и адаптив": {"lang": "css", "color": "#8b5cf6"}, "JS · Основы, условия и функции": {"lang": "js", "color": "#eab308"}, "JS · Циклы, массивы и объекты": {"lang": "js", "color": "#d97706"}, "JS · Строки, числа, даты и таймеры": {"lang": "js", "color": "#10b981"}, "JS · DOM, события и Full-Stack API": {"lang": "js", "color": "#c084fc"}};
-  const SEED_LESSONS = {"<h1>–<h6>": {"name": "<h1>–<h6>", "enName": "HTML Heading Elements (Levels 1 to 6)", "lang": "html", "difficulty": "easy", "notebookDefinition": "Парные блочные теги <h1>–<h6> создают иерархию заголовков на веб-странице. Тег <h1> обозначает самую главную тему документа и по стандарту используется один раз на странице. Теги <h2> задают названия основных разделов, а <h3>–<h6> служат для подзаголовков внутри этих разделов. Правильная структура заголовков помогает пользователям быстро сканировать текст, а поисковым системам и программам чтения экрана — понимать смысл страницы.", "syntax": "<h1>Главный заголовок страницы</h1>\n<h2>Название первого раздела</h2>\n<h3>Подзаголовок внутри раздела</h3>", "parameters": [{"name": "<h1>", "type": "Главный уровень", "desc": "Основной заголовок всей страницы (обычно один на документ)."}, {"name": "<h2>", "type": "Раздел", "desc": "Заголовки крупных логических блоков и секций."}, {"name": "<h3>–<h6>", "type": "Подразделы", "desc": "Вложенные подзаголовки по убыванию важности."}], "keyRule": "Никогда не выбирай уровень заголовка только ради размера шрифта — размер всегда настраивается в CSS через font-size, а уровни h1–h6 отвечают строго за смысловую структуру документа.", "commonMistakes": "Не пропускай уровни (например, <h4> сразу после <h1>) и не используй <h1> для логотипа на всех внутренних страницах, если есть основной заголовок статьи.", "demoCode": {"html": "<article class=\"card\">\n  <h1>Основы веб-разработки</h1>\n  <p>Структура документа строится от главного к частному.</p>\n  <h2>1. Разметка HTML5</h2>\n  <h3>Заголовки и абзацы</h3>\n  <p>Каждый раздел начинается с понятного заголовка.</p>\n</article>", "css": "body { font-family: system-ui, sans-serif; padding: 20px; background: #0f1020; color: #f1f5f9; }\n.card { background: #1a1b33; border: 1px solid #353766; border-radius: 16px; padding: 20px; }\nh1 { color: #c4b5fd; margin: 0 0 8px; font-size: 24px; }\nh2 { color: #93c5fd; margin: 16px 0 6px; font-size: 18px; }\nh3 { color: #f9a8d4; margin: 10px 0 4px; font-size: 15px; }\np { color: #cbd5e1; margin: 0; line-height: 1.5; font-size: 14px; }", "js": ""}, "task": {"title": "Собери структуру статьи о космосе", "description": "Создай внутри страницы главный заголовок <h1> с названием статьи «Исследование Марса», ниже добавь два заголовка разделов <h2> («История миссий» и «Будущие колонии») и один подзаголовок <h3> внутри второго раздела.", "starterCode": {"html": "<main>\n  <!-- Напиши здесь h1, два h2 и один h3 -->\n  \n</main>", "css": "body { font-family: system-ui, sans-serif; padding: 20px; background: #0f1020; color: #f8fafc; }\nh1 { color: #c4b5fd; }\nh2 { color: #93c5fd; }\nh3 { color: #a7f3d0; }", "js": ""}, "hints": ["Для главного заголовка используй парный тег <h1>...</h1>, а для разделов — <h2>...</h2>.", "Структура должна выглядеть так: один <h1>, затем первый <h2>, затем второй <h2> и сразу под ним <h3>.", "<main>\n  <h1>Исследование Марса</h1>\n  <h2>История миссий</h2>\n  <h2>Будущие колонии</h2>\n  <h3>Жизнь под куполом</h3>\n</main>"]}}, "display: flex": {"name": "display: flex", "enName": "CSS Flexbox Layout", "lang": "css", "difficulty": "easy", "notebookDefinition": "Свойство display: flex превращает элемент в гибкий флекс-контейнер, а всех его прямых потомков — во флекс-элементы. По умолчанию элементы выстраиваются в одну горизонтальную строку вдоль главной оси (row) и автоматически подстраивают свои размеры под свободное пространство. С помощью свойств justify-content, align-items и gap можно за пару строк выровнять карточки, кнопки, меню навигации или идеально отцентрировать любой блок по вертикали и горизонтали.", "syntax": ".container {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n}", "parameters": [{"name": "flex-direction", "type": "row | column", "desc": "Задаёт направление главной оси: в строку (по умолчанию) или в столбец."}, {"name": "justify-content", "type": "flex-start | center | space-between", "desc": "Выравнивание элементов вдоль главной оси."}, {"name": "align-items", "type": "stretch | center | flex-start", "desc": "Выравнивание элементов вдоль поперечной оси."}, {"name": "gap", "type": "длина (px, rem)", "desc": "Равномерный промежуток между флекс-элементами без лишних margin."}], "keyRule": "Свойство display: flex всегда пишется РОДИТЕЛЮ, а не дочерним элементам. Если нужно, чтобы карточки переносились на новую строку на узком экране, добавь родителю flex-wrap: wrap.", "commonMistakes": "Частая ошибка — писать justify-content и align-items самой кнопке вместо её контейнера, или забывать, что при flex-direction: column оси меняются местами.", "demoCode": {"html": "<div class=\"bar\">\n  <div class=\"item\">HTML5</div>\n  <div class=\"item active\">CSS3 Flex</div>\n  <div class=\"item\">JavaScript</div>\n</div>", "css": "body { font-family: system-ui, sans-serif; padding: 24px; background: #0f1020; color: #fff; }\n.bar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n  padding: 16px;\n  background: #1a1b33;\n  border: 1px solid #353766;\n  border-radius: 16px;\n}\n.item {\n  padding: 10px 16px;\n  border-radius: 10px;\n  background: #27294a;\n  font-weight: 600;\n  font-size: 14px;\n}\n.item.active { background: #7c3aed; }", "js": ""}, "task": {"title": "Отцентрируй 3 карточки в ряд", "description": "Сделай контейнер .deck флекс-контейнером, выровняй три карточки по центру по горизонтали и вертикали, и задай между ними расстояние gap: 16px.", "starterCode": {"html": "<div class=\"deck\">\n  <div class=\"box\">01</div>\n  <div class=\"box\">02</div>\n  <div class=\"box\">03</div>\n</div>", "css": "body { margin: 0; background: #0f1020; font-family: system-ui, sans-serif; }\n.deck {\n  min-height: 220px;\n  /* Добавь display: flex, выравнивание по центру и gap */\n}\n.box {\n  width: 68px; height: 68px; border-radius: 14px;\n  background: #7c3aed; color: #fff; font-weight: 700;\n  display: grid; place-items: center;\n}", "js": ""}, "hints": ["Внутри селектора .deck добавь display: flex;.", "Для центрирования по обеим осям используй justify-content: center; и align-items: center;.", ".deck {\n  min-height: 220px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 16px;\n}"]}}, "addEventListener()": {"name": "addEventListener()", "enName": "EventTarget.addEventListener()", "lang": "js", "difficulty": "easy", "notebookDefinition": "Метод addEventListener() подписывает HTML-элемент (или окно браузера) на определённое событие — например, клик мыши, ввод текста, нажатие клавиши или отправку формы. Когда событие происходит, браузер автоматически вызывает переданную функцию-обработчик и передаёт в неё объект события (event). В отличие от устаревшего атрибута onclick, на один элемент можно повесить сколько угодно независимых обработчиков через addEventListener().", "syntax": "const btn = document.querySelector('#runBtn');\nbtn.addEventListener('click', (event) => {\n  console.log('Кнопка нажата!', event.target);\n});", "parameters": [{"name": "type", "type": "string", "desc": "Имя события без приставки on: 'click', 'input', 'keydown', 'submit'."}, {"name": "listener", "type": "Function", "desc": "Функция-обработчик, которая выполнится при наступлении события."}, {"name": "options", "type": "Object (необяз.)", "desc": "Дополнительные настройки, например { once: true } — сработать только один раз."}], "keyRule": "Имя события всегда пишется в нижнем регистре и БЕЗ слова «on» (правильно: 'click', неправильно: 'onclick'). Передавай саму функцию, а не её немедленный вызов (myFunc, а не myFunc()).", "commonMistakes": "Если написать btn.addEventListener('click', sayHi()), функция выполнится сразу при загрузке страницы, а при клике ничего не произойдёт.", "demoCode": {"html": "<div class=\"panel\">\n  <button id=\"tapBtn\">Нажми меня</button>\n  <p id=\"counter\">Кликов: 0</p>\n</div>", "css": "body { font-family: system-ui, sans-serif; padding: 24px; background: #0f1020; color: #f8fafc; }\n.panel { display: flex; align-items: center; gap: 16px; }\nbutton { background: #7c3aed; color: #fff; border: 0; padding: 12px 20px; border-radius: 12px; font-weight: 700; cursor: pointer; }\nbutton:hover { background: #6d28d9; }\np { font-size: 16px; font-weight: 600; color: #c4b5fd; }", "js": "let count = 0;\nconst btn = document.querySelector('#tapBtn');\nconst out = document.querySelector('#counter');\n\nbtn.addEventListener('click', () => {\n  count += 1;\n  out.textContent = 'Кликов: ' + count;\n  console.log('Новый счётчик:', count);\n});"}, "task": {"title": "Сделай переключатель статуса", "description": "Найди кнопку #toggleBtn и элемент #status. Повесь обработчик события 'click' через addEventListener(), который меняет текст #status на «Онлайн» и выводит в консоль сообщение 'Статус обновлён'.", "starterCode": {"html": "<button id=\"toggleBtn\">Включить</button>\n<p id=\"status\">Офлайн</p>", "css": "body { font-family: system-ui, sans-serif; padding: 24px; background: #0f1020; color: #fff; }\nbutton { background: #7c3aed; color: #fff; border: 0; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; }", "js": "const btn = document.querySelector('#toggleBtn');\nconst statusEl = document.querySelector('#status');\n\n// Добавь addEventListener ниже\n"}, "hints": ["Вызови метод btn.addEventListener('click', () => { ... });.", "Внутри функции измени statusEl.textContent = 'Онлайн' и вызови console.log('Статус обновлён').", "btn.addEventListener('click', () => {\n  statusEl.textContent = 'Онлайн';\n  console.log('Статус обновлён');\n});"]}}, "fetch()": {"name": "fetch()", "enName": "Fetch API (HTTP Requests)", "lang": "js", "difficulty": "medium", "notebookDefinition": "Функция fetch() — современный встроенный способ отправлять HTTP-запросы к серверу и получать данные без перезагрузки страницы (AJAX). Она возвращает Promise (обещание), которое разрешается в объект Response. Поскольку ответ приходит потоком, данные преобразуют в нужный формат вторым шагом — чаще всего через await response.json(). Перед разбором данных рекомендуется проверять флаг response.ok, чтобы вовремя отловить ошибки вроде 404 или 500.", "syntax": "async function loadUser() {\n  const res = await fetch('https://api.example.com/user/1');\n  if (!res.ok) throw new Error('Ошибка HTTP: ' + res.status);\n  const data = await res.json();\n  console.log(data);\n}", "parameters": [{"name": "url", "type": "string", "desc": "Адрес ресурса или API-эндпоинта, к которому отправляется запрос."}, {"name": "options.method", "type": "GET | POST | PUT | DELETE", "desc": "HTTP-метод запроса (по умолчанию 'GET')."}, {"name": "options.headers", "type": "Object", "desc": "Заголовки запроса, например { 'Content-Type': 'application/json' }."}, {"name": "options.body", "type": "string", "desc": "Тело запроса для POST/PUT, обычно обёрнутое в JSON.stringify(obj)."}], "keyRule": "fetch() не выбрасывает ошибку при статусах 404 или 500 — он падает в catch только при обрыве сети. Всегда проверяй if (!res.ok) вручную!", "commonMistakes": "Забывают поставить await перед res.json() и получают Promise { <pending> } вместо реального объекта данных.", "demoCode": {"html": "<div class=\"box\">\n  <button id=\"loadBtn\">Смоделировать API-ответ</button>\n  <pre id=\"result\">Нажми кнопку для теста...</pre>\n</div>", "css": "body { font-family: system-ui, sans-serif; padding: 20px; background: #0f1020; color: #f8fafc; }\nbutton { background: #7c3aed; color: #fff; border: 0; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; }\npre { margin-top: 12px; padding: 12px; background: #1a1b33; border-radius: 10px; color: #a7f3d0; font-size: 13px; }", "js": "async function demoFetch() {\n  // Используем data: URL чтобы пример работал даже без интернета\n  const url = 'data:application/json,' + encodeURIComponent(JSON.stringify({ student: 'Ali', score: 98, level: 'Pro' }));\n  const res = await fetch(url);\n  if (!res.ok) throw new Error('HTTP ' + res.status);\n  const data = await res.json();\n  document.querySelector('#result').textContent = JSON.stringify(data, null, 2);\n  console.log('Получено из API:', data.student);\n}\ndocument.querySelector('#loadBtn').addEventListener('click', demoFetch);"}, "task": {"title": "Напиши async-функцию загрузки данных", "description": "Напиши асинхронную функцию getProfile(url), которая делает запрос через await fetch(url), проверяет res.ok, парсит JSON через await res.json() и возвращает результат.", "starterCode": {"html": "<p>Проверь работу функции в консоли</p>", "css": "body { font-family: system-ui, sans-serif; padding: 20px; background: #0f1020; color: #cbd5e1; }", "js": "// Напиши async function getProfile(url)\n"}, "hints": ["Объяви функцию с ключевым словом async: async function getProfile(url) { ... }.", "Вызови const res = await fetch(url); проверь if (!res.ok) throw new Error('Error'); затем return await res.json();.", "async function getProfile(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error('HTTP ' + res.status);\n  return await res.json();\n}"]}}};
+  const SEED_LESSONS = {"<h1>–<h6>": {"name": "<h1>–<h6>", "enName": "HTML Heading Elements (Levels 1 to 6)", "lang": "html", "difficulty": "easy", "xp": 60, "def": {"ru": "Парные блочные теги <h1>–<h6> создают смысловую иерархию заголовков на веб-странице. Тег <h1> обозначает самую главную тему документа и по стандарту используется один раз на странице. Теги <h2> задают названия крупных разделов, а <h3>–<h6> — вложенные подзаголовки. Поисковые системы и программы чтения с экрана опираются именно на эту структуру, поэтому уровень заголовка нельзя выбирать только ради размера шрифта — размер всегда настраивается в CSS.", "en": "Heading elements <h1> through <h6> define six levels of section headings. <h1> is the primary page title (used once per page), <h2> defines major sections, and <h3>–<h6> create nested subheadings. Search engines and screen readers rely on this hierarchy, so never choose heading levels purely for visual size—use CSS font-size instead.", "uz": "<h1>–<h6> жуфт теглари саҳифадаги сарлавҳалар иерархиясини яратади. <h1> энг асосий сарлавҳа бўлиб, саҳифада бир марта ишлатилади. <h2> бўлимлар номини, <h3>–<h6> эса ички сарлавҳаларни белгилайди. Шрифт ўлчамини ҳар доим CSS орқали бошқаринг."}, "syntax": "<h1>Главный заголовок сайта</h1>\n<h2>Название раздела</h2>\n<h3>Заголовок карточки</h3>", "params": [["<h1>...</h1>", "Главный заголовок всей страницы (уровень 1 — самый важный)"], ["<h2>...</h2>", "Заголовки крупных логических разделов и секций (уровень 2)"], ["<h3>–<h6>", "Вложенные подзаголовки внутри разделов и карточек"]], "remember": {"ru": "У каждого заголовка обязательна закрывающая пара (</h1>), а <h1> на странице должен быть один. Не перескакивай через уровни (например, с <h1> сразу на <h4>).", "en": "Every heading tag requires a closing tag (</h1>), and keep a single <h1> per page without skipping levels.", "uz": "Ҳар бир сарлавҳа теги ёпилиши шарт (</h1>), саҳифада битта <h1> бўлиши керак."}, "taskDesc": {"ru": "Создай структуру мини-статьи во вкладке HTML: добавь главный заголовок <h1> с темой «Мой путь в Full-Stack», ниже подзаголовок раздела <h2> «План обучения» и подзаголовок <h3> «Первый шаг».", "en": "Build a mini-article outline in HTML: add an <h1> main heading, an <h2> section heading, and an <h3> subheading.", "uz": "HTML бўлимида мини-мақола тузинг: асосий <h1> сарлавҳа, <h2> бўлим сарлавҳаси ва <h3> кичик сарлавҳа қўшинг."}, "hints": {"ru": ["Тебе понадобятся три парных тега: <h1>, <h2> и <h3>.", "Каждый тег открывается <h1...> и обязательно закрывается со слешем </h1>.", "<h1>Мой путь в Full-Stack</h1>\n<h2>План обучения</h2>\n<h3>Первый шаг</h3>"], "en": ["You need three paired tags: <h1>, <h2>, and <h3>.", "Close every tag with a slash, e.g. </h1>.", "<h1>My Full-Stack Path</h1>\n<h2>Study Plan</h2>\n<h3>First Step</h3>"], "uz": ["Сизга учта жуфт тег керак: <h1>, <h2> ва <h3>.", "Ҳар бир тегни слеш билан ёпинг: </h1>.", "<h1>Full-Stack йўлим</h1>\n<h2>Ўқув режаси</h2>\n<h3>Биринчи қадам</h3>"]}, "starter": {"html": "<!-- Добавь <h1>, <h2> и <h3> ниже -->\n", "css": "body { font-family: 'Segoe UI', sans-serif; padding: 26px; background: #141122; color: #f5f0ff; }\nh1 { color: #c4a0ff; margin: 0 0 12px; font-size: 26px; }\nh2 { color: #7dd3fc; margin: 16px 0 8px; font-size: 19px; }\nh3 { color: #5eead4; margin: 12px 0 6px; font-size: 15px; }", "js": ""}, "solution": {"html": "<h1>Мой путь в Full-Stack</h1>\n<h2>План обучения</h2>\n<h3>Первый шаг: HTML5</h3>"}, "checks": [["html", "<h1\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</h1>", "Добавь непустой главный заголовок <h1>...</h1>."], ["html", "<h2\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</h2>", "Добавь подзаголовок раздела <h2>...</h2>."], ["html", "<h3\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</h3>", "Добавь подзаголовок <h3>...</h3>."]]}, "display: flex": {"name": "display: flex", "enName": "CSS Flexbox Layout Container", "lang": "css", "difficulty": "easy", "xp": 60, "def": {"ru": "Свойство display: flex превращает элемент в гибкий флекс-контейнер, а всех его прямых потомков — во флекс-элементы. По умолчанию элементы выстраиваются в одну горизонтальную строку и автоматически распределяют пространство. В связке с justify-content, align-items и gap Flexbox позволяет за пару строк идеально выровнять меню, карточки или отцентрировать любой блок по центру экрана.", "en": "Setting display: flex turns an element into a flex container and its direct children into flex items laid out along a flexible axis. Combined with justify-content, align-items, and gap, Flexbox effortlessly aligns navbars, cards, and centered layouts.", "uz": "display: flex хусусияти элементни мослашувчан флекс-контейнерга айлантиради. justify-content, align-items ва gap билан биргаликда карточкалар ва менюларни текислаш жуда осон бўлади."}, "syntax": ".row {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 16px;\n}", "params": [["flex-direction", "Направление оси: row (строка) или column (столбец)"], ["justify-content", "Выравнивание вдоль главной оси: flex-start | center | space-between"], ["align-items", "Выравнивание по поперечной оси: stretch | center | flex-start"], ["gap", "Чистый отступ между элементами (например, 12px или 16px)"]], "remember": {"ru": "display: flex всегда пишется РОДИТЕЛЮ, а не дочерним карточкам. Чтобы карточки переносились на новую строку на телефоне, добавь flex-wrap: wrap.", "en": "Always apply display: flex to the parent container, not to child items. Add flex-wrap: wrap for multi-line wrapping.", "uz": "display: flex ҳар доим ОНА контейнергa ёзилади. Янги қаторга ўтиш учун flex-wrap: wrap қўшинг."}, "taskDesc": {"ru": "Во вкладке CSS преврати контейнер .deck во флекс-контейнер: добавь display: flex, выровняй карточки по центру (justify-content: center и align-items: center) и задай расстояние gap: 16px.", "en": "In CSS, make .deck a flex container centered on both axes with a 16px gap.", "uz": "CSS да .deck контейнерини флекс қилинг, марказга текисланг ва gap: 16px қўшинг."}, "hints": {"ru": ["Добавь в .deck свойство display: flex;.", "Для центрирования напиши justify-content: center; и align-items: center;.", ".deck { min-height: 220px; display: flex; justify-content: center; align-items: center; gap: 16px; }"], "en": ["Add display: flex; inside .deck.", "Use justify-content: center; and align-items: center;.", "Add gap: 16px; to space the boxes."], "uz": [".deck ичига display: flex; ёзинг.", "justify-content: center; ва align-items: center; қўшинг.", "gap: 16px; орқали оралиқ беринг."]}, "starter": {"html": "<div class=\"deck\">\n  <div class=\"card\">HTML</div>\n  <div class=\"card\">CSS</div>\n  <div class=\"card\">JS</div>\n</div>", "css": "body { margin: 0; background: #141122; font-family: 'Segoe UI', sans-serif; }\n.deck {\n  min-height: 240px;\n  /* Напиши здесь display: flex, центрирование и gap */\n}\n.card {\n  width: 78px; height: 78px; border-radius: 16px;\n  background: linear-gradient(135deg, #a855f7, #6366f1);\n  color: #fff; font-weight: 800; display: grid; place-items: center;\n}", "js": ""}, "solution": {"css": "body { margin: 0; background: #141122; font-family: 'Segoe UI', sans-serif; }\n.deck {\n  min-height: 240px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 16px;\n}\n.card {\n  width: 78px; height: 78px; border-radius: 16px;\n  background: linear-gradient(135deg, #a855f7, #6366f1);\n  color: #fff; font-weight: 800; display: grid; place-items: center;\n}"}, "checks": [["css", "display\\s*:\\s*flex", "Добавь display: flex в правило .deck."], ["css", "justify-content\\s*:\\s*center", "Добавь justify-content: center."], ["css", "gap\\s*:", "Задай промежуток между карточками через gap."]]}, "addEventListener()": {"name": "addEventListener()", "enName": "EventTarget.addEventListener()", "lang": "js", "difficulty": "easy", "xp": 60, "def": {"ru": "Метод addEventListener() подписывает элемент страницы на конкретное событие — клик, ввод текста, нажатие клавиши или отправку формы. Когда событие происходит, браузер запускает переданную функцию-обработчик. В отличие от onclick, на один элемент можно повесить сколько угодно независимых обработчиков, не перезатирая предыдущие.", "en": "addEventListener() attaches an event handler to an element for events like click, input, keydown, or submit without overwriting other listeners.", "uz": "addEventListener() методи элементни click, input ёки keydown каби ҳодисаларга обуна қилади ва бир элементга бир нечта обработчик қўшиш имконини беради."}, "syntax": "const btn = document.querySelector('#btn');\nbtn.addEventListener('click', () => {\n  console.log('Кнопка нажата!');\n});", "params": [["type (строка)", "Имя события БЕЗ приставки on: 'click', 'input', 'keydown', 'submit'"], ["listener (функция)", "Функция-обработчик, которая выполнится при событии"], ["options (объект)", "Необязательные опции, например { once: true } — сработать один раз"]], "remember": {"ru": "Имя события пишется без «on» ('click', а не 'onclick'). Передавай саму функцию, а не её вызов со скобками.", "en": "Omit 'on' from event names ('click', not 'onclick') and pass a function reference rather than invoking it immediately.", "uz": "Ҳодиса номини «on» сиз ёзинг ('click') ва функцияни қавсларсиз узатинг."}, "taskDesc": {"ru": "Во вкладке JS повесь обработчик 'click' на кнопку #tapBtn через addEventListener(), который меняет текст элемента #msg на «Готово!» и выводит в консоль 'Клик засчитан'.", "en": "In JS, attach a 'click' listener to #tapBtn that updates #msg textContent and logs a message.", "uz": "JS да #tapBtn тугмасига addEventListener('click', ...) қўшинг ва #msg матнини янгиланг."}, "hints": {"ru": ["Используй btn.addEventListener('click', () => { ... });", "Внутри измени msg.textContent = 'Готово!' и вызови console.log('Клик засчитан').", "btn.addEventListener('click', () => {\n  msg.textContent = 'Готово!';\n  console.log('Клик засчитан');\n});"], "en": ["Call btn.addEventListener('click', () => { ... });", "Set msg.textContent = 'Done!' and call console.log().", "btn.addEventListener('click', () => { msg.textContent = 'Done!'; console.log('Clicked'); });"], "uz": ["btn.addEventListener('click', () => { ... }); ёзинг.", "msg.textContent = 'Тайёр!'; ва console.log() чақиринг.", "btn.addEventListener('click', () => { msg.textContent = 'Тайёр!'; console.log('OK'); });"]}, "starter": {"html": "<div class=\"box\">\n  <button id=\"tapBtn\">Нажми меня</button>\n  <p id=\"msg\">Ожидание клика...</p>\n</div>", "css": "body { font-family: 'Segoe UI', sans-serif; padding: 26px; background: #141122; color: #f5f0ff; }\nbutton { padding: 11px 20px; border: 0; border-radius: 12px; background: linear-gradient(120deg,#a855f7,#6366f1); color: #fff; font-weight: 700; cursor: pointer; }\np { margin-top: 14px; color: #c4b5fd; font-weight: 600; }", "js": "const btn = document.querySelector('#tapBtn');\nconst msg = document.querySelector('#msg');\n\n// Добавь addEventListener ниже\n"}, "solution": {"js": "const btn = document.querySelector('#tapBtn');\nconst msg = document.querySelector('#msg');\n\nbtn.addEventListener('click', () => {\n  msg.textContent = 'Готово!';\n  console.log('Клик засчитан');\n});"}, "checks": [["js", "addEventListener\\s*\\(\\s*['\"]click['\"]", "Вызови addEventListener('click', ...) на кнопке."], ["js", "textContent|innerText", "Измени текст элемента msg через textContent."]]}, "fetch() GET / POST": {"name": "fetch() GET / POST", "enName": "Fetch API — HTTP Requests", "lang": "js", "difficulty": "hard", "xp": 150, "def": {"ru": "Функция fetch() — современный стандарт браузера для отправки HTTP-запросов к серверу и получения данных без перезагрузки страницы. Она возвращает Promise, который разрешается в объект Response. Поскольку тело ответа приходит потоком, данные разбираются вторым шагом через await response.json(). Для POST-запросов передают объект настроек с method, headers и body: JSON.stringify(...).", "en": "fetch() sends asynchronous HTTP requests and returns a Promise resolving to a Response object. Parse JSON with await response.json() and always check response.ok.", "uz": "fetch() серверга HTTP-сўров юборади ва Promise қайтаради. Жавобни await response.json() орқали ўқийсиз ва response.ok ни текширасиз."}, "syntax": "const res = await fetch('/api/users');\nif (!res.ok) throw new Error('HTTP ' + res.status);\nconst data = await res.json();", "params": [["url", "Адрес API-эндпоинта или ресурса"], ["options.method", "HTTP-метод: 'GET' (по умолчанию), 'POST', 'PUT', 'DELETE'"], ["options.headers", "Заголовки запроса, например { 'Content-Type': 'application/json' }"], ["options.body", "Тело POST/PUT запроса в виде строки JSON.stringify(payload)"]], "remember": {"ru": "fetch() не выбрасывает ошибку при статусах 404 или 500 — он падает в catch только при обрыве сети. Всегда проверяй if (!res.ok) вручную!", "en": "fetch() only rejects on network failure, not HTTP 404/500. Always check if (!res.ok).", "uz": "fetch() 404 ёки 500 хатоларида catch га тушмайди — доимо if (!res.ok) ни текширинг."}, "taskDesc": {"ru": "Напиши во вкладке JS асинхронную функцию loadData(url), которая делает запрос через await fetch(url), проверяет res.ok, разбирает JSON через await res.json() и возвращает данные.", "en": "Write an async function loadData(url) that fetches url, checks res.ok, parses await res.json(), and returns it.", "uz": "JS да async function loadData(url) ёзинг: await fetch(url), res.ok текшируви ва await res.json()."}, "hints": {"ru": ["Объяви async function loadData(url) { ... }.", "Внутри: const res = await fetch(url); if (!res.ok) throw new Error(res.status);", "return await res.json();"], "en": ["Declare async function loadData(url) { ... }.", "Use const res = await fetch(url); and check if (!res.ok).", "Return await res.json();"], "uz": ["async function loadData(url) { ... } эълон қилинг.", "const res = await fetch(url); ва if (!res.ok) ёзинг.", "return await res.json();"]}, "starter": {"html": "<p id=\"out\">Напиши async-функцию loadData(url) во вкладке JS</p>", "css": "body { font-family: 'Segoe UI', sans-serif; padding: 24px; background: #141122; color: #c4b5fd; }", "js": "// Напиши async function loadData(url)\n"}, "solution": {"js": "async function loadData(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error('HTTP ' + res.status);\n  return await res.json();\n}\nconsole.log('loadData готова к работе');"}, "checks": [["js", "async\\s+function\\s+loadData", "Объяви async function loadData(url)."], ["js", "await\\s+fetch\\s*\\(", "Выполни запрос через await fetch(url)."], ["js", "res\\.json\\s*\\(|response\\.json\\s*\\(", "Преобразуй ответ через .json()."]]}};
 
   const ALL_ITEMS = [];
   const ITEM_MAP = {};
-  Object.keys(WEB_DATABASE).forEach((cat) => {
-    WEB_DATABASE[cat].forEach(([name, lang, diff, short]) => {
+  Object.entries(WEB_DATABASE).forEach(([cat, list]) => {
+    list.forEach(([name, lang, diff, short]) => {
       const obj = { name, lang, diff, short, category: cat };
       ALL_ITEMS.push(obj);
       ITEM_MAP[name.toLowerCase()] = obj;
@@ -20,835 +22,1025 @@
   });
 
   const XP_BY_DIFF = { easy: 60, medium: 100, hard: 150 };
-  const LANG_TABS = [
-    { id: 'html', label: 'index.html', color: '#f97316' },
-    { id: 'css', label: 'style.css', color: '#38bdf8' },
-    { id: 'js', label: 'script.js', color: '#facc15' }
-  ];
-
-  const DEFAULT_SANDBOX = {
-    html: "<main class=\"hero\">\n  <span class=\"pill\">VS SCHOOL STUDIO</span>\n  <h1>Мой первый интерактивный сайт</h1>\n  <p>Меняй HTML, CSS и JavaScript — результат обновляется мгновенно.</p>\n  <button id=\"magicBtn\">Запустить эффект</button>\n  <p id=\"out\"></p>\n</main>",
-    css: "body {\n  margin: 0;\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n  background: radial-gradient(circle at top, #1e1b4b, #090a14);\n  font-family: system-ui, sans-serif;\n  color: #f8fafc;\n}\n.hero {\n  max-width: 460px;\n  padding: 28px;\n  border-radius: 20px;\n  background: rgba(255,255,255,0.05);\n  border: 1px solid rgba(167,139,250,0.3);\n  text-align: center;\n}\n.pill {\n  display: inline-block;\n  font-size: 11px;\n  font-weight: 800;\n  letter-spacing: 0.08em;\n  color: #c4b5fd;\n  margin-bottom: 10px;\n}\nbutton {\n  margin-top: 12px;\n  padding: 11px 20px;\n  border-radius: 12px;\n  border: 0;\n  background: linear-gradient(135deg, #8b5cf6, #6366f1);\n  color: #fff;\n  font-weight: 700;\n  cursor: pointer;\n}",
-    js: "let count = 0;\ndocument.querySelector('#magicBtn').addEventListener('click', () => {\n  count++;\n  document.querySelector('#out').textContent = 'Запусков: ' + count;\n  console.log('Клик #' + count);\n});"
+  const LANGS = ['html', 'css', 'js'];
+  const LANG_META = {
+    html: { file: 'index.html', short: 'HTML', accent: '#fb923c' },
+    css: { file: 'style.css', short: 'CSS', accent: '#38bdf8' },
+    js: { file: 'script.js', short: 'JS', accent: '#fbbf24' }
   };
+  const PAIR_MAP = { '(': ')', '{': '}', '[': ']', '"': '"', "'": "'" };
+  const CLOSERS = [')', '}', ']', '"', "'"];
 
-  const UI_TEXT = {
-    ru: {
-      sub: ALL_ITEMS.length + ' команд · HTML · CSS · JS',
-      tabRef: 'Справочник',
-      tabPractice: 'Тренажёр',
-      tabSandbox: 'Песочница',
-      searchPh: 'Найти команду (например: flex, fetch, form) или ввести любую свою для ИИ...',
-      aiBtn: 'ИИ-разбор',
-      all: 'Все',
-      backToList: 'Ко всем ' + ALL_ITEMS.length + ' командам',
-      openNote: 'Открыть конспект',
-      defTitle: 'Подробное определение (в тетрадь)',
-      syntaxTitle: 'Синтаксис и шаблон',
-      paramsTitle: 'Разбор атрибутов и параметров',
-      ruleTitle: 'Записать в тетрадь',
-      mistakeTitle: 'Частые ошибки',
-      copyDef: 'Копировать конспект',
-      toPractice: 'Практика по теме',
-      resetLab: 'Сброс',
-      toSandbox: 'В Песочницу',
-      checkBtn: 'Проверить решение',
-      checking: 'Проверяю...',
-      hintBtn: 'Подсказка',
-      newTask: 'Другая задача',
-      clearSheet: 'Чистый лист',
-      downloadHtml: 'Скачать .html',
-      loading: 'ИИ-преподаватель готовит подробный конспект и живой пример...',
-      progressTitle: 'Мой прогресс в VS School'
-    },
-    en: {
-      sub: ALL_ITEMS.length + ' commands · HTML · CSS · JS',
-      tabRef: 'Reference',
-      tabPractice: 'Practice',
-      tabSandbox: 'Sandbox',
-      searchPh: 'Search any command (flex, fetch, form) or type a custom topic for AI...',
-      aiBtn: 'AI Explain',
-      all: 'All',
-      backToList: 'All ' + ALL_ITEMS.length + ' commands',
-      openNote: 'Open guide',
-      defTitle: 'Full Notebook Definition',
-      syntaxTitle: 'Syntax & Pattern',
-      paramsTitle: 'Attributes & Parameters',
-      ruleTitle: 'Key Rule to Remember',
-      mistakeTitle: 'Common Mistakes',
-      copyDef: 'Copy Notes',
-      toPractice: 'Practice This',
-      resetLab: 'Reset',
-      toSandbox: 'Open in Sandbox',
-      checkBtn: 'Check Solution',
-      checking: 'Checking...',
-      hintBtn: 'Hint',
-      newTask: 'New Task',
-      clearSheet: 'Blank Slate',
-      downloadHtml: 'Download .html',
-      loading: 'AI mentor is preparing your detailed guide & live example...',
-      progressTitle: 'My VS School Progress'
-    },
-    uz: {
-      sub: ALL_ITEMS.length + ' buyruq · HTML · CSS · JS',
-      tabRef: 'Qo‘llanma',
-      tabPractice: 'Trenajyor',
-      tabSandbox: 'Qumdon',
-      searchPh: 'Buyruq qidiring (flex, fetch, form) yoki istalgan mavzuni AI ga bering...',
-      aiBtn: 'AI tahlil',
-      all: 'Barchasi',
-      backToList: 'Barcha ' + ALL_ITEMS.length + ' buyruqqa',
-      openNote: 'Konspektni ochish',
-      defTitle: 'Daftarga yozish uchun to‘liq ta’rif',
-      syntaxTitle: 'Sintaksis va namuna',
-      paramsTitle: 'Atribut va parametrlar',
-      ruleTitle: 'Daftarga yozib qo‘ying',
-      mistakeTitle: 'Ko‘p uchraydigan xatolar',
-      copyDef: 'Konspektni nusxalash',
-      toPractice: 'Amaliyotga o‘tish',
-      resetLab: 'Tiklash',
-      toSandbox: 'Qumdonga',
-      checkBtn: 'Yechimni tekshirish',
-      checking: 'Tekshirilmoqda...',
-      hintBtn: 'Yordam',
-      newTask: 'Boshqa masala',
-      clearSheet: 'Toza varaq',
-      downloadHtml: '.html yuklab olish',
-      loading: 'AI ustoz batafsil konspekt va jonli misol tayyorlamoqda...',
-      progressTitle: 'VS School natijalarim'
-    }
+  const DEFAULT_CODE = {
+    html: "<main class=\"page\">\n  <span class=\"tag\"><i></i> МОЯ ПЕРВАЯ ИДЕЯ В ИНТЕРНЕТЕ</span>\n  <h1>Большие идеи.<br><em>Первая строка кода.</em></h1>\n  <p class=\"intro\">Здесь начинается мой путь в веб-разработке.\nМеняй текст, добавляй цвета и создавай своё.</p>\n  <button onclick=\"createMagic()\">Добавить немного магии <span>↗</span></button>\n  <p id=\"message\" aria-live=\"polite\">Нажми на кнопку — и посмотри, что произойдёт.</p>\n  <section class=\"cards\">\n    <article><b>01 / HTML</b><h2>Придай форму</h2><p>Заголовки, тексты и смысл.</p></article>\n    <article><b>02 / CSS</b><h2>Добавь характер</h2><p>Цвет, движение и настроение.</p></article>\n    <article><b>03 / JS</b><h2>Оживи идею</h2><p>Действия, события и открытия.</p></article>\n  </section>\n  <footer>СОЗДАНО МНОЙ · VS SCHOOL</footer>\n</main>",
+    css: "* { box-sizing: border-box; }\nbody {\n  margin: 0;\n  min-height: 100vh;\n  font-family: \"Segoe UI\", sans-serif;\n  color: #f3f0ff;\n  background: radial-gradient(ellipse at 20% 0%, #382464, transparent 65%), #121223;\n}\n.page { max-width: 960px; margin: auto; padding: 46px 32px 24px; }\n.tag { display: inline-flex; align-items: center; gap: 9px; font-size: 10px; letter-spacing: 2px; color: #bdb1e5; }\n.tag i { width: 6px; height: 6px; border-radius: 50%; background: #a6efdc; box-shadow: 0 0 14px #a6efdc; }\nh1 { font-size: clamp(32px, 5vw, 58px); line-height: 1.12; letter-spacing: -2px; margin: 24px 0 20px; }\nh1 em { font-style: normal; background: linear-gradient(100deg, #c3a4ff, #86d7ed); color: transparent; background-clip: text; }\n.intro { color: #bcb7d1; font-size: 15px; line-height: 1.8; max-width: 540px; }\nbutton { display: inline-flex; align-items: center; gap: 24px; margin-top: 15px; padding: 16px 22px; border: 0; border-radius: 15px; background: linear-gradient(120deg, #9470f6, #6168df); color: white; font-weight: 700; cursor: pointer; box-shadow: 0 10px 30px #9163ed35; transition: transform .25s, box-shadow .25s; }\nbutton:hover { transform: translateY(-3px); box-shadow: 0 14px 38px #9163ed65; }\n#message { min-height: 32px; font-size: 12px; color: #a9a1c2; margin: 15px 0 30px; }\n.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }\narticle { padding: 21px 18px; border: 1px solid #ffffff18; border-radius: 18px; background: linear-gradient(140deg, #ffffff0e, #ffffff03); }\narticle b { font-size: 10px; letter-spacing: 1px; color: #ac9fdc; }\narticle h2 { font-size: 16px; margin: 18px 0 9px; }\narticle p { font-size: 12px; line-height: 1.6; color: #a9a1c2; margin: 0; }\nfooter { margin-top: 30px; font-size: 9px; letter-spacing: 2px; color: #88829e; }\n.spark { animation: glow .6s ease; }\n@keyframes glow { 50% { filter: brightness(1.35); transform: translateY(-4px); } }\n@media(max-width: 520px) { .page { padding: 32px 22px; } .cards { grid-template-columns: 1fr; } }\n",
+    js: "let clicks = 0;\nconst ideas = [\n  \"Всё начинается с любопытства. Первый шаг уже сделан!\",\n  \"Попробуй изменить цвет кнопки во вкладке CSS.\",\n  \"А теперь придумай свой заголовок во вкладке HTML.\"\n];\n\nfunction createMagic() {\n  const message = document.getElementById(\"message\");\n  message.textContent = ideas[clicks % ideas.length];\n  clicks += 1;\n  console.log('Магия сработала! Клик #' + clicks);\n  const cards = document.querySelector(\".cards\");\n  cards.classList.remove(\"spark\");\n  void cards.offsetWidth;\n  cards.classList.add(\"spark\");\n}\n"
   };
-
-  function injectStyles() {
-    if (document.getElementById('vs11-studio-css')) return;
-    const style = document.createElement('style');
-    style.id = 'vs11-studio-css';
-    style.textContent = "\n/* ===== VS SCHOOL v11 — CLEAN, SPACIOUS, BUG-FREE DESIGN ===== */\n.vs11-root {\n  --bg: #0c0d18;\n  --surface: #131526;\n  --surface-2: #1a1d34;\n  --surface-3: #232746;\n  --border: rgba(154, 168, 224, 0.14);\n  --border-hi: rgba(167, 139, 250, 0.36);\n  --text: #f0f2ff;\n  --muted: #9aa3c7;\n  --dim: #6f789c;\n  --accent: #8b5cf6;\n  --accent-2: #6366f1;\n  --accent-soft: rgba(139, 92, 246, 0.14);\n  --accent-glow: rgba(139, 92, 246, 0.28);\n  --html: #f97316;\n  --css: #38bdf8;\n  --js: #facc15;\n  --mint: #34d399;\n  --rose: #fb7185;\n  --code-bg: #090a13;\n  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;\n  color: var(--text);\n  background: var(--bg);\n  border: 1px solid var(--border);\n  border-radius: 22px;\n  overflow: hidden;\n  display: flex;\n  flex-direction: column;\n  box-shadow: 0 18px 48px rgba(4, 6, 18, 0.42);\n  position: relative;\n  box-sizing: border-box;\n}\n.vs11-root *, .vs11-root *::before, .vs11-root *::after { box-sizing: border-box; }\n\nbody.light-theme .vs11-root,\nhtml.light-theme .vs11-root,\n[data-theme=\"light\"] .vs11-root {\n  --bg: #f6f7fc;\n  --surface: #ffffff;\n  --surface-2: #f1f3fa;\n  --surface-3: #e7eaf6;\n  --border: rgba(71, 85, 130, 0.14);\n  --border-hi: rgba(124, 58, 237, 0.34);\n  --text: #16182c;\n  --muted: #525b7a;\n  --dim: #7b84a6;\n  --accent: #7c3aed;\n  --accent-2: #4f46e5;\n  --accent-soft: rgba(124, 58, 237, 0.10);\n  --accent-glow: rgba(124, 58, 237, 0.22);\n  --code-bg: #101222;\n}\n\n/* ===== 1. CLEAN SINGLE-ROW TOPBAR ===== */\n.vs11-topbar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  padding: 13px 22px;\n  background: var(--surface);\n  border-bottom: 1px solid var(--border);\n}\n.vs11-brand {\n  display: flex;\n  align-items: center;\n  gap: 11px;\n  flex-shrink: 0;\n}\n.vs11-logo {\n  width: 38px;\n  height: 38px;\n  border-radius: 12px;\n  background: linear-gradient(135deg, var(--accent), var(--accent-2));\n  color: #fff;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-family: 'JetBrains Mono', monospace;\n  font-weight: 800;\n  font-size: 13px;\n  box-shadow: 0 6px 18px var(--accent-glow);\n}\n.vs11-brand-name {\n  font-size: 15px;\n  font-weight: 800;\n  letter-spacing: -0.02em;\n  display: flex;\n  align-items: center;\n  gap: 7px;\n}\n.vs11-live-dot {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--mint);\n  box-shadow: 0 0 8px var(--mint);\n}\n.vs11-brand-sub {\n  font-size: 11px;\n  color: var(--muted);\n  font-weight: 600;\n  margin-top: 1px;\n}\n\n.vs11-nav {\n  display: inline-flex;\n  align-items: center;\n  background: var(--surface-2);\n  border: 1px solid var(--border);\n  border-radius: 13px;\n  padding: 4px;\n  gap: 4px;\n}\n.vs11-nav-btn {\n  border: 0;\n  background: transparent;\n  color: var(--muted);\n  font-family: inherit;\n  font-size: 12.5px;\n  font-weight: 700;\n  padding: 8px 15px;\n  border-radius: 9px;\n  cursor: pointer;\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  transition: all 0.18s ease;\n  white-space: nowrap;\n}\n.vs11-nav-btn:hover { color: var(--text); }\n.vs11-nav-btn.active {\n  background: linear-gradient(135deg, var(--accent), var(--accent-2));\n  color: #fff;\n  box-shadow: 0 4px 14px var(--accent-glow);\n}\n\n.vs11-top-right {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-shrink: 0;\n}\n.vs11-prog-btn {\n  border: 1px solid var(--border);\n  background: var(--surface-2);\n  color: var(--text);\n  border-radius: 11px;\n  padding: 7px 12px;\n  font-family: inherit;\n  font-size: 12px;\n  font-weight: 700;\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  cursor: pointer;\n  transition: border-color 0.18s;\n  white-space: nowrap;\n}\n.vs11-prog-btn:hover { border-color: var(--accent); }\n.vs11-lang-switch {\n  display: inline-flex;\n  background: var(--surface-2);\n  border: 1px solid var(--border);\n  border-radius: 10px;\n  padding: 3px;\n}\n.vs11-lang-opt {\n  border: 0;\n  background: transparent;\n  color: var(--muted);\n  font-family: inherit;\n  font-size: 11px;\n  font-weight: 800;\n  padding: 5px 8px;\n  border-radius: 7px;\n  cursor: pointer;\n}\n.vs11-lang-opt.active { background: var(--accent); color: #fff; }\n\n/* ===== 2. MAIN CONTENT AREA ===== */\n.vs11-content {\n  padding: 22px;\n  display: flex;\n  flex-direction: column;\n  gap: 20px;\n}\n\n/* Search + AI Magic Banner (Spacious & Clean) */\n.vs11-search-bar {\n  background: linear-gradient(135deg, var(--surface), var(--surface-2));\n  border: 1px solid var(--border);\n  border-radius: 18px;\n  padding: 18px 20px;\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n.vs11-search-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-wrap: wrap;\n}\n.vs11-search-input-wrap {\n  flex: 1 1 280px;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  background: var(--bg);\n  border: 1px solid var(--border);\n  border-radius: 12px;\n  padding: 10px 14px;\n  transition: border-color 0.18s, box-shadow 0.18s;\n}\n.vs11-search-input-wrap:focus-within {\n  border-color: var(--accent);\n  box-shadow: 0 0 0 3px var(--accent-soft);\n}\n.vs11-search-input {\n  flex: 1;\n  background: transparent;\n  border: 0;\n  outline: none;\n  color: var(--text);\n  font-family: inherit;\n  font-size: 13.5px;\n  font-weight: 500;\n}\n.vs11-search-input::placeholder { color: var(--dim); }\n\n.vs11-filter-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.vs11-pill {\n  border: 1px solid var(--border);\n  background: var(--surface);\n  color: var(--muted);\n  font-family: inherit;\n  font-size: 12px;\n  font-weight: 700;\n  padding: 7px 13px;\n  border-radius: 99px;\n  cursor: pointer;\n  transition: all 0.16s;\n}\n.vs11-pill:hover { color: var(--text); border-color: var(--border-hi); }\n.vs11-pill.active {\n  background: var(--accent);\n  border-color: var(--accent);\n  color: #fff;\n  box-shadow: 0 4px 12px var(--accent-glow);\n}\n\n/* Category Section & Cards Grid */\n.vs11-cat-section {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n.vs11-cat-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n}\n.vs11-cat-title {\n  font-size: 15px;\n  font-weight: 800;\n  display: flex;\n  align-items: center;\n  gap: 9px;\n}\n.vs11-dot {\n  width: 9px;\n  height: 9px;\n  border-radius: 50%;\n  flex-shrink: 0;\n}\n.vs11-cards-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));\n  gap: 12px;\n}\n.vs11-card {\n  background: var(--surface);\n  border: 1px solid var(--border);\n  border-radius: 16px;\n  padding: 15px 16px;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  gap: 10px;\n  cursor: pointer;\n  text-align: left;\n  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;\n}\n.vs11-card:hover {\n  transform: translateY(-2px);\n  border-color: var(--border-hi);\n  box-shadow: 0 10px 26px rgba(0,0,0,0.22);\n}\n.vs11-card-top {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.vs11-card-code {\n  font-family: 'JetBrains Mono', 'Fira Code', monospace;\n  font-size: 14px;\n  font-weight: 800;\n  color: var(--text);\n  word-break: break-word;\n}\n.vs11-card-short {\n  font-size: 12.5px;\n  color: var(--muted);\n  line-height: 1.48;\n}\n.vs11-card-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  font-size: 11.5px;\n  font-weight: 700;\n  color: var(--accent);\n  padding-top: 4px;\n}\n\n/* Badges & Buttons */\n.vs11-badge {\n  display: inline-flex;\n  align-items: center;\n  padding: 3px 9px;\n  border-radius: 99px;\n  font-size: 10.5px;\n  font-weight: 800;\n  letter-spacing: 0.04em;\n  text-transform: uppercase;\n  flex-shrink: 0;\n}\n.vs11-badge.html { background: rgba(249, 115, 22, 0.16); color: #fb923c; }\n.vs11-badge.css { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }\n.vs11-badge.js { background: rgba(250, 204, 21, 0.16); color: #facc15; }\n\n.vs11-btn {\n  border: 1px solid var(--border);\n  background: var(--surface-2);\n  color: var(--text);\n  font-family: inherit;\n  font-size: 12.5px;\n  font-weight: 700;\n  padding: 9px 14px;\n  border-radius: 11px;\n  cursor: pointer;\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  transition: all 0.16s;\n  white-space: nowrap;\n}\n.vs11-btn:hover { border-color: var(--accent); transform: translateY(-1px); }\n.vs11-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }\n.vs11-btn-primary {\n  background: linear-gradient(135deg, var(--accent), var(--accent-2));\n  border-color: transparent;\n  color: #fff;\n  box-shadow: 0 6px 18px var(--accent-glow);\n}\n.vs11-btn-primary:hover { filter: brightness(1.07); border-color: transparent; }\n\n/* ===== 3. LESSON DETAIL VIEW (DOCS + STICKY COMPACT LIVE LAB) ===== */\n.vs11-detail-bar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  flex-wrap: wrap;\n}\n.vs11-detail-grid {\n  display: grid;\n  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);\n  gap: 20px;\n  align-items: start;\n}\n.vs11-docs-col {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  min-width: 0;\n}\n.vs11-doc-hero {\n  background: linear-gradient(135deg, var(--surface), var(--surface-2));\n  border: 1px solid var(--border);\n  border-radius: 18px;\n  padding: 20px 22px;\n  position: relative;\n  overflow: hidden;\n}\n.vs11-doc-hero::before {\n  content: \"\";\n  position: absolute;\n  top: 0; left: 0; right: 0; height: 3px;\n  background: linear-gradient(90deg, var(--accent), var(--css), var(--mint));\n}\n.vs11-doc-title {\n  font-family: 'JetBrains Mono', monospace;\n  font-size: 26px;\n  font-weight: 800;\n  margin: 10px 0 4px;\n  letter-spacing: -0.02em;\n}\n.vs11-doc-en {\n  font-size: 13px;\n  color: var(--muted);\n  font-weight: 600;\n  margin-bottom: 16px;\n}\n.vs11-box {\n  background: var(--surface);\n  border: 1px solid var(--border);\n  border-radius: 16px;\n  padding: 18px 20px;\n}\n.vs11-box-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin-bottom: 10px;\n}\n.vs11-box-title {\n  font-size: 11.5px;\n  font-weight: 800;\n  text-transform: uppercase;\n  letter-spacing: 0.06em;\n  color: var(--accent);\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n}\n.vs11-prose {\n  margin: 0;\n  font-size: 14px;\n  line-height: 1.72;\n  color: var(--text);\n  font-weight: 500;\n}\n.vs11-code-block {\n  margin: 0;\n  padding: 14px 16px;\n  background: var(--code-bg);\n  border: 1px solid rgba(154,168,224,0.16);\n  border-radius: 12px;\n  font-family: 'JetBrains Mono', 'Fira Code', monospace;\n  font-size: 12.5px;\n  line-height: 1.65;\n  color: #e2e8f0;\n  overflow-x: auto;\n  white-space: pre;\n}\n.vs11-param-list { display: flex; flex-direction: column; gap: 9px; }\n.vs11-param-item {\n  background: var(--surface-2);\n  border: 1px solid var(--border);\n  border-radius: 12px;\n  padding: 11px 14px;\n}\n.vs11-param-name { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 800; color: var(--css); }\n.vs11-param-type { font-size: 11px; font-weight: 700; color: var(--dim); background: var(--surface-3); padding: 2px 8px; border-radius: 6px; margin-left: 8px; }\n.vs11-param-desc { font-size: 13px; color: var(--muted); margin-top: 5px; line-height: 1.5; }\n\n.vs11-callout-rule {\n  background: var(--accent-soft);\n  border: 1px solid var(--border-hi);\n  border-left: 4px solid var(--accent);\n  border-radius: 14px;\n  padding: 15px 18px;\n}\n.vs11-callout-warn {\n  background: rgba(251, 113, 133, 0.08);\n  border: 1px solid rgba(251, 113, 133, 0.28);\n  border-left: 4px solid var(--rose);\n  border-radius: 14px;\n  padding: 15px 18px;\n}\n\n/* Sticky Compact Live Lab (NO BLACK VOID!) */\n.vs11-lab-card {\n  position: sticky;\n  top: 16px;\n  background: var(--surface);\n  border: 1px solid var(--border);\n  border-radius: 18px;\n  overflow: hidden;\n  display: flex;\n  flex-direction: column;\n}\n.vs11-lab-bar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding: 10px 14px;\n  background: var(--surface-2);\n  border-bottom: 1px solid var(--border);\n  flex-wrap: wrap;\n}\n.vs11-file-tabs { display: inline-flex; gap: 4px; }\n.vs11-file-tab {\n  border: 1px solid transparent;\n  background: transparent;\n  color: var(--muted);\n  font-family: 'JetBrains Mono', monospace;\n  font-size: 11.5px;\n  font-weight: 700;\n  padding: 6px 10px;\n  border-radius: 8px;\n  cursor: pointer;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n.vs11-file-tab.active {\n  background: var(--surface);\n  border-color: var(--border-hi);\n  color: var(--text);\n}\n\n/* Fixed-height Editor & Preview (clean proportions!) */\n.vs11-editor-wrap {\n  position: relative;\n  height: 250px;\n  background: var(--code-bg);\n  display: flex;\n  overflow: hidden;\n  border-bottom: 1px solid var(--border);\n}\n.vs11-editor-wrap.tall { height: 480px; border-bottom: 0; border-right: 1px solid var(--border); }\n.vs11-gutter {\n  width: 40px;\n  padding: 14px 6px;\n  margin: 0;\n  text-align: right;\n  font-family: 'JetBrains Mono', monospace;\n  font-size: 12px;\n  line-height: 1.6;\n  color: #4f597b;\n  background: rgba(255,255,255,0.02);\n  border-right: 1px solid rgba(255,255,255,0.05);\n  user-select: none;\n  overflow: hidden;\n  flex-shrink: 0;\n}\n.vs11-ed-layer { position: relative; flex: 1; overflow: hidden; }\n.vs11-ed-pre, .vs11-ed-ta {\n  position: absolute;\n  inset: 0;\n  margin: 0;\n  padding: 14px;\n  font-family: 'JetBrains Mono', 'Fira Code', monospace;\n  font-size: 12.5px;\n  line-height: 1.6;\n  tab-size: 2;\n  white-space: pre;\n  overflow: auto;\n  border: 0;\n  outline: none;\n}\n.vs11-ed-pre { color: #e2e8f0; pointer-events: none; z-index: 1; }\n.vs11-ed-ta { background: transparent; color: transparent; caret-color: #a78bfa; resize: none; z-index: 2; }\n.vs11-ed-ta::selection { background: rgba(139, 92, 246, 0.35); }\n\n/* Clean Syntax Token Colors */\n.tok-com { color: #64748b; font-style: italic; }\n.tok-tag { color: #f472b6; }\n.tok-attr { color: #38bdf8; }\n.tok-str { color: #34d399; }\n.tok-kw { color: #c084fc; font-weight: 600; }\n.tok-num { color: #fbbf24; }\n.tok-prop { color: #93c5fd; }\n\n.vs11-preview-wrap {\n  height: 270px;\n  display: flex;\n  flex-direction: column;\n  background: #0d0f1a;\n}\n.vs11-preview-wrap.tall { height: 480px; }\n.vs11-browser-bar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 8px 12px;\n  background: #15172a;\n  border-bottom: 1px solid rgba(154,168,224,0.12);\n  gap: 10px;\n}\n.vs11-dots { display: flex; gap: 6px; }\n.vs11-dots span { width: 9px; height: 9px; border-radius: 50%; }\n.vs11-dots span:nth-child(1) { background: #fb7185; }\n.vs11-dots span:nth-child(2) { background: #fbbf24; }\n.vs11-dots span:nth-child(3) { background: #34d399; }\n.vs11-url {\n  flex: 1;\n  font-family: 'JetBrains Mono', monospace;\n  font-size: 11px;\n  color: #8b95b8;\n  background: rgba(0,0,0,0.28);\n  padding: 3px 10px;\n  border-radius: 6px;\n  text-align: center;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.vs11-iframe { flex: 1; width: 100%; border: 0; background: #0f1020; }\n.vs11-console {\n  max-height: 92px;\n  overflow-y: auto;\n  background: #070810;\n  border-top: 1px solid rgba(154,168,224,0.16);\n  padding: 7px 12px;\n  font-family: 'JetBrains Mono', monospace;\n  font-size: 11.5px;\n  color: #a7f3d0;\n}\n.vs11-console-line.err { color: #fb7185; }\n\n/* Split Workbench (Practice & Sandbox) */\n.vs11-split {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n}\n.vs11-feedback {\n  padding: 12px 15px;\n  border-radius: 12px;\n  font-size: 13px;\n  font-weight: 600;\n  line-height: 1.5;\n}\n.vs11-feedback.ok { background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.4); color: var(--mint); }\n.vs11-feedback.err { background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.35); color: var(--rose); }\n.vs11-hint {\n  background: var(--surface-2);\n  border: 1px dashed var(--accent);\n  border-radius: 12px;\n  padding: 12px 14px;\n  font-family: 'JetBrains Mono', monospace;\n  font-size: 12.5px;\n  white-space: pre-wrap;\n  color: var(--text);\n}\n\n/* Progress Drawer */\n.vs11-backdrop {\n  position: fixed;\n  inset: 0;\n  background: rgba(6, 7, 15, 0.6);\n  backdrop-filter: blur(4px);\n  z-index: 9990;\n  display: flex;\n  justify-content: flex-end;\n}\n.vs11-drawer {\n  width: min(380px, 92vw);\n  height: 100%;\n  background: var(--surface);\n  border-left: 1px solid var(--border-hi);\n  padding: 24px;\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n  overflow-y: auto;\n}\n.vs11-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }\n.vs11-stat-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }\n.vs11-stat-lbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }\n.vs11-stat-val { font-size: 22px; font-weight: 800; margin-top: 4px; }\n\n.vs11-loader { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 64px 20px; color: var(--muted); }\n.vs11-spinner { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--surface-3); border-top-color: var(--accent); animation: vs11Spin 0.8s linear infinite; }\n@keyframes vs11Spin { to { transform: rotate(360deg); } }\n\n.vs11-toast {\n  position: fixed; bottom: 24px; right: 24px;\n  background: var(--surface); border: 1px solid var(--accent); color: var(--text);\n  padding: 11px 16px; border-radius: 13px; box-shadow: 0 14px 34px rgba(0,0,0,0.42);\n  font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 9px; z-index: 9999;\n}\n\n@media (max-width: 1024px) {\n  .vs11-topbar { flex-wrap: wrap; }\n  .vs11-detail-grid { grid-template-columns: 1fr; }\n  .vs11-lab-card { position: static; }\n  .vs11-split { grid-template-columns: 1fr; }\n  .vs11-editor-wrap.tall { height: 320px; border-right: 0; border-bottom: 1px solid var(--border); }\n  .vs11-preview-wrap.tall { height: 340px; }\n}\n";
-    document.head.appendChild(style);
-  }
 
   function escapeHtml(str) {
     return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
-
-  /* Safe single-pass tokenizer — NEVER corrupts inserted HTML spans! */
-  const TOKEN_RULES = {
-    html: [
-      ['com', /^<!--[\s\S]*?-->/],
-      ['tag', /^<\/?[a-zA-Z][a-zA-Z0-9-]*/],
-      ['str', /^"(?:[^"\\]|\\.)*"|^'(?:[^'\\]|\\.)*'/],
-      ['attr', /^\b[a-zA-Z_:][-a-zA-Z0-9_:.]*(?=\s*=)/],
-      ['tag', /^\/?>/]
-    ],
-    css: [
-      ['com', /^\/\*[\s\S]*?\*\//],
-      ['str', /^"(?:[^"\\]|\\.)*"|^'(?:[^'\\]|\\.)*'/],
-      ['prop', /^[a-zA-Z-]+(?=\s*:)/],
-      ['num', /^#[0-9a-fA-F]{3,8}\b|^-?\d+(?:\.\d+)?(?:px|rem|em|%|vh|vw|s|ms|fr|deg)?\b/],
-      ['kw', /^@[a-zA-Z-]+/]
-    ],
-    js: [
-      ['com', /^\/\/[^\n]*|^\/\*[\s\S]*?\*\//],
-      ['str', /^`(?:[^`\\]|\\.)*`|^"(?:[^"\\]|\\.)*"|^'(?:[^'\\]|\\.)*'/],
-      ['kw', /^\b(?:const|let|var|function|async|await|return|if|else|for|while|class|new|try|catch|throw|import|export|from|true|false|null|undefined|this)\b/],
-      ['num', /^\b\d+(?:\.\d+)?\b/]
-    ]
+  const HIGHLIGHT_RULES = {
+    html: [['comment', /^<!--[\s\S]*?-->/], ['tag', /^<\/?[a-zA-Z][a-zA-Z0-9-]*/], ['entity', /^&[a-zA-Z#0-9]+;/], ['string', /^"[^"]*"|^'[^']*'/], ['attr', /^[a-zA-Z-]+(?=\s*=)/], ['punct', /^[<>\/=]/]],
+    css: [['comment', /^\/\*[\s\S]*?\*\//], ['string', /^"[^"]*"|^'[^']*'/], ['number', /^-?\d+\.?\d*(px|em|rem|%|vh|vw|s|ms|deg|fr)?/], ['property', /^[a-zA-Z-]+(?=\s*:)/], ['selector', /^[.#@:]?[a-zA-Z][a-zA-Z0-9_-]*/], ['punct', /^[{}:;,()]/]],
+    js: [['comment', /^\/\/.*|^\/\*[\s\S]*?\*\//], ['string', /^`[^`]*`|^"[^"]*"|^'[^']*'/], ['keyword', /^(function|const|let|var|if|else|for|while|return|new|this|true|false|null|undefined|typeof|class|extends|import|export|from|of|in|try|catch|finally|throw|async|await|break|continue|switch|case|default)\b/], ['number', /^-?\d+\.?\d*/], ['func', /^[a-zA-Z_$][a-zA-Z0-9_$]*(?=\s*\()/], ['punct', /^[{}()\[\];,.]/], ['operator', /^[=+\-*/%<>!&|?:]+/], ['identifier', /^[a-zA-Z_$][a-zA-Z0-9_$]*/]]
   };
-
   function tokenizeCode(code, lang) {
     const src = String(code || '');
-    const rules = TOKEN_RULES[lang] || TOKEN_RULES.js;
+    const rules = HIGHLIGHT_RULES[lang] || HIGHLIGHT_RULES.js;
     let i = 0, out = '';
     while (i < src.length) {
       let matched = false;
-      const slice = src.slice(i);
-      for (let r = 0; r < rules.length; r++) {
-        const m = rules[r][1].exec(slice);
-        if (m) {
-          out += '<span class="tok-' + rules[r][0] + '">' + escapeHtml(m[0]) + '</span>';
+      for (const [type, re] of rules) {
+        const m = re.exec(src.slice(i));
+        if (m && m.index === 0 && m[0].length > 0) {
+          out += `<span class="cq-tok-${type}">${escapeHtml(m[0])}</span>`;
           i += m[0].length;
           matched = true;
           break;
         }
       }
-      if (!matched) {
-        out += escapeHtml(src[i]);
-        i += 1;
-      }
+      if (!matched) { out += escapeHtml(src[i]); i++; }
     }
     return out;
   }
 
-  function buildPreviewDoc(code, channelId) {
-    const css = String(code.css || '');
-    const html = String(code.html || '');
-    const js = String(code.js || '').replace(/<\/script>/gi, '<\\/script>');
-    const bridge = `(function(){const s=(k,a)=>{try{parent.postMessage({__vs11Log:true,ch:${JSON.stringify(channelId)},kind:k,text:a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' ')},'*')}catch(e){}};const oL=console.log,oE=console.error;console.log=(...a)=>{s('log',a);oL&&oL.apply(console,a)};console.error=(...a)=>{s('err',a);oE&&oE.apply(console,a)};window.addEventListener('error',e=>s('err',[e.message]));})();`;
-    return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body>${html}<script>${bridge}<\/script><script>try{${js}}catch(e){console.error(e.message)}<\/script></body></html>`;
+  function siteDocument(code, bridge = false) {
+    const css = JSON.stringify(code.css || '').replace(/</g, '\\u003c');
+    const js = JSON.stringify(code.js || '').replace(/</g, '\\u003c');
+    const catcher = bridge ? `(function(){const s=(k,a)=>{try{parent.postMessage({__vsStudioLog:true,kind:k,text:a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' ')},'*')}catch(e){}};const oL=console.log,oW=console.warn,oE=console.error;console.log=(...a)=>{s('log',a);oL&&oL.apply(console,a)};console.warn=(...a)=>{s('warn',a);oW&&oW.apply(console,a)};console.error=(...a)=>{s('err',a);oE&&oE.apply(console,a)};window.addEventListener('error',e=>s('err',[e.message]));window.addEventListener('unhandledrejection',e=>s('err',[String(e.reason?.message||e.reason)]));})();` : '';
+    return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VS School</title><script>${catcher}const style=document.createElement('style');style.textContent=${css};document.head.appendChild(style);<\/script></head><body>${code.html || ''}<script>try{const script=document.createElement('script');script.textContent=${js};document.body.appendChild(script);}catch(e){console.error(e.message)}<\/script></body></html>`;
   }
 
-  const ICONS = {
-    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
-    code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
-    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
-    search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
-    spark: '<path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/>',
-    copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
-    refresh: '<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>',
-    check: '<polyline points="20 6 9 17 4 12"/>',
-    trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
-    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
-    x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
-    arrowLeft: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
-    arrowRight: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
-    bulb: '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>'
+  const ICON_PATHS = {
+    code: 'm8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 22',
+    layers: 'm12 2 9 4.5-9 4.5-9-4.5L12 2Zm-9 9.5 9 4.5 9-4.5M3 16.5l9 4.5 9-4.5',
+    search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35',
+    sparkles: 'm12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z',
+    book: 'M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20',
+    target: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm0 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z',
+    bolt: 'M13 2 3 14h7l-1 8 10-12h-7l1-8Z',
+    check: 'M20 6 9 17l-5-5',
+    copy: 'M9 9h11v11H9V9ZM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1',
+    refresh: 'M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8m0-5v5h5m-5 4a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16m-5 5v-5h5',
+    bulb: 'M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5M9 18h6M10 22h4',
+    play: 'M6 3 20 12 6 21 6 3Z',
+    chart: 'M3 17 9 11l4 4 8-8m-7 0h7v7',
+    chevronDown: 'm6 9 6 6 6-6',
+    arrowLeft: 'M19 12H5m6-6-6 6 6 6',
+    arrowRight: 'M5 12h14m-6-6 6 6-6 6',
+    shuffle: 'M16 3h5v5M4 20 21 3m0 13v5h-5m-1-5 6 6M4 4l5 5',
+    download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m2-5 7 5 7-5m-7 5V3',
+    monitor: 'M3 4h18v12H3ZM8 21h8m-4-5v5',
+    phone: 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm3 17h2',
+    globe: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM2 12h20M12 2c3 3.5 3 16.5 0 20-3-3.5-3-16.5 0-20Z',
+    x: 'M18 6 6 18M6 6l12 12',
+    eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
+    trash: 'M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14',
+    alert: 'm21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3ZM12 9v4m0 4h.01'
   };
+  const SIcon = ({ name, size = 16, style, className }) => React.createElement("svg", {
+    width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor",
+    strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", className,
+    style: { display: 'block', flexShrink: 0, ...style }, "aria-hidden": "true"
+  }, React.createElement("path", { d: ICON_PATHS[name] || ICON_PATHS.code }));
 
-  const Icon = ({ name, size = 15, style }) => React.createElement('svg', {
-    width: size, height: size, viewBox: '0 0 24 24', fill: 'none',
-    stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round',
-    style: Object.assign({ flexShrink: 0 }, style),
-    dangerouslySetInnerHTML: { __html: ICONS[name] || '' }
-  });
-
-  const CodeEditor = ({ value, lang, onChange, tall }) => {
-    const preRef = useRef(null);
-    const gutterRef = useRef(null);
-    const lines = useMemo(() => {
-      const n = Math.max(1, String(value || '').split('\n').length);
-      return Array.from({ length: n }, (_, i) => i + 1).join('\n');
-    }, [value]);
-
-    const syncScroll = (e) => {
-      if (preRef.current) { preRef.current.scrollTop = e.target.scrollTop; preRef.current.scrollLeft = e.target.scrollLeft; }
-      if (gutterRef.current) gutterRef.current.scrollTop = e.target.scrollTop;
-    };
-
-    const onKeyDown = (e) => {
-      if (e.key === 'Tab') {
-        e.preventDefault();
-        const s = e.target.selectionStart, end = e.target.selectionEnd;
-        onChange(value.slice(0, s) + '  ' + value.slice(end));
-        requestAnimationFrame(() => { e.target.selectionStart = e.target.selectionEnd = s + 2; });
-      }
-    };
-
-    return React.createElement('div', { className: 'vs11-editor-wrap' + (tall ? ' tall' : '') },
-      React.createElement('pre', { ref: gutterRef, className: 'vs11-gutter' }, lines),
-      React.createElement('div', { className: 'vs11-ed-layer' },
-        React.createElement('pre', {
+  const EditorPane = ({ lang, value, isActive, onChange, onKeyDown, onScroll, taRef, preRef, gutterRef }) => {
+    const safeVal = String(value || '');
+    const lineCount = safeVal.split('\n').length;
+    const highlighted = useMemo(() => (safeVal.length <= 120000 ? tokenizeCode(safeVal, lang) : escapeHtml(safeVal)) + '\n', [safeVal, lang]);
+    return React.createElement("div", { style: { position: 'absolute', inset: 0, display: isActive ? 'flex' : 'none' } },
+      React.createElement("div", {
+        ref: gutterRef,
+        style: { width: 42, flexShrink: 0, background: 'var(--vs-bg-deep)', color: 'var(--vs-text-dim2)', fontFamily: "'Cascadia Code',Consolas,monospace", fontSize: 13, lineHeight: '1.65', padding: '14px 10px 14px 0', textAlign: 'right', overflow: 'hidden', userSelect: 'none' }
+      }, Array.from({ length: lineCount }, (_, i) => React.createElement("div", { key: i }, i + 1))),
+      React.createElement("div", { style: { position: 'relative', flex: 1, overflow: 'hidden', minWidth: 0 } },
+        React.createElement("pre", {
           ref: preRef,
-          className: 'vs11-ed-pre',
-          dangerouslySetInnerHTML: { __html: tokenizeCode(value || '', lang) + '\n' }
+          style: { position: 'absolute', inset: 0, margin: 0, padding: 14, fontFamily: "'Cascadia Code',Consolas,monospace", fontSize: 13, lineHeight: '1.65', whiteSpace: 'pre', overflow: 'auto', color: 'var(--vs-text)', pointerEvents: 'none', background: 'transparent' },
+          dangerouslySetInnerHTML: { __html: highlighted }
         }),
-        React.createElement('textarea', {
-          className: 'vs11-ed-ta',
-          value: value || '',
+        React.createElement("textarea", {
+          ref: taRef,
+          className: "vs-code-ta",
+          value: safeVal,
+          onChange: e => onChange(e.target.value),
+          onKeyDown,
+          onScroll,
           spellCheck: false,
-          onChange: (e) => onChange(e.target.value),
-          onScroll: syncScroll,
-          onKeyDown
+          wrap: "off",
+          autoCapitalize: "off",
+          autoComplete: "off",
+          style: { position: 'absolute', inset: 0, margin: 0, padding: 14, fontFamily: "'Cascadia Code',Consolas,monospace", fontSize: 13, lineHeight: '1.65', whiteSpace: 'pre', border: 'none', resize: 'none', outline: 'none', overflow: 'auto', background: 'transparent', color: 'transparent', caretColor: 'var(--vs-text)' }
         })
       )
     );
   };
 
-  async function callAIJson(promptText) {
-    const res = await fetch(AI_WORKER_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: promptText }] }],
-        generationConfig: { temperature: 0.4, responseMimeType: 'application/json' }
-      })
-    });
-    if (!res.ok) throw new Error('AI HTTP ' + res.status);
-    const data = await res.json();
-    const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-    const cleaned = raw.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-    return JSON.parse(cleaned);
+  const VS_STYLES = "\n.vs-studio{box-sizing:border-box;--vs-bg:#110e1f;--vs-bg-deep:#171329;--vs-panel:#1e1934;--vs-card:#272144;--vs-border:rgba(167,139,250,.18);--vs-border-hi:rgba(184,140,255,.45);--vs-text:#f4f1ff;--vs-text-dim:#b4a7d6;--vs-text-dim2:#7e71a6;--vs-accent:#b88cff;--vs-accent2:#6c86f5;--vs-mint:#2dd4bf;--vs-amber:#fbbf24;--vs-rose:#fb7185;--vs-glow:rgba(168,122,255,.15);width:100%;max-width:none;min-width:0;margin:0 auto;color:var(--vs-text);font-family:Montserrat,'Segoe UI',sans-serif;position:relative;isolation:isolate;background:var(--vs-bg);border:1px solid var(--vs-border);border-radius:28px;box-shadow:0 26px 72px rgba(5,4,16,.44);overflow:visible;animation:vs-enter .48s cubic-bezier(.16,1,.3,1) both;color-scheme:dark}\n.vs-studio.theme-light{--vs-bg:#f6f3ff;--vs-bg-deep:#eee8fc;--vs-panel:#ffffff;--vs-card:#f7f3ff;--vs-border:rgba(117,79,209,.16);--vs-border-hi:rgba(117,79,209,.44);--vs-text:#201836;--vs-text-dim:#605482;--vs-text-dim2:#8b7fae;--vs-accent:#754fd1;--vs-accent2:#4f6de0;--vs-mint:#0d9488;--vs-amber:#d97706;--vs-rose:#e11d48;--vs-glow:rgba(117,79,209,.10);box-shadow:0 18px 56px rgba(68,42,126,.10);color-scheme:light}\n.vs-studio *,.vs-studio *::before,.vs-studio *::after{box-sizing:border-box}\n.vs-studio button,.vs-studio input,.vs-studio textarea{font-family:inherit}\n.vs-studio button{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;height:auto;min-height:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;letter-spacing:normal;text-transform:none;background:transparent;color:inherit;cursor:pointer;line-height:1.35;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .18s cubic-bezier(.22,1,.36,1),box-shadow .22s ease}\n.vs-studio button:disabled{opacity:.4;cursor:not-allowed;transform:none!important}\n.vs-studio button:active:not(:disabled){transform:scale(.97)}\n.vs-studio h1,.vs-studio h2,.vs-studio h3,.vs-studio h4,.vs-studio p{margin:0}\n\n/* Custom sleek scrollbars everywhere */\n.vs-studio ::-webkit-scrollbar{width:7px;height:7px}\n.vs-studio ::-webkit-scrollbar-track{background:transparent}\n.vs-studio ::-webkit-scrollbar-thumb{background:var(--vs-border-hi);border-radius:99px}\n.vs-studio ::-webkit-scrollbar-thumb:hover{background:var(--vs-accent)}\n\n/* ===== HERO HEADER WITH SUBTLE GRID + 3D ANIMATED SCENE ===== */\n.vs-studio .vse-hero{position:relative;border-radius:28px 28px 0 0;overflow:hidden;background:radial-gradient(ellipse at 86% 20%,rgba(176,120,255,.26),transparent 54%),radial-gradient(ellipse at 8% 100%,rgba(99,102,241,.2),transparent 54%),var(--vs-panel)}\n.vs-studio .vse-hero::before{content:\"\";position:absolute;inset:0;background-image:linear-gradient(var(--vs-border) 1px,transparent 1px),linear-gradient(90deg,var(--vs-border) 1px,transparent 1px);background-size:44px 44px;opacity:.22;mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 75%);pointer-events:none}\n.vs-studio.theme-light .vse-hero{background:radial-gradient(ellipse at 88% 26%,rgba(167,139,250,.28),transparent 55%),radial-gradient(ellipse at 8% 100%,rgba(129,140,248,.18),transparent 55%),linear-gradient(125deg,#ffffff,#f3eeff)}\n.vs-studio .vse-brand{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:16px 28px;border-bottom:1px solid var(--vs-border);flex-wrap:wrap;backdrop-filter:blur(8px)}\n.vs-studio .vse-brand-logo{position:relative;overflow:hidden;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#c986ec,#7b5ce6 55%,#5b7de8);color:#fff;box-shadow:0 8px 22px rgba(132,90,224,.38)}\n.vs-studio .vse-brand-logo::after{content:\"\";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.32) 50%,transparent 75%);transform:translateX(-120%);animation:vse-shine 4.8s ease-in-out infinite}\n.vs-studio .vse-brand-name{font-size:14.5px;font-weight:800;letter-spacing:1.6px}\n.vs-studio .vse-brand-name b{color:var(--vs-accent)}\n.vs-studio .vse-brand-sep{width:1px;height:18px;background:var(--vs-border)}\n.vs-studio .vse-brand-cap{font-size:12px;color:var(--vs-text-dim);font-weight:600}\n.vs-studio .vse-brand-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n.vs-studio .vse-mode-switch{display:inline-flex;gap:3px;padding:4px;border:1px solid var(--vs-border);border-radius:13px;background:var(--vs-bg-deep)}\n.vs-studio .vse-mode-btn{height:34px;padding:0 14px;border-radius:9px;font-size:12px;font-weight:700;color:var(--vs-text-dim)}\n.vs-studio .vse-mode-btn:hover:not(:disabled){color:var(--vs-text);background:var(--vs-card)}\n.vs-studio .vse-mode-btn.active{color:#fff;background:linear-gradient(125deg,#a974e8,#656be4);box-shadow:0 4px 14px rgba(130,92,226,.38)}\n.vs-studio .vse-lang-btn{height:42px;padding:0 13px;border:1px solid var(--vs-border);border-radius:12px;background:var(--vs-bg-deep);color:var(--vs-text);font-size:11.5px;font-weight:800;letter-spacing:.6px}\n.vs-studio .vse-lang-btn:hover{border-color:var(--vs-accent);color:var(--vs-accent);transform:translateY(-1px)}\n\n/* Hero Split + 3D Scene */\n.vs-studio .vse-hero-body{position:relative;z-index:2;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:28px;padding:28px 34px 32px}\n.vs-studio .vse-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border-radius:99px;border:1px solid var(--vs-border);background:var(--vs-glow);font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--vs-accent)}\n.vs-studio .vse-eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--vs-mint);box-shadow:0 0 12px var(--vs-mint);animation:vs-pulse 2.4s infinite}\n.vs-studio .vse-hero h2{font-size:clamp(30px,3.3vw,46px);font-weight:800;line-height:1.1;letter-spacing:-1.4px;margin:14px 0 12px}\n.vs-studio .vse-hero h2 em{font-style:normal;background:linear-gradient(100deg,#d8a8ff,#818cf8 55%,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}\n.vs-studio.theme-light .vse-hero h2 em{background:linear-gradient(100deg,#7c3aed,#4f46e5 60%,#0d9488);-webkit-background-clip:text;background-clip:text;color:transparent}\n.vs-studio .vse-hero p{font-size:13.5px;line-height:1.72;color:var(--vs-text-dim);max-width:480px}\n\n.vs-studio .vse-scene{position:relative;width:100%;max-width:470px;height:252px;justify-self:end;isolation:isolate;pointer-events:none;user-select:none;animation:vse-sway 14s ease-in-out infinite}\n.vs-studio .vse-halo{position:absolute;inset:-8px;background:radial-gradient(ellipse at 65% 40%,rgba(184,140,255,.34),transparent 62%),radial-gradient(ellipse at 20% 80%,rgba(45,212,191,.22),transparent 55%);filter:blur(14px);animation:vse-halo 9s ease-in-out infinite}\n.vs-studio .vse-orbit{position:absolute;width:234px;height:234px;left:24%;top:6px;border:1px dashed var(--vs-border-hi);border-radius:50%;animation:vse-spin 28s linear infinite}\n.vs-studio .vse-orbit::before,.vs-studio .vse-orbit::after{content:\"\";position:absolute;border-radius:50%}\n.vs-studio .vse-orbit::before{top:-4px;left:50%;width:9px;height:9px;margin-left:-4.5px;background:var(--vs-accent);box-shadow:0 0 16px var(--vs-accent)}\n.vs-studio .vse-orbit::after{bottom:-3.5px;left:50%;width:7px;height:7px;margin-left:-3.5px;background:var(--vs-mint);box-shadow:0 0 14px var(--vs-mint)}\n.vs-studio .vse-browser-win{position:absolute;top:28px;left:16%;width:68%;border:1px solid var(--vs-border-hi);border-radius:17px;overflow:hidden;background:var(--vs-panel);box-shadow:0 20px 42px rgba(0,0,0,.3);transform:rotate(-4deg);animation:vse-float-a 7s ease-in-out infinite}\n.vs-studio .vse-win-bar{display:flex;align-items:center;gap:6px;padding:10px 13px;border-bottom:1px solid var(--vs-border);background:var(--vs-card);font-size:9px;font-weight:800;letter-spacing:1px;color:var(--vs-text-dim)}\n.vs-studio .vse-win-bar i{width:7px;height:7px;border-radius:50%}\n.vs-studio .vse-win-bar i:nth-child(1){background:#fb7185}.vs-studio .vse-win-bar i:nth-child(2){background:#fbbf24}.vs-studio .vse-win-bar i:nth-child(3){background:#2dd4bf}\n.vs-studio .vse-win-bar span{margin-left:auto;color:var(--vs-mint)}\n.vs-studio .vse-win-body{padding:15px;display:flex;flex-direction:column;gap:9px}\n.vs-studio .vse-demo-h{height:12px;width:62%;border-radius:6px;background:linear-gradient(90deg,#c084fc,#6366f1);animation:vse-pulse-bar 4s ease-in-out infinite}\n.vs-studio .vse-demo-p{height:7px;width:88%;border-radius:5px;background:var(--vs-border)}\n.vs-studio .vse-demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:4px}\n.vs-studio .vse-demo-grid b{height:36px;border-radius:10px;background:var(--vs-bg-deep);border:1px solid var(--vs-border);display:grid;place-items:center;font:700 9.5px Consolas,monospace;color:var(--vs-accent)}\n.vs-studio .vse-code-pill{position:absolute;top:0;left:0;width:82%;height:48px;display:flex;align-items:center;gap:11px;padding:10px 14px;border:1px solid var(--vs-border-hi);border-radius:14px;background:var(--vs-bg-deep);box-shadow:0 12px 28px rgba(0,0,0,.28);transform:rotate(2deg);animation:vse-float-b 6s ease-in-out infinite}\n.vs-studio .vse-code-tag{font:800 11px Consolas,monospace;padding:4px 8px;border-radius:7px;background:linear-gradient(120deg,#a974e8,#657ce2);color:#fff}\n.vs-studio .vse-code-lines{position:relative;height:20px;flex:1;overflow:hidden}\n.vs-studio .vse-code-lines code{position:absolute;left:0;top:0;height:20px;width:calc(var(--n,18) * 1ch);overflow:hidden;white-space:pre;border-right:2px solid var(--vs-accent);font:12px/20px Consolas,monospace;color:var(--vs-text);opacity:0;animation:vse-line 12s var(--d,0s) infinite,vse-type 12s var(--d,0s) steps(var(--n,18),end) infinite,vse-caret 1s steps(1) infinite}\n.vs-studio .vse-code-lines code:nth-child(1){--n:21;--d:0s}.vs-studio .vse-code-lines code:nth-child(2){--n:24;--d:4s}.vs-studio .vse-code-lines code:nth-child(3){--n:23;--d:8s}\n.vs-studio .vse-status-card{position:absolute;bottom:8px;right:0;display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid rgba(45,212,191,.45);border-radius:15px;background:var(--vs-panel);box-shadow:0 12px 28px rgba(0,0,0,.24);animation:vse-float-c 5.5s ease-in-out infinite}\n.vs-studio .vse-status-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(45,212,191,.15);color:var(--vs-mint)}\n.vs-studio .vse-status-card small{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.7px;color:var(--vs-text-dim)}\n.vs-studio .vse-status-card b{display:block;font-size:13.5px;color:var(--vs-text)}\n.vs-studio .vse-mini-badge{position:absolute;bottom:18px;left:4%;padding:8px 13px;border-radius:12px;border:1px solid var(--vs-border-hi);background:var(--vs-panel);font:700 11px Consolas,monospace;color:var(--vs-accent);transform:rotate(-6deg);animation:vse-float-a 8s ease-in-out -3s infinite}\n\n/* ===== WORKBAR (Uniform 44px controls, clean search & progress) ===== */\n.vs-studio .vse-workbar{display:flex;align-items:center;gap:12px;padding:15px 28px;border-top:1px solid var(--vs-border);border-bottom:1px solid var(--vs-border);background:var(--vs-bg);position:relative;z-index:60;flex-wrap:wrap}\n.vs-studio .vse-cat-toggle,.vs-studio .vse-prog-btn{height:44px;padding:0 16px;border:1px solid var(--vs-border);border-radius:13px;background:var(--vs-panel);color:var(--vs-text);font-size:12.5px;font-weight:700}\n.vs-studio .vse-cat-toggle:hover,.vs-studio .vse-cat-toggle.active,.vs-studio .vse-prog-btn:hover,.vs-studio .vse-prog-btn.active{border-color:var(--vs-accent);background:var(--vs-glow);box-shadow:0 6px 18px rgba(139,92,246,.16)}\n.vs-studio .vse-gsearch{position:relative;flex:1;min-width:230px;max-width:460px}\n.vs-studio .vse-gsearch input{width:100%;height:44px;padding:0 36px 0 40px;border:1px solid var(--vs-border);border-radius:13px;background:var(--vs-panel);color:var(--vs-text);font-size:13px;font-weight:500;outline:none;transition:border-color .2s,box-shadow .2s}\n.vs-studio .vse-gsearch input:focus{border-color:var(--vs-accent);box-shadow:0 0 0 3px var(--vs-glow)}\n.vs-studio .vse-gsearch-ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--vs-text-dim);pointer-events:none}\n.vs-studio .vse-gsearch-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;color:var(--vs-text-dim)}\n.vs-studio .vse-gsearch-clear:hover{background:var(--vs-card);color:var(--vs-text)}\n.vs-studio .vse-gsearch-drop{position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:360px;overflow-y:auto;padding:6px;background:var(--vs-panel);border:1px solid var(--vs-border-hi);border-radius:15px;box-shadow:0 18px 44px rgba(0,0,0,.38);z-index:200;animation:vs-drop .18s ease}\n.vs-studio .vse-gsearch-item{width:100%;justify-content:space-between;text-align:left;padding:10px 12px;border-radius:10px;font-size:12px;color:var(--vs-text)}\n.vs-studio .vse-gsearch-item:hover{background:var(--vs-glow)}\n.vs-studio .vse-lib-count{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--vs-text-dim);padding:6px 11px;border-radius:99px;background:var(--vs-bg-deep);border:1px solid var(--vs-border);white-space:nowrap}\n\n/* ===== EXPANDABLE PROGRESS PANEL ===== */\n.vs-studio .vse-prog-panel{padding:18px 28px;border-bottom:1px solid var(--vs-border);background:var(--vs-bg-deep);animation:vs-drop .22s ease}\n.vs-studio .vse-prog-card{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;padding:18px 22px;border:1px solid var(--vs-border);border-radius:18px;background:var(--vs-panel)}\n.vs-studio .vse-user-row{display:flex;align-items:center;gap:12px}\n.vs-studio .vse-avatar{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#b578eb,#5f7ce6);color:#fff;font-size:18px;font-weight:800;box-shadow:0 6px 16px rgba(128,90,224,.32)}\n.vs-studio .vse-stats-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;grid-row:span 2}\n.vs-studio .vse-stat-box{padding:12px 10px;border:1px solid var(--vs-border);border-radius:13px;background:var(--vs-bg-deep);text-align:center}\n.vs-studio .vse-stat-box b{display:block;font-size:18px;font-weight:800;color:var(--vs-text)}\n.vs-studio .vse-stat-box span{display:block;font-size:10.5px;color:var(--vs-text-dim);margin-top:3px;font-weight:600}\n.vs-studio .vse-lvl-track{grid-column:1/-1;height:7px;border-radius:999px;background:var(--vs-card);overflow:hidden}\n.vs-studio .vse-lvl-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#b88cff,#2dd4bf);transition:width .55s cubic-bezier(.16,1,.3,1)}\n\n/* ===== EXPANDABLE 215-COMMAND CATALOG + FILTER PILLS ===== */\n.vs-studio .vse-catalog{padding:20px 28px;border-bottom:1px solid var(--vs-border);background:var(--vs-panel);animation:vs-drop .24s ease}\n.vs-studio .vse-ai-magic{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;margin-bottom:14px;border:1px solid var(--vs-border-hi);border-radius:16px;background:radial-gradient(ellipse at 100% 0%,var(--vs-glow),transparent 65%),var(--vs-bg-deep)}\n.vs-studio .vse-ai-magic-title{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--vs-accent);white-space:nowrap}\n.vs-studio .vse-ai-magic input{flex:1;min-width:210px;height:40px;padding:0 14px;border:1px solid var(--vs-border);border-radius:11px;background:var(--vs-panel);color:var(--vs-text);font-size:12.5px;outline:none;transition:border-color .2s,box-shadow .2s}\n.vs-studio .vse-ai-magic input:focus{border-color:var(--vs-accent);box-shadow:0 0 0 3px var(--vs-glow)}\n.vs-studio .vse-cat-filters{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}\n.vs-studio .vse-pill-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}\n.vs-studio .vse-pill{height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--vs-border);background:var(--vs-bg-deep);color:var(--vs-text-dim);font-size:11.5px;font-weight:700}\n.vs-studio .vse-pill:hover{border-color:var(--vs-border-hi);color:var(--vs-text)}\n.vs-studio .vse-pill.active{background:linear-gradient(120deg,#a972e6,#6876e5);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(128,90,224,.3)}\n\n.vs-studio .vse-browser{display:grid;grid-template-columns:268px minmax(0,1fr);border:1px solid var(--vs-border);border-radius:18px;background:var(--vs-bg-deep);overflow:hidden}\n.vs-studio .vse-cats{display:flex;flex-direction:column;gap:5px;max-height:470px;overflow-y:auto;padding:10px;border-right:1px solid var(--vs-border)}\n.vs-studio .vse-cat-btn{width:100%;flex-direction:column;align-items:stretch;gap:6px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid transparent;font-size:11.5px;font-weight:700;color:var(--vs-text-dim)}\n.vs-studio .vse-cat-btn:hover{background:var(--vs-panel);color:var(--vs-text)}\n.vs-studio .vse-cat-btn.active{background:var(--vs-panel);border-color:var(--vs-border-hi);color:var(--vs-text);box-shadow:inset 3.5px 0 0 var(--cat-color)}\n.vs-studio .vse-cat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}\n.vs-studio .vse-cat-btn b{font-size:10px;padding:2px 7px;border-radius:6px;background:var(--vs-bg-deep);color:var(--vs-text-dim);flex-shrink:0}\n.vs-studio .vse-cat-prog{height:3px;width:100%;border-radius:99px;background:var(--vs-card);overflow:hidden}\n.vs-studio .vse-cat-prog i{display:block;height:100%;background:var(--cat-color);border-radius:99px;transition:width .35s ease}\n\n.vs-studio .vse-items-pane{padding:18px;background:var(--vs-panel);display:flex;flex-direction:column;max-height:470px;min-width:0}\n.vs-studio .vse-items-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}\n.vs-studio .vse-items-head h3{font-size:16.5px;font-weight:800;color:var(--vs-text)}\n.vs-studio .vse-items-filter{display:flex;align-items:center;gap:9px;height:40px;padding:0 13px;border:1px solid var(--vs-border);border-radius:11px;background:var(--vs-bg-deep);margin-bottom:13px;color:var(--vs-text-dim);transition:border-color .2s}\n.vs-studio .vse-items-filter:focus-within{border-color:var(--vs-accent)}\n.vs-studio .vse-items-filter input{flex:1;border:0;background:transparent;color:var(--vs-text);font-size:12.5px;outline:none}\n.vs-studio .vse-items-scroll{flex:1;overflow-y:auto;padding-right:5px}\n.vs-studio .vse-items-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}\n.vs-studio .vse-item-btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;gap:8px;padding:13px;border:1px solid var(--vs-border);border-radius:13px;background:var(--vs-bg-deep);color:var(--vs-text);min-height:82px}\n.vs-studio .vse-item-btn:hover{border-color:var(--vs-accent);background:var(--vs-card);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}\n.vs-studio .vse-item-btn.active{border-color:var(--vs-accent);background:var(--vs-glow);box-shadow:inset 3px 0 0 var(--vs-accent)}\n.vs-studio .vse-item-btn.done{border-color:rgba(45,212,191,.5)}\n.vs-studio .vse-item-code{font:700 12px 'Cascadia Code',Consolas,monospace;color:var(--vs-accent);overflow-wrap:anywhere}\n.vs-studio .vse-item-short{font-size:11px;color:var(--vs-text-dim);line-height:1.45}\n.vs-studio .vse-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}\n.vs-studio .vse-dot.easy{background:#2dd4bf}.vs-studio .vse-dot.medium{background:#fbbf24}.vs-studio .vse-dot.hard{background:#fb7185}\n\n/* ===== UNIFORM SLEEK BUTTONS ===== */\n.vs-studio .vs-btn{height:40px;padding:0 15px;border:1px solid var(--vs-border);border-radius:12px;background:var(--vs-panel);color:var(--vs-text);font-size:12px;font-weight:700;white-space:nowrap}\n.vs-studio .vs-btn:hover:not(:disabled){border-color:var(--vs-accent);background:var(--vs-card);transform:translateY(-1px)}\n.vs-studio .vs-btn-sm{height:32px;padding:0 11px;border-radius:9px;font-size:11px}\n.vs-studio .vs-primary{background:linear-gradient(115deg,#a972e6,#6372e5);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(128,90,224,.34)}\n.vs-studio .vs-primary:hover:not(:disabled){background:linear-gradient(115deg,#b582f0,#7280ee);color:#fff;box-shadow:0 8px 24px rgba(128,90,224,.48)}\n\n/* ===== MAIN LESSON WORKBENCH ===== */\n.vs-studio .vse-body{padding:24px 28px 28px}\n.vs-studio .vse-lesson{border:1px solid var(--vs-border);border-radius:22px;background:var(--vs-panel);overflow:hidden;animation:vs-enter .34s cubic-bezier(.16,1,.3,1)}\n.vs-studio .vse-lesson-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 24px;border-bottom:1px solid var(--vs-border);background:linear-gradient(115deg,var(--vs-glow),transparent 55%,rgba(45,212,191,.07))}\n.vs-studio .vse-lesson-id{display:flex;align-items:center;gap:14px}\n.vs-studio .vse-emblem{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font:800 16px Consolas,monospace;color:#fff;background:linear-gradient(135deg,#b578eb,#5f7ce6);box-shadow:0 8px 22px rgba(132,90,224,.35);flex-shrink:0}\n.vs-studio .vse-emblem.lang-html{background:linear-gradient(135deg,#f97316,#ea580c)}\n.vs-studio .vse-emblem.lang-css{background:linear-gradient(135deg,#38bdf8,#6366f1)}\n.vs-studio .vse-emblem.lang-js{background:linear-gradient(135deg,#eab308,#d97706)}\n.vs-studio .vse-lesson-title{font-size:clamp(22px,2.4vw,29px);font-weight:800;letter-spacing:-.8px;color:var(--vs-text);margin-top:4px}\n.vs-studio .vse-lesson-en{font-size:11.5px;color:var(--vs-text-dim);margin-top:2px;font-weight:600}\n.vs-studio .vse-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n.vs-studio .vse-badge{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:9px;font-size:11px;font-weight:800}\n.vs-studio .vse-badge.easy{background:rgba(45,212,191,.15);color:var(--vs-mint)}\n.vs-studio .vse-badge.medium{background:rgba(251,191,36,.15);color:var(--vs-amber)}\n.vs-studio .vse-badge.hard{background:rgba(251,113,133,.15);color:var(--vs-rose)}\n.vs-studio .vse-badge.xp{background:var(--vs-glow);color:var(--vs-accent)}\n.vs-studio .vse-mastery{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--vs-text-dim);padding:0 10px;height:30px;border-radius:9px;background:var(--vs-bg-deep);border:1px solid var(--vs-border)}\n.vs-studio .vse-mastery i{width:20px;height:6px;border-radius:4px;background:var(--vs-border);transition:background .3s}\n.vs-studio .vse-mastery i.on{background:var(--vs-mint);box-shadow:0 0 10px rgba(45,212,191,.5)}\n.vs-studio .vse-nav-mini{display:inline-flex;gap:5px;margin-left:4px}\n\n.vs-studio .vse-split{display:grid;grid-template-columns:minmax(310px,.88fr) minmax(0,1.12fr)}\n.vs-studio .vse-theory-col{padding:22px;background:linear-gradient(160deg,var(--vs-glow),transparent 55%),var(--vs-bg-deep);border-right:1px solid var(--vs-border);display:flex;flex-direction:column;gap:16px;min-width:0}\n.vs-studio .vse-sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px}\n.vs-studio .vse-sec-left{display:flex;align-items:center;gap:10px}\n.vs-studio .vse-sec-ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--vs-glow);color:var(--vs-accent);flex-shrink:0}\n.vs-studio .vse-sec-left b{display:block;font-size:14px;color:var(--vs-text)}\n.vs-studio .vse-sec-left small{display:block;font-size:11px;color:var(--vs-text-dim)}\n.vs-studio .vse-def-box{padding:16px 18px;border:1px solid var(--vs-border);border-radius:15px;background:var(--vs-panel);font-size:13.5px;line-height:1.78;color:var(--vs-text)}\n.vs-studio .vse-syntax-card{border:1px solid var(--vs-border);border-radius:15px;overflow:hidden;background:var(--vs-panel)}\n.vs-studio .vse-syntax-bar{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;border-bottom:1px solid var(--vs-border);background:var(--vs-card);font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--vs-text-dim)}\n.vs-studio .vse-syntax-pre{margin:0;padding:15px;font:12.5px/1.7 'Cascadia Code',Consolas,monospace;overflow:auto;color:var(--vs-text);white-space:pre-wrap}\n.vs-studio .vse-params{display:flex;flex-direction:column;gap:8px}\n.vs-studio .vse-param-row{padding:11px 14px;border:1px solid var(--vs-border);border-radius:12px;background:var(--vs-panel);font-size:12.5px;line-height:1.55;transition:border-color .18s}\n.vs-studio .vse-param-row:hover{border-color:var(--vs-border-hi)}\n.vs-studio .vse-param-row code{display:block;font:700 12px 'Cascadia Code',Consolas,monospace;color:var(--vs-accent);margin-bottom:3px}\n.vs-studio .vse-param-row span{color:var(--vs-text-dim)}\n.vs-studio .vse-remember{padding:14px 16px;border-radius:14px;border:1px solid var(--vs-border-hi);border-left:4px solid var(--vs-accent);background:var(--vs-glow);font-size:12.5px;line-height:1.68;color:var(--vs-text)}\n\n/* Practice Column + Editor + Live Preview + Built-in JS Console */\n.vs-studio .vse-practice-col{padding:22px;background:var(--vs-panel);display:flex;flex-direction:column;gap:14px;min-width:0}\n.vs-studio .vse-task-box{padding:15px 17px;border:1px solid var(--vs-border);border-radius:15px;background:var(--vs-bg-deep);font-size:13.5px;line-height:1.72;color:var(--vs-text)}\n.vs-studio .vse-studio-box{border:1px solid var(--vs-border);border-radius:16px;overflow:hidden;background:var(--vs-bg-deep)}\n.vs-studio .vse-tabs-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border-bottom:1px solid var(--vs-border);background:var(--vs-panel);flex-wrap:wrap}\n.vs-studio .vse-file-tabs{display:inline-flex;gap:4px}\n.vs-studio .vse-file-tab{height:32px;padding:0 12px;border-radius:9px;font-size:11.5px;font-weight:700;color:var(--vs-text-dim)}\n.vs-studio .vse-file-tab:hover{color:var(--vs-text);background:var(--vs-bg-deep)}\n.vs-studio .vse-file-tab.active{background:var(--vs-card);color:var(--vs-text);box-shadow:inset 0 0 0 1px var(--vs-border-hi)}\n.vs-studio .vse-file-dot{width:7px;height:7px;border-radius:3px}\n.vs-studio .vse-ed-grid{display:grid;grid-template-columns:1fr 1fr;min-height:320px}\n.vs-studio .vse-ed-grid.view-code,.vs-studio .vse-ed-grid.view-preview{grid-template-columns:1fr}\n.vs-studio .vse-ed-wrap{position:relative;height:340px;background:var(--vs-bg-deep)}\n.vs-studio .vse-prev-wrap{height:340px;border-left:1px solid var(--vs-border);background:#0f0d1b;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}\n.vs-studio .vse-ed-grid.view-preview .vse-prev-wrap{border-left:0}\n.vs-studio .vse-prev-wrap iframe{width:100%;height:100%;border:0;display:block;background:#fff;transition:width .28s ease}\n.vs-studio .vse-prev-wrap.mobile iframe{width:375px;max-width:100%;border-left:1px solid var(--vs-border);border-right:1px solid var(--vs-border);border-radius:8px}\n.vs-studio .vse-console{border-top:1px solid var(--vs-border);background:#0b0916;padding:8px 12px;font:11.5px/1.6 'Cascadia Code',Consolas,monospace;max-height:110px;overflow-y:auto}\n.vs-studio .vse-console-head{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#8778ad;margin-bottom:4px}\n.vs-studio .vse-console-line{color:#5eead4;padding:1px 0}\n.vs-studio .vse-console-line.err{color:#fb7185}\n.vs-studio .vse-console-line.warn{color:#fbbf24}\n\n.vs-studio .vse-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px}\n.vs-studio .vse-actions .vs-primary{margin-left:auto}\n.vs-studio .vse-hint-box{padding:14px 16px;border-radius:14px;border:1px solid rgba(251,191,36,.42);background:rgba(251,191,36,.08);font-size:12.5px;line-height:1.68;color:var(--vs-text);display:flex;flex-direction:column;gap:7px;animation:vs-drop .2s ease}\n.vs-studio .vse-result{padding:14px 16px;border-radius:14px;font-size:13px;line-height:1.6;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;animation:vs-drop .22s ease}\n.vs-studio .vse-result.ok{background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.45);color:var(--vs-text)}\n.vs-studio .vse-result.bad{background:rgba(251,113,133,.13);border:1px solid rgba(251,113,133,.45);color:var(--vs-text)}\n\n.vs-studio .vse-skel{padding:32px;border:1px solid var(--vs-border);border-radius:22px;background:var(--vs-panel);display:flex;flex-direction:column;gap:14px;min-height:360px}\n.vs-studio .vse-skel-bar{height:16px;border-radius:9px;background:linear-gradient(90deg,var(--vs-card),var(--vs-bg-deep),var(--vs-card));background-size:200% 100%;animation:vse-shimmer 1.4s linear infinite}\n\n.vs-studio .cq-tok-comment{color:#8a99b5;font-style:italic}.vs-studio .cq-tok-string,.vs-studio .cq-tok-entity{color:#e6c48a}.vs-studio .cq-tok-tag{color:#8bc0f0}.vs-studio .cq-tok-attr,.vs-studio .cq-tok-property,.vs-studio .cq-tok-number{color:#8cd8c0}.vs-studio .cq-tok-punct,.vs-studio .cq-tok-operator{color:#b7c3db}.vs-studio .cq-tok-selector{color:#e6a3cb}.vs-studio .cq-tok-keyword{color:#c4a7f5}.vs-studio .cq-tok-func{color:#f0cf88}\n.vs-studio.theme-light .cq-tok-comment{color:#77859a}.vs-studio.theme-light .cq-tok-string,.vs-studio.theme-light .cq-tok-entity{color:#9a5d14}.vs-studio.theme-light .cq-tok-tag{color:#235fb0}.vs-studio.theme-light .cq-tok-attr,.vs-studio.theme-light .cq-tok-property,.vs-studio.theme-light .cq-tok-number{color:#0f766e}.vs-studio.theme-light .cq-tok-selector{color:#a83878}.vs-studio.theme-light .cq-tok-keyword{color:#6d43c4}.vs-studio.theme-light .cq-tok-func{color:#a16207}\n.vs-studio .vs-code-ta{-webkit-text-fill-color:transparent!important;tab-size:2}\n.vs-studio .vs-code-ta::selection{background:rgba(168,122,255,.35)}\n.vs-studio .vse-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:1800;display:flex;align-items:center;gap:9px;padding:12px 18px;border:1px solid var(--vs-border-hi);border-radius:14px;background:var(--vs-panel);color:var(--vs-text);font-size:12.5px;font-weight:700;box-shadow:0 14px 36px rgba(0,0,0,.35);animation:vs-drop .22s ease}\n\n@keyframes vs-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}\n@keyframes vs-drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}\n@keyframes vs-pulse{0%,100%{opacity:.5}50%{opacity:1}}\n@keyframes vse-shine{0%,68%{transform:translateX(-120%)}100%{transform:translateX(120%)}}\n@keyframes vse-shimmer{to{background-position:-200% 0}}\n@keyframes vse-sway{0%,100%{transform:perspective(1000px) rotateY(-4deg) rotateX(2deg)}50%{transform:perspective(1000px) rotateY(4deg) rotateX(-2deg)}}\n@keyframes vse-halo{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}\n@keyframes vse-spin{to{transform:rotate(360deg)}}\n@keyframes vse-float-a{0%,100%{transform:translateY(4px) rotate(-4deg)}50%{transform:translateY(-9px) rotate(-1.5deg)}}\n@keyframes vse-float-b{0%,100%{transform:translateY(3px) rotate(2deg)}50%{transform:translateY(-8px) rotate(-.5deg)}}\n@keyframes vse-float-c{0%,100%{transform:translateY(2px)}50%{transform:translateY(-9px)}}\n@keyframes vse-pulse-bar{0%,100%{opacity:.75;width:58%}50%{opacity:1;width:78%}}\n@keyframes vse-line{0%{opacity:0;transform:translateY(6px)}2%,29%{opacity:1;transform:translateY(0)}33%,100%{opacity:0;transform:translateY(-6px)}}\n@keyframes vse-type{0%,2%{width:0}14%,100%{width:calc(var(--n,18) * 1ch)}}\n@keyframes vse-caret{50%{border-right-color:transparent}}\n\n@media(max-width:1100px){\n  .vs-studio .vse-split{grid-template-columns:1fr}\n  .vs-studio .vse-theory-col{border-right:0;border-bottom:1px solid var(--vs-border)}\n  .vs-studio .vse-items-grid{grid-template-columns:repeat(2,minmax(0,1fr))}\n}\n@media(max-width:820px){\n  .vs-studio .vse-hero-body{grid-template-columns:1fr;padding:22px}\n  .vs-studio .vse-scene{max-width:380px;height:215px;justify-self:center}\n  .vs-studio .vse-browser{grid-template-columns:1fr}\n  .vs-studio .vse-cats{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--vs-border);max-height:none}\n  .vs-studio .vse-cat-btn{width:auto;min-width:170px}\n  .vs-studio .vse-ed-grid{grid-template-columns:1fr}\n  .vs-studio .vse-prev-wrap{border-left:0;border-top:1px solid var(--vs-border);height:260px}\n  .vs-studio .vse-prog-card{grid-template-columns:1fr}\n  .vs-studio .vse-brand,.vs-studio .vse-workbar,.vs-studio .vse-body,.vs-studio .vse-catalog{padding-left:16px;padding-right:16px}\n}\n@media(max-width:540px){\n  .vs-studio .vse-items-grid{grid-template-columns:1fr}\n  .vs-studio .vse-lib-count{display:none}\n  .vs-studio .vse-actions .vs-primary{width:100%;margin-left:0}\n}\n";
+
+  function detectTheme() {
+    const roots = [document.documentElement, document.body].filter(Boolean);
+    if (roots.some(el => el.classList.contains('dark') || el.classList.contains('theme-dark') || el.dataset.theme === 'dark')) return 'dark';
+    return 'light';
+  }
+  function useStudioTheme(prop) {
+    const [theme, setTheme] = useState(detectTheme);
+    useEffect(() => {
+      const sync = () => setTheme(detectTheme());
+      sync();
+      const ob = new MutationObserver(sync);
+      [document.documentElement, document.body].filter(Boolean).forEach(el => ob.observe(el, { attributes: true, attributeFilter: ['class', 'data-theme'] }));
+      return () => ob.disconnect();
+    }, []);
+    return prop === 'light' || prop === 'dark' ? prop : theme;
   }
 
-  const CodePlayground = ({ user }) => {
-    useEffect(() => { injectStyles(); }, []);
-    const uid = user?.uid || (window.auth && window.auth.currentUser && window.auth.currentUser.uid) || null;
-    const [uiLang, setUiLang] = useState('ru');
-    const t = UI_TEXT[uiLang] || UI_TEXT.ru;
+  const CodePlayground = ({ theme: themeProp }) => {
+    const theme = useStudioTheme(themeProp);
+    const categories = Object.keys(WEB_DATABASE);
+    const [lang, setLang] = useState('ru');
+    const ui = (ru, en, uz) => lang === 'en' ? en : lang === 'uz' ? uz : ru;
 
-    // Mode: 'ref' | 'practice' | 'sandbox'
-    const [mode, setMode] = useState('ref');
-    // Inside 'ref': null = catalog grid of 215 commands; string = open lesson detail
-    const [openCmd, setOpenCmd] = useState(null);
-    const [activeCmd, setActiveCmd] = useState('<h1>–<h6>');
+    const [mode, setMode] = useState('learn');
+    const [catalogOpen, setCatalogOpen] = useState(false);
+    const [profileOpen, setProfileOpen] = useState(false);
+    const [selectedCat, setSelectedCat] = useState(categories[0]);
+    const [catLangFilter, setCatLangFilter] = useState('all');
+    const [catStatusFilter, setCatStatusFilter] = useState('all');
+    const [catQuery, setCatQuery] = useState('');
+    const [globalQ, setGlobalQ] = useState('');
+    const [globalOpen, setGlobalOpen] = useState(false);
+    const [customCmd, setCustomCmd] = useState('');
 
-    const [langFilter, setLangFilter] = useState('all');
-    const [searchQuery, setSearchQuery] = useState('');
-    const [drawerOpen, setDrawerOpen] = useState(false);
+    const [activeItem, setActiveItem] = useState(ALL_ITEMS[0]);
+    const [lesson, setLesson] = useState(SEED_LESSONS[ALL_ITEMS[0].name] || null);
+    const [isGenerating, setIsGenerating] = useState(false);
+    const [genError, setGenError] = useState('');
+    const lessonCacheRef = useRef({ ...SEED_LESSONS });
+    const reqIdRef = useRef(0);
+    const abortRef = useRef(null);
 
-    const [lessonCache, setLessonCache] = useState(() => ({ ...SEED_LESSONS }));
-    const [loading, setLoading] = useState(false);
+    const [code, setCode] = useState(() => SEED_LESSONS[ALL_ITEMS[0].name].starter);
+    const codeRef = useRef(code);
+    const sandboxRef = useRef({ ...DEFAULT_CODE });
+    const [activeTab, setActiveTab] = useState('html');
+    const [edView, setEdView] = useState('split');
+    const [autoRun, setAutoRun] = useState(true);
+    const [mobilePreview, setMobilePreview] = useState(false);
+    const [srcDoc, setSrcDoc] = useState(() => siteDocument(SEED_LESSONS[ALL_ITEMS[0].name].starter, true));
+    const [runVer, setRunVer] = useState(0);
+    const [consoleLogs, setConsoleLogs] = useState([]);
 
-    const [labCode, setLabCode] = useState(() => ({ ...SEED_LESSONS['<h1>–<h6>'].demoCode }));
-    const [labTab, setLabTab] = useState('html');
-    const [labLogs, setLabLogs] = useState([]);
+    const [hintLvl, setHintLvl] = useState(0);
+    const [checkRes, setCheckRes] = useState(null);
+    const [isChecking, setIsChecking] = useState(false);
+    const [masteryCount, setMasteryCount] = useState(0);
+    const [copied, setCopied] = useState(false);
+    const [toast, setToast] = useState('');
+    const toastTimer = useRef(null);
+    const autoRunTimer = useRef(null);
 
-    const [practiceCode, setPracticeCode] = useState(() => ({ ...SEED_LESSONS['<h1>–<h6>'].task.starterCode }));
-    const [practiceTab, setPracticeTab] = useState('html');
-    const [practiceLogs, setPracticeLogs] = useState([]);
-    const [hintLevel, setHintLevel] = useState(0);
-    const [checking, setChecking] = useState(false);
-    const [feedback, setFeedback] = useState(null);
+    const [activeUid, setActiveUid] = useState(() => window.auth?.currentUser?.uid || null);
+    const [userInfo, setUserInfo] = useState({ email: window.auth?.currentUser?.email || '', name: window.auth?.currentUser?.displayName || '' });
+    const [progress, setProgress] = useState({ xp: 0, completed: [], streak: 0 });
+    const cloudReadyRef = useRef(false);
 
-    const [sandboxCode, setSandboxCode] = useState(() => ({ ...DEFAULT_SANDBOX }));
-    const [sandboxTab, setSandboxTab] = useState('html');
-    const [sandboxLogs, setSandboxLogs] = useState([]);
+    const taRefs = useRef({}), preRefs = useRef({}), gutterRefs = useRef({}), iframeRef = useRef(null);
 
-    const [progress, setProgress] = useState({ xp: 0, streak: 0, mastery: {}, completedLessons: [] });
-    const [toast, setToast] = useState(null);
-
-    const showToast = useCallback((msg) => {
-      setToast(msg);
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => setToast(null), 2500);
+    const showToast = useCallback(txt => {
+      clearTimeout(toastTimer.current);
+      setToast(txt);
+      toastTimer.current = setTimeout(() => setToast(''), 2500);
     }, []);
 
     useEffect(() => {
-      const onMsg = (e) => {
-        if (!e.data || !e.data.__vs11Log) return;
-        const entry = { kind: e.data.kind, text: e.data.text, id: Date.now() + Math.random() };
-        if (e.data.ch === 'lab') setLabLogs((p) => [...p.slice(-15), entry]);
-        else if (e.data.ch === 'practice') setPracticeLogs((p) => [...p.slice(-15), entry]);
-        else if (e.data.ch === 'sandbox') setSandboxLogs((p) => [...p.slice(-15), entry]);
+      const unsubAuth = window.auth?.onAuthStateChanged?.(u => {
+        setActiveUid(u?.uid || null);
+        setUserInfo({ email: u?.email || '', name: u?.displayName || '' });
+      });
+      const onMsg = e => {
+        if (e.source !== iframeRef.current?.contentWindow || e.data?.__vsStudioLog !== true) return;
+        setConsoleLogs(prev => [...prev.slice(-18), { id: Date.now() + Math.random(), kind: e.data.kind || 'log', text: String(e.data.text || '').slice(0, 400) }]);
       };
       window.addEventListener('message', onMsg);
-      return () => window.removeEventListener('message', onMsg);
+      return () => {
+        unsubAuth?.();
+        abortRef.current?.abort();
+        clearTimeout(toastTimer.current);
+        clearTimeout(autoRunTimer.current);
+        window.removeEventListener('message', onMsg);
+      };
     }, []);
 
     useEffect(() => {
-      if (!uid || !window.db) { setProgress({ xp: 0, streak: 0, mastery: {}, completedLessons: [] }); return; }
-      const unsub = window.db.collection('users').doc(uid).onSnapshot((doc) => {
-        const d = doc.exists ? (doc.data().codeProgress || {}) : {};
+      cloudReadyRef.current = false;
+      if (!activeUid || !window.db) {
+        setProgress({ xp: 0, completed: [], streak: 0 });
+        cloudReadyRef.current = true;
+        return;
+      }
+      const ref = window.db.collection('users').doc(activeUid);
+      const apply = d => {
+        if (d?.nickname) setUserInfo(prev => ({ ...prev, name: d.nickname }));
+        const cp = d?.codeProgress || {};
         setProgress({
-          xp: Number(d.xp || 0),
-          streak: Number(d.streak || 0),
-          mastery: d.mastery && typeof d.mastery === 'object' ? d.mastery : {},
-          completedLessons: Array.isArray(d.completedLessons) ? d.completedLessons : []
+          xp: Math.max(0, Number(cp.xp) || 0),
+          completed: Array.isArray(cp.completed) ? cp.completed : [],
+          streak: Math.max(0, Number(cp.streak) || 0)
         });
-      }, () => {});
-      return () => unsub && unsub();
-    }, [uid]);
+        cloudReadyRef.current = true;
+      };
+      if (typeof ref.onSnapshot === 'function') {
+        return ref.onSnapshot(doc => apply(doc.exists ? doc.data() : null), () => { cloudReadyRef.current = true; });
+      }
+      ref.get().then(doc => apply(doc.exists ? doc.data() : null)).catch(() => { cloudReadyRef.current = true; });
+    }, [activeUid]);
 
-    const saveProgress = useCallback(async (nextProg) => {
-      setProgress(nextProg);
-      if (!uid || !window.db) return;
-      try { await window.db.collection('users').doc(uid).set({ codeProgress: nextProg }, { merge: true }); } catch (e) {}
-    }, [uid]);
+    function saveCloud(next) {
+      const u = window.auth?.currentUser;
+      if (!u || !window.db || !cloudReadyRef.current || u.uid !== activeUid) return;
+      window.db.collection('users').doc(u.uid).set({
+        codeProgress: { ...next, totalCommands: ALL_ITEMS.length, updatedAt: Date.now() }
+      }, { merge: true }).catch(() => {});
+    }
 
-    const currentLesson = lessonCache[activeCmd] || null;
+    function applyCode(nextCode, focusLang = 'html') {
+      const c = { html: nextCode.html || '', css: nextCode.css || '', js: nextCode.js || '' };
+      codeRef.current = c;
+      setCode(c);
+      setConsoleLogs([]);
+      setSrcDoc(siteDocument(c, true));
+      setRunVer(v => v + 1);
+      setActiveTab(focusLang);
+    }
 
-    const loadCommand = useCallback(async (cmdName, openDetail = true, forceNew = false) => {
-      const clean = String(cmdName || '').trim();
-      if (!clean) return;
-      setActiveCmd(clean);
-      if (openDetail) setOpenCmd(clean);
-      setFeedback(null);
-      setHintLevel(0);
+    function updateEditor(l, val) {
+      const next = { ...codeRef.current, [l]: val };
+      codeRef.current = next;
+      if (mode === 'sandbox') sandboxRef.current = next;
+      setCode(next);
+      if (autoRun) {
+        clearTimeout(autoRunTimer.current);
+        autoRunTimer.current = setTimeout(() => {
+          setConsoleLogs([]);
+          setSrcDoc(siteDocument(codeRef.current, true));
+          setRunVer(v => v + 1);
+        }, 450);
+      }
+    }
 
-      const cacheKey = clean + (uiLang === 'ru' ? '' : ':' + uiLang);
-      if (!forceNew && lessonCache[cacheKey]) {
-        const l = lessonCache[cacheKey];
-        setLessonCache((p) => ({ ...p, [clean]: l }));
-        setLabCode({ ...l.demoCode });
-        setLabTab(l.lang || 'html');
-        setLabLogs([]);
-        if (l.task && l.task.starterCode) {
-          setPracticeCode({ ...l.task.starterCode });
-          setPracticeTab(l.lang || 'html');
-          setPracticeLogs([]);
-        }
+    function runPreview() {
+      clearTimeout(autoRunTimer.current);
+      setConsoleLogs([]);
+      setSrcDoc(siteDocument(codeRef.current, true));
+      setRunVer(v => v + 1);
+    }
+
+    async function loadLessonFor(item, forceNew = false) {
+      setMode('learn');
+      setCatalogOpen(false);
+      setGlobalOpen(false);
+      setActiveItem(item);
+      if (item.category && WEB_DATABASE[item.category]) setSelectedCat(item.category);
+      setHintLvl(0);
+      setCheckRes(null);
+      setGenError('');
+      if (!forceNew) setMasteryCount(0);
+
+      if (!forceNew && lessonCacheRef.current[item.name]) {
+        const cached = lessonCacheRef.current[item.name];
+        setLesson(cached);
+        applyCode(cached.starter, cached.lang || item.lang || 'html');
         return;
       }
 
-      setLoading(true);
-      try {
-        const langLabel = uiLang === 'en' ? 'English' : (uiLang === 'uz' ? 'Uzbek (Latin)' : 'Russian');
-        const prompt = `You are a senior web development mentor in VS School. Create a comprehensive, notebook-ready lesson in ${langLabel} for: "${clean}".
-Return strictly valid JSON:
+      abortRef.current?.abort();
+      const rid = ++reqIdRef.current;
+      const ctrl = new AbortController();
+      abortRef.current = ctrl;
+      setIsGenerating(true);
+      setLesson(null);
+
+      const prompt = `Ты — ведущий преподаватель Full-Stack веб-разработки в VS School (Ultimate LMS).
+Ученик выбрал тему из энциклопедии: ${JSON.stringify(item.name)} (язык: ${item.lang || 'html/css/js'}, категория: ${item.category || 'Веб-разработка'}).
+Создай ПОЛНОЦЕННЫЙ, ПОДРОБНЫЙ урок-конспект (чтобы ученик мог записать определение и правила в тетрадь) и практическую задачу для редактора HTML/CSS/JS.
+Верни ТОЛЬКО чистый валидный JSON без markdown-обёрток:
 {
-  "name": "${clean}",
-  "enName": "Official English name",
-  "lang": "html" | "css" | "js",
-  "difficulty": "easy" | "medium" | "hard",
-  "notebookDefinition": "Detailed 4-6 sentence explanation suitable for a student to write into a notebook.",
-  "syntax": "Clean syntax example (2-6 lines)",
-  "parameters": [{"name": "param/attr", "type": "type", "desc": "clear explanation"}],
-  "keyRule": "One memorable rule for the notebook.",
-  "commonMistakes": "Typical beginner mistake to avoid.",
-  "demoCode": {"html": "...", "css": "...", "js": "..."},
-  "task": {
-    "title": "Short practical task title",
-    "description": "Clear 2-3 sentence task requirements",
-    "starterCode": {"html": "...", "css": "...", "js": "..."},
-    "hints": ["Subtle hint", "Structure hint", "Full working solution snippet"]
+  "name": "${item.name.replace(/"/g, '\\"')}",
+  "enName": "Полное английское название и смысл",
+  "lang": "${item.lang || 'html'}",
+  "difficulty": "${item.diff || 'medium'}",
+  "xp": ${XP_BY_DIFF[item.diff] || 100},
+  "def": {
+    "ru": "Подробное определение для тетради (4–6 предложений): что это, как работает в браузере, где применяется в реальных сайтах.",
+    "en": "Detailed textbook definition (4-5 sentences).",
+    "uz": "Дафтарга ёзиш учун батафсил таъриф (4-5 гап)."
+  },
+  "syntax": "2–3 чистых примера синтаксиса (строки через \\n)",
+  "params": [
+    ["элемент / атрибут / параметр 1", "подробное объяснение"],
+    ["элемент / атрибут / параметр 2", "подробное объяснение"],
+    ["элемент / атрибут / параметр 3", "подробное объяснение"]
+  ],
+  "remember": {
+    "ru": "Важное правило в тетрадь и главная ошибка новичков.",
+    "en": "Key rule to remember.",
+    "uz": "Дафтарга ёзиш керак бўлган муҳим қоида."
+  },
+  "taskDesc": {
+    "ru": "Чёткое практическое задание (2–3 предложения) во вкладке ${(item.lang || 'html').toUpperCase()}.",
+    "en": "Clear practical coding task.",
+    "uz": "Амалий вазифа."
+  },
+  "hints": {
+    "ru": ["Подсказка 1", "Подсказка 2", "Подсказка 3 (почти готовый шаблон)"],
+    "en": ["Hint 1", "Hint 2", "Hint 3"],
+    "uz": ["Ёрдам 1", "Ёрдам 2", "Ёрдам 3"]
+  },
+  "starter": {
+    "html": "Стартовый HTML (без решения)",
+    "css": "Стартовый CSS (тёмный фон #141122, светлый текст #f5f0ff, фиолетовый акцент #b88cff)",
+    "js": "Стартовый JS"
+  },
+  "solution": {
+    "html": "Эталонный HTML (если lang=html)",
+    "css": "Эталонный CSS (если lang=css)",
+    "js": "Эталонный JS (если lang=js)"
   }
-}
-Make demoCode look great on dark background (#0f1020) without external URLs.`;
-        const generated = await callAIJson(prompt);
-        setLessonCache((p) => ({ ...p, [clean]: generated, [cacheKey]: generated }));
-        if (generated.demoCode) {
-          setLabCode({ html: generated.demoCode.html || '', css: generated.demoCode.css || '', js: generated.demoCode.js || '' });
-          setLabTab(generated.lang || 'html');
-          setLabLogs([]);
-        }
-        if (generated.task && generated.task.starterCode) {
-          setPracticeCode({ html: generated.task.starterCode.html || '', css: generated.task.starterCode.css || '', js: generated.task.starterCode.js || '' });
-          setPracticeTab(generated.lang || 'html');
-          setPracticeLogs([]);
-        }
-      } catch (e) {
-        showToast('Ошибка загрузки ИИ-разбора, попробуй ещё раз');
-      } finally {
-        setLoading(false);
-      }
-    }, [lessonCache, uiLang, showToast]);
+}`;
 
-    const handleCheck = async () => {
-      if (!currentLesson || !currentLesson.task || checking) return;
-      setChecking(true);
-      setFeedback(null);
       try {
-        const langLabel = uiLang === 'en' ? 'English' : (uiLang === 'uz' ? 'Uzbek' : 'Russian');
-        const prompt = `Evaluate student code for "${currentLesson.name}". Task: ${currentLesson.task.title} — ${currentLesson.task.description}
-HTML:\n${practiceCode.html}\nCSS:\n${practiceCode.css}\nJS:\n${practiceCode.js}
-Reply strictly in JSON in ${langLabel}: {"passed": true|false, "feedback": "1-2 concise sentences."}`;
-        const res = await callAIJson(prompt);
-        if (res.passed) {
-          const prev = Number(progress.mastery[currentLesson.name] || 0);
-          const next = Math.min(REQUIRED_MASTERY, prev + 1);
-          const xpGain = XP_BY_DIFF[currentLesson.difficulty] || 60;
-          const nextMastery = { ...progress.mastery, [currentLesson.name]: next };
-          const completed = new Set(progress.completedLessons || []);
-          if (next >= REQUIRED_MASTERY) completed.add(currentLesson.name);
-          await saveProgress({ xp: progress.xp + xpGain, streak: progress.streak + 1, mastery: nextMastery, completedLessons: Array.from(completed) });
-          setFeedback({ ok: true, text: `${res.feedback} (+${xpGain} XP)` });
-          showToast(`Верно! +${xpGain} XP`);
-        } else {
-          setFeedback({ ok: false, text: res.feedback || 'Проверь условия задачи и попробуй снова.' });
-        }
+        const res = await fetch('https://gemini-proxy-lms.msleaderindustry.workers.dev', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: ctrl.signal,
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const raw = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+        const parsed = JSON.parse(raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''));
+        if (!parsed?.def?.ru || !parsed?.starter) throw new Error('Неполный ответ ИИ');
+        if (rid !== reqIdRef.current) return;
+        const normalized = {
+          ...parsed,
+          lang: LANGS.includes(parsed.lang) ? parsed.lang : (item.lang || 'html'),
+          xp: XP_BY_DIFF[parsed.difficulty] || XP_BY_DIFF[item.diff] || 100
+        };
+        lessonCacheRef.current[item.name] = normalized;
+        setLesson(normalized);
+        applyCode(normalized.starter, normalized.lang);
+        showToast(ui('Урок готов!', 'Lesson ready!', 'Дарс тайёр!'));
       } catch (e) {
-        setFeedback({ ok: false, text: 'Ошибка проверки. Попробуй ещё раз.' });
+        if (rid === reqIdRef.current && e.name !== 'AbortError') {
+          setGenError(ui('Не удалось сгенерировать урок. Проверь интернет и нажми «Повторить».', 'Could not generate lesson. Try again.', 'Дарсни яратиб бўлмади. Қайта уриниб кўринг.'));
+        }
       } finally {
-        setChecking(false);
+        if (rid === reqIdRef.current) setIsGenerating(false);
+      }
+    }
+
+    async function checkPractice() {
+      if (!lesson || isChecking) return;
+      runPreview();
+      if (Array.isArray(lesson.checks) && lesson.checks.length) {
+        for (const [lKey, reStr, errMsg] of lesson.checks) {
+          const clean = String(codeRef.current[lKey] || '').replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '');
+          if (!new RegExp(reStr, 'i').test(clean)) {
+            setCheckRes({ ok: false, msg: errMsg });
+            return;
+          }
+        }
+        onLessonSolved();
+        return;
+      }
+
+      setIsChecking(true);
+      setCheckRes(null);
+      try {
+        const cur = codeRef.current;
+        const verifyPrompt = `Ты проверяешь практическое задание ученика в VS School.
+Изучаемая команда: ${lesson.name} (${lesson.lang}).
+Условие: ${lesson.taskDesc?.ru}
+Стартовый код: ${JSON.stringify(lesson.starter?.[lesson.lang] || '')}
+Код ученика:
+HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
+Верни ТОЛЬКО JSON: {"ok": true/false, "msg": "Краткий доброжелательный ответ на русском (1-2 предложения)."}`;
+        const res = await fetch('https://gemini-proxy-lms.msleaderindustry.workers.dev', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: verifyPrompt }] }] })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const raw = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+        const parsed = JSON.parse(raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''));
+        if (parsed?.ok === true) onLessonSolved(parsed.msg);
+        else setCheckRes({ ok: false, msg: parsed?.msg || 'Пока не совсем верно — проверь код и попробуй ещё раз.' });
+      } catch (e) {
+        setCheckRes({ ok: false, msg: 'Не удалось проверить решение. Попробуй ещё раз.' });
+      } finally {
+        setIsChecking(false);
+      }
+    }
+
+    function onLessonSolved(customMsg) {
+      const gained = lesson.xp || 100;
+      setMasteryCount(m => m + 1);
+      setCheckRes({ ok: true, msg: customMsg || ui(`Отлично! Задание выполнено верно (+${gained} XP).`, `Great job! (+${gained} XP)`, `Ажойиб! (+${gained} XP)`) });
+      const already = progress.completed.includes(lesson.name);
+      const next = {
+        xp: progress.xp + gained,
+        completed: already ? progress.completed : [...progress.completed, lesson.name],
+        streak: progress.streak + 1
+      };
+      setProgress(next);
+      saveCloud(next);
+      showToast(`+${gained} XP`);
+    }
+
+    function stepCommand(delta) {
+      const idx = ALL_ITEMS.findIndex(x => x.name === activeItem.name);
+      const nextIdx = (idx + delta + ALL_ITEMS.length) % ALL_ITEMS.length;
+      loadLessonFor(ALL_ITEMS[nextIdx], false);
+    }
+
+    function randomCommand() {
+      const pick = ALL_ITEMS[Math.floor(Math.random() * ALL_ITEMS.length)];
+      loadLessonFor(pick, false);
+    }
+
+    function handleCustomGenerate(e, explicitQ) {
+      e?.preventDefault();
+      const q = (explicitQ !== undefined ? explicitQ : customCmd).trim();
+      if (!q || isGenerating) return;
+      const found = ITEM_MAP[q.toLowerCase()] || ALL_ITEMS.find(x => x.name.toLowerCase().includes(q.toLowerCase()));
+      if (found) loadLessonFor(found, false);
+      else {
+        const guessLang = q.startsWith('<') ? 'html' : (q.includes(':') || q.includes('-')) && !q.includes('(') ? 'css' : 'js';
+        loadLessonFor({ name: q, lang: guessLang, diff: 'medium', short: 'Урок ИИ', category: 'Магия ИИ' }, true);
+      }
+      setCustomCmd('');
+      setGlobalQ('');
+    }
+
+    function switchMode(nextMode) {
+      if (nextMode === mode) return;
+      if (nextMode === 'sandbox') {
+        setMode('sandbox');
+        applyCode(sandboxRef.current, 'html');
+      } else {
+        sandboxRef.current = { ...codeRef.current };
+        setMode('learn');
+        if (lesson) applyCode(lesson.starter, lesson.lang || 'html');
+      }
+    }
+
+    function downloadHtml() {
+      const url = URL.createObjectURL(new Blob([siteDocument(codeRef.current)], { type: 'text/html;charset=utf-8' }));
+      const a = document.createElement('a');
+      a.href = url; a.download = 'vs-school-project.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(ui('HTML-файл скачан', 'HTML file downloaded', 'HTML-файл юкланди'));
+    }
+
+    const handleScrollSync = l => {
+      const ta = taRefs.current[l], pre = preRefs.current[l], gut = gutterRefs.current[l];
+      if (!ta) return;
+      if (pre) { pre.scrollTop = ta.scrollTop; pre.scrollLeft = ta.scrollLeft; }
+      if (gut) gut.scrollTop = ta.scrollTop;
+    };
+
+    const handleKeyDown = (e, l) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runPreview(); return; }
+      const ta = e.target, val = ta.value, s = ta.selectionStart, en = ta.selectionEnd;
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        updateEditor(l, val.slice(0, s) + '  ' + val.slice(en));
+        requestAnimationFrame(() => { ta.selectionStart = ta.selectionEnd = s + 2; });
+        return;
+      }
+      if (CLOSERS.includes(e.key) && s === en && val[s] === e.key) {
+        e.preventDefault();
+        requestAnimationFrame(() => { ta.selectionStart = ta.selectionEnd = s + 1; });
+        return;
+      }
+      if (PAIR_MAP[e.key] && s === en) {
+        e.preventDefault();
+        updateEditor(l, val.slice(0, s) + e.key + PAIR_MAP[e.key] + val.slice(en));
+        requestAnimationFrame(() => { ta.selectionStart = ta.selectionEnd = s + 1; });
       }
     };
 
-    const filteredCats = useMemo(() => {
-      const q = searchQuery.trim().toLowerCase();
-      return Object.keys(WEB_DATABASE).map((cat) => {
-        const meta = CATEGORY_META[cat] || { lang: 'html', color: '#8b5cf6' };
-        if (langFilter !== 'all' && meta.lang !== langFilter) return null;
-        const items = WEB_DATABASE[cat].filter(([name, lang, diff, short]) => {
-          if (!q) return true;
-          return name.toLowerCase().includes(q) || short.toLowerCase().includes(q) || cat.toLowerCase().includes(q);
-        });
-        if (!items.length) return null;
-        return { cat, meta, items };
-      }).filter(Boolean);
-    }, [langFilter, searchQuery]);
+    const visibleCategories = useMemo(() => {
+      if (catLangFilter === 'all') return categories;
+      return categories.filter(c => CATEGORY_META[c]?.lang === catLangFilter);
+    }, [categories, catLangFilter]);
 
-    const currentIdx = ALL_ITEMS.findIndex((x) => x.name === activeCmd);
-    const prevItem = currentIdx > 0 ? ALL_ITEMS[currentIdx - 1] : null;
-    const nextItem = currentIdx >= 0 && currentIdx < ALL_ITEMS.length - 1 ? ALL_ITEMS[currentIdx + 1] : null;
-    const masteredCount = useMemo(() => Object.values(progress.mastery || {}).filter((v) => v >= REQUIRED_MASTERY).length, [progress.mastery]);
-    const level = Math.floor((progress.xp || 0) / 300) + 1;
+    useEffect(() => {
+      if (!visibleCategories.includes(selectedCat) && visibleCategories.length) {
+        setSelectedCat(visibleCategories[0]);
+      }
+    }, [visibleCategories, selectedCat]);
 
-    const copyText = (txt, msg) => navigator.clipboard && navigator.clipboard.writeText(txt).then(() => showToast(msg || 'Скопировано'));
-    const downloadHtml = () => {
-      const blob = new Blob([buildPreviewDoc(sandboxCode, 'export')], { type: 'text/html;charset=utf-8' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-vs-school-site.html'; a.click();
-      showToast('Файл скачан');
+    const globalMatches = useMemo(() => {
+      const q = globalQ.trim().toLowerCase();
+      if (!q) return [];
+      return ALL_ITEMS.filter(x => x.name.toLowerCase().includes(q) || x.short.toLowerCase().includes(q) || x.category.toLowerCase().includes(q)).slice(0, 18);
+    }, [globalQ]);
+
+    const catItems = useMemo(() => {
+      let list = (WEB_DATABASE[selectedCat] || []).map(([name, l, diff, short]) => ({ name, lang: l, diff, short, category: selectedCat }));
+      if (catStatusFilter === 'done') list = list.filter(x => progress.completed.includes(x.name));
+      else if (catStatusFilter === 'todo') list = list.filter(x => !progress.completed.includes(x.name));
+      const q = catQuery.trim().toLowerCase();
+      return q ? list.filter(x => x.name.toLowerCase().includes(q) || x.short.toLowerCase().includes(q)) : list;
+    }, [selectedCat, catQuery, catStatusFilter, progress.completed]);
+
+    const lvl = 1 + Math.floor(progress.xp / 500);
+    const lvlPct = Math.min(100, Math.round((progress.xp % 500) / 5));
+    const tText = obj => typeof obj === 'string' ? obj : (obj?.[lang] || obj?.ru || '');
+
+    const copyNotebook = () => {
+      if (!lesson) return;
+      const paramsTxt = (lesson.params || []).map(([k, v]) => `- ${k}: ${v}`).join('\n');
+      const full = `${lesson.name} (${lesson.enName || ''})\n\nОпределение:\n${tText(lesson.def)}\n\nСинтаксис:\n${lesson.syntax || ''}\n\nПараметры:\n${paramsTxt}\n\nПравило: ${tText(lesson.remember)}`;
+      navigator.clipboard?.writeText(full);
+      showToast(ui('Весь конспект скопирован для тетради', 'Full guide copied', 'Бутун конспект нусха олинди'));
     };
 
-    const labSrc = useMemo(() => buildPreviewDoc(labCode, 'lab'), [labCode]);
-    const practiceSrc = useMemo(() => buildPreviewDoc(practiceCode, 'practice'), [practiceCode]);
-    const sandboxSrc = useMemo(() => buildPreviewDoc(sandboxCode, 'sandbox'), [sandboxCode]);
+    return React.createElement("section", { className: `vs-studio theme-${theme}`, "aria-label": "VS School Encyclopedia" },
+      React.createElement("style", null, VS_STYLES),
 
-    return React.createElement('div', { className: 'vs11-root' },
-      /* 1. CLEAN SINGLE-ROW TOPBAR */
-      React.createElement('header', { className: 'vs11-topbar' },
-        React.createElement('div', { className: 'vs11-brand' },
-          React.createElement('div', { className: 'vs11-logo' }, '</>'),
-          React.createElement('div', null,
-            React.createElement('div', { className: 'vs11-brand-name' }, 'VS School', React.createElement('span', { className: 'vs11-live-dot' })),
-            React.createElement('div', { className: 'vs11-brand-sub' }, t.sub)
+      /* HERO HEADER */
+      React.createElement("header", { className: "vse-hero" },
+        React.createElement("div", { className: "vse-brand" },
+          React.createElement("span", { className: "vse-brand-logo" }, React.createElement(SIcon, { name: "code", size: 20 })),
+          React.createElement("span", { className: "vse-brand-name" }, "VS ", React.createElement("b", null, "SCHOOL")),
+          React.createElement("span", { className: "vse-brand-sep" }),
+          React.createElement("span", { className: "vse-brand-cap" }, ui('Полная энциклопедия HTML5 · CSS3 · JS · Full-Stack', 'Full HTML5 · CSS3 · JS · Full-Stack Encyclopedia', 'Тўлиқ HTML5 · CSS3 · JS · Full-Stack энциклопедияси')),
+          React.createElement("div", { className: "vse-brand-right" },
+            React.createElement("div", { className: "vse-mode-switch" },
+              React.createElement("button", { type: "button", className: `vse-mode-btn ${mode === 'learn' ? 'active' : ''}`, onClick: () => switchMode('learn') },
+                React.createElement(SIcon, { name: "book", size: 14 }), ui('Энциклопедия и практика', 'Encyclopedia & Practice', 'Энциклопедия')),
+              React.createElement("button", { type: "button", className: `vse-mode-btn ${mode === 'sandbox' ? 'active' : ''}`, onClick: () => switchMode('sandbox') },
+                React.createElement(SIcon, { name: "code", size: 14 }), ui('Песочница', 'Sandbox', 'Қумдон'))
+            ),
+            React.createElement("button", {
+              type: "button", className: "vse-lang-btn",
+              onClick: () => setLang(l => l === 'ru' ? 'en' : l === 'en' ? 'uz' : 'ru')
+            }, React.createElement(SIcon, { name: "globe", size: 14 }), lang.toUpperCase())
           )
         ),
-        React.createElement('nav', { className: 'vs11-nav' },
-          React.createElement('button', {
-            className: 'vs11-nav-btn' + (mode === 'ref' ? ' active' : ''),
-            onClick: () => setMode('ref')
-          }, React.createElement(Icon, { name: 'book', size: 14 }), t.tabRef),
-          React.createElement('button', {
-            className: 'vs11-nav-btn' + (mode === 'practice' ? ' active' : ''),
-            onClick: () => setMode('practice')
-          }, React.createElement(Icon, { name: 'target', size: 14 }), t.tabPractice),
-          React.createElement('button', {
-            className: 'vs11-nav-btn' + (mode === 'sandbox' ? ' active' : ''),
-            onClick: () => setMode('sandbox')
-          }, React.createElement(Icon, { name: 'code', size: 14 }), t.tabSandbox)
-        ),
-        React.createElement('div', { className: 'vs11-top-right' },
-          React.createElement('button', { className: 'vs11-prog-btn', onClick: () => setDrawerOpen(true) },
-            React.createElement(Icon, { name: 'trophy', size: 14, style: { color: 'var(--accent)' } }),
-            `${masteredCount}/${ALL_ITEMS.length}`,
-            React.createElement('span', { style: { color: 'var(--accent)', fontWeight: 800 } }, `${progress.xp} XP`)
+        React.createElement("div", { className: "vse-hero-body" },
+          React.createElement("div", null,
+            React.createElement("span", { className: "vse-eyebrow" }, React.createElement("i", null), ui('Умная энциклопедия веб-разработчика с ИИ', 'Smart AI Web Developer Encyclopedia', 'ИИ билан веб-дастурчи энциклопедияси')),
+            React.createElement("h2", null, ui('От первого тега —', 'From first tag'), React.createElement("br", null), React.createElement("em", null, ui('до Full-Stack.', 'to Full-Stack.', 'Full-Stack гача.'))),
+            React.createElement("p", null, ui('Выбери любой из 215 тегов HTML, свойств CSS и команд JavaScript — получи подробный конспект в тетрадь, синтаксис, консоль и живую практику с ИИ-проверкой.', 'Pick any of 215 HTML tags, CSS properties, and JS commands for a full notebook guide and live coding practice.', '215 та HTML, CSS ва JavaScript буйруқларидан бирини танланг — батафсил конспект ва жонли амалиёт олинг.'))
           ),
-          React.createElement('div', { className: 'vs11-lang-switch' },
-            ['ru', 'en', 'uz'].map((l) =>
-              React.createElement('button', {
-                key: l,
-                className: 'vs11-lang-opt' + (uiLang === l ? ' active' : ''),
-                onClick: () => setUiLang(l)
-              }, l.toUpperCase())
-            )
+          React.createElement("div", { className: "vse-scene", "aria-hidden": "true" },
+            React.createElement("div", { className: "vse-halo" }),
+            React.createElement("div", { className: "vse-orbit" }),
+            React.createElement("div", { className: "vse-browser-win" },
+              React.createElement("div", { className: "vse-win-bar" },
+                React.createElement("i", null), React.createElement("i", null), React.createElement("i", null),
+                React.createElement("span", null, "LIVE STUDIO")
+              ),
+              React.createElement("div", { className: "vse-win-body" },
+                React.createElement("div", { className: "vse-demo-h" }),
+                React.createElement("div", { className: "vse-demo-p" }),
+                React.createElement("div", { className: "vse-demo-grid" },
+                  React.createElement("b", null, "HTML5"),
+                  React.createElement("b", null, "CSS3"),
+                  React.createElement("b", null, "JS / API")
+                )
+              )
+            ),
+            React.createElement("div", { className: "vse-code-pill" },
+              React.createElement("span", { className: "vse-code-tag" }, "</>"),
+              React.createElement("div", { className: "vse-code-lines" },
+                React.createElement("code", null, "<h1>Full-Stack</h1>"),
+                React.createElement("code", null, "display: grid; gap: 16px"),
+                React.createElement("code", null, "await fetch('/api/data')")
+              )
+            ),
+            React.createElement("div", { className: "vse-status-card" },
+              React.createElement("span", { className: "vse-status-ic" }, React.createElement(SIcon, { name: "check", size: 16 })),
+              React.createElement("div", null,
+                React.createElement("small", null, ui('В каталоге', 'Library', 'Каталогда')),
+                React.createElement("b", null, `${ALL_ITEMS.length} `, ui('команд', 'commands', 'буйруқ'))
+              )
+            ),
+            React.createElement("div", { className: "vse-mini-badge" }, "HTML · CSS · JS")
           )
         )
       ),
 
-      /* 2. REFERENCE MODE: CATALOG GRID OR DETAIL VIEW */
-      mode === 'ref' && React.createElement('div', { className: 'vs11-content' },
-        !openCmd ? React.createElement(React.Fragment, null,
-          /* Search + Filters */
-          React.createElement('div', { className: 'vs11-search-bar' },
-            React.createElement('div', { className: 'vs11-search-row' },
-              React.createElement('div', { className: 'vs11-search-input-wrap' },
-                React.createElement(Icon, { name: 'search', size: 16, style: { color: 'var(--dim)' } }),
-                React.createElement('input', {
-                  className: 'vs11-search-input',
-                  value: searchQuery,
-                  placeholder: t.searchPh,
-                  onChange: (e) => setSearchQuery(e.target.value),
-                  onKeyDown: (e) => { if (e.key === 'Enter' && searchQuery.trim()) loadCommand(searchQuery.trim(), true); }
-                })
+      /* WORKBAR */
+      React.createElement("div", { className: "vse-workbar" },
+        React.createElement("button", {
+          type: "button", className: `vse-cat-toggle ${catalogOpen ? 'active' : ''}`,
+          onClick: () => setCatalogOpen(v => !v)
+        },
+          React.createElement(SIcon, { name: "layers", size: 16, style: { color: 'var(--vs-accent)' } }),
+          React.createElement("span", null, ui('Каталог всех команд', 'All commands catalog', 'Барча буйруқлар каталоги')),
+          React.createElement(SIcon, { name: "chevronDown", size: 16, style: { transform: catalogOpen ? 'rotate(180deg)' : 'none', transition: 'transform .22s' } })
+        ),
+        React.createElement("div", { className: "vse-gsearch", onBlur: e => { if (!e.currentTarget.contains(e.relatedTarget)) setGlobalOpen(false); } },
+          React.createElement("span", { className: "vse-gsearch-ic" }, React.createElement(SIcon, { name: "search", size: 15 })),
+          React.createElement("input", {
+            value: globalQ,
+            placeholder: ui('Поиск среди 215 команд (flex, fetch, table, map)…', 'Search 215 commands (flex, fetch, map)…', '215 буйруқ ичидан қидириш…'),
+            onChange: e => { setGlobalQ(e.target.value); setGlobalOpen(true); },
+            onFocus: () => setGlobalOpen(true),
+            onKeyDown: e => {
+              if (e.key === 'Enter' && globalQ.trim()) {
+                e.preventDefault();
+                if (globalMatches.length) { loadLessonFor(globalMatches[0], false); setGlobalQ(''); }
+                else handleCustomGenerate(null, globalQ);
+              }
+            }
+          }),
+          globalQ && React.createElement("button", { type: "button", className: "vse-gsearch-clear", onClick: () => setGlobalQ('') },
+            React.createElement(SIcon, { name: "x", size: 14 })),
+          globalOpen && globalQ.trim() && React.createElement("div", { className: "vse-gsearch-drop" },
+            globalMatches.length ? globalMatches.map(m => React.createElement("button", {
+              key: m.name, type: "button", className: "vse-gsearch-item",
+              onMouseDown: () => { loadLessonFor(m, false); setGlobalQ(''); }
+            },
+              React.createElement("span", { style: { display: 'flex', alignItems: 'center', gap: 8 } },
+                React.createElement("span", { className: `vse-dot ${m.diff}` }),
+                React.createElement("b", { style: { fontFamily: 'Consolas,monospace', color: 'var(--vs-accent)' } }, m.name),
+                React.createElement("span", { style: { color: 'var(--vs-text-dim)' } }, m.short)
               ),
-              React.createElement('button', {
-                className: 'vs11-btn vs11-btn-primary',
-                onClick: () => loadCommand(searchQuery.trim() || '<h1>–<h6>', true)
-              }, React.createElement(Icon, { name: 'spark', size: 14 }), t.aiBtn)
-            ),
-            React.createElement('div', { className: 'vs11-filter-row' },
-              [
-                { id: 'all', label: `${t.all} (${ALL_ITEMS.length})` },
-                { id: 'html', label: 'HTML5' },
-                { id: 'css', label: 'CSS3' },
-                { id: 'js', label: 'JavaScript & DOM' }
-              ].map((f) =>
-                React.createElement('button', {
-                  key: f.id,
-                  className: 'vs11-pill' + (langFilter === f.id ? ' active' : ''),
-                  onClick: () => setLangFilter(f.id)
-                }, f.label)
-              )
+              React.createElement("span", { style: { fontSize: 10, fontWeight: 800, color: 'var(--vs-text-dim2)' } }, m.lang.toUpperCase())
+            )) : React.createElement("button", {
+              type: "button", className: "vse-gsearch-item",
+              onMouseDown: () => handleCustomGenerate(null, globalQ)
+            }, React.createElement(SIcon, { name: "sparkles", size: 14, style: { color: 'var(--vs-accent)' } }), ui(`Создать ИИ-урок по «${globalQ}»`, `Generate AI lesson for "${globalQ}"`, `«${globalQ}» учун ИИ-дарс яратиш`))
+          )
+        ),
+        React.createElement("span", { className: "vse-lib-count" }, `${progress.completed.length} / ${ALL_ITEMS.length} `, ui('освоено', 'mastered', 'ўзлаштирилди')),
+        React.createElement("button", {
+          type: "button", className: `vse-prog-btn ${profileOpen ? 'active' : ''}`,
+          onClick: () => setProfileOpen(v => !v)
+        },
+          React.createElement(SIcon, { name: "chart", size: 15, style: { color: 'var(--vs-accent)' } }),
+          React.createElement("span", null, `${progress.xp} XP · `, ui('Прогресс', 'Progress', 'Натижа'))
+        )
+      ),
+
+      /* EXPANDABLE PROGRESS PANEL */
+      profileOpen && React.createElement("div", { className: "vse-prog-panel" },
+        React.createElement("div", { className: "vse-prog-card" },
+          React.createElement("div", { className: "vse-user-row" },
+            React.createElement("div", { className: "vse-avatar" }, (userInfo.name || userInfo.email || 'U')[0].toUpperCase()),
+            React.createElement("div", null,
+              React.createElement("strong", { style: { fontSize: 14, display: 'block' } }, userInfo.name || userInfo.email || ui('Ученик', 'Student', 'Ўқувчи')),
+              React.createElement("span", { style: { fontSize: 11.5, color: 'var(--vs-text-dim)' } }, `${ui('Уровень', 'Level', 'Даража')} ${lvl} · ${progress.xp % 500} / 500 XP`)
             )
           ),
+          React.createElement("div", { className: "vse-stats-3" },
+            React.createElement("div", { className: "vse-stat-box" }, React.createElement("b", null, progress.xp), React.createElement("span", null, "Всего XP")),
+            React.createElement("div", { className: "vse-stat-box" }, React.createElement("b", null, `${progress.completed.length}/${ALL_ITEMS.length}`), React.createElement("span", null, ui('Освоено', 'Mastered', 'Ўзлаштирилди'))),
+            React.createElement("div", { className: "vse-stat-box" }, React.createElement("b", null, progress.streak), React.createElement("span", null, ui('Серия', 'Streak', 'Серия')))
+          ),
+          React.createElement("div", { className: "vse-lvl-track" }, React.createElement("i", { style: { width: `${lvlPct}%` } }))
+        )
+      ),
 
-          /* Category Sections */
-          filteredCats.map(({ cat, meta, items }) =>
-            React.createElement('section', { key: cat, className: 'vs11-cat-section' },
-              React.createElement('div', { className: 'vs11-cat-header' },
-                React.createElement('div', { className: 'vs11-cat-title' },
-                  React.createElement('span', { className: 'vs11-dot', style: { background: meta.color } }),
-                  cat
+      /* EXPANDABLE 215-COMMAND CATALOG WITH FILTER PILLS & CATEGORY PROGRESS */
+      catalogOpen && React.createElement("div", { className: "vse-catalog" },
+        React.createElement("form", { className: "vse-ai-magic", onSubmit: handleCustomGenerate },
+          React.createElement("span", { className: "vse-ai-magic-title" }, React.createElement(SIcon, { name: "sparkles", size: 15 }), ui('Магия ИИ:', 'AI Magic:', 'ИИ Сеҳри:')),
+          React.createElement("input", {
+            value: customCmd,
+            onChange: e => setCustomCmd(e.target.value),
+            placeholder: ui('Введи ЛЮБОЙ тег HTML, свойство CSS или метод JS (напр. backdrop-filter, Promise.all)…', 'Type ANY HTML tag, CSS property or JS method…', 'Исталган HTML, CSS ёки JS буйруғини киритинг…')
+          }),
+          React.createElement("button", { type: "submit", className: "vs-btn vs-primary", disabled: isGenerating || !customCmd.trim() },
+            React.createElement(SIcon, { name: "sparkles", size: 14 }), ui('Сгенерировать урок', 'Generate lesson', 'Дарс яратиш')
+          )
+        ),
+        React.createElement("div", { className: "vse-cat-filters" },
+          React.createElement("div", { className: "vse-pill-row" },
+            [['all', ui(`Все (${ALL_ITEMS.length})`, `All (${ALL_ITEMS.length})`, `Барчаси (${ALL_ITEMS.length})`)], ['html', 'HTML5'], ['css', 'CSS3'], ['js', 'JavaScript']].map(([id, lbl]) =>
+              React.createElement("button", { key: id, type: "button", className: `vse-pill ${catLangFilter === id ? 'active' : ''}`, onClick: () => setCatLangFilter(id) }, lbl)
+            )
+          ),
+          React.createElement("div", { className: "vse-pill-row" },
+            [['all', ui('Все статусы', 'All', 'Барчаси')], ['todo', ui('Не изучено', 'To learn', 'Ўрганилмаган')], ['done', ui('Освоено', 'Mastered', 'Ўзлаштирилган')]].map(([id, lbl]) =>
+              React.createElement("button", { key: id, type: "button", className: `vse-pill ${catStatusFilter === id ? 'active' : ''}`, onClick: () => setCatStatusFilter(id) }, lbl)
+            )
+          )
+        ),
+        React.createElement("div", { className: "vse-browser" },
+          React.createElement("nav", { className: "vse-cats" },
+            visibleCategories.map(cat => {
+              const total = WEB_DATABASE[cat].length;
+              const doneCnt = WEB_DATABASE[cat].filter(([n]) => progress.completed.includes(n)).length;
+              const pct = Math.round((doneCnt / Math.max(1, total)) * 100);
+              return React.createElement("button", {
+                key: cat, type: "button",
+                className: `vse-cat-btn ${selectedCat === cat ? 'active' : ''}`,
+                style: { '--cat-color': CATEGORY_META[cat]?.color || '#b88cff' },
+                onClick: () => { setSelectedCat(cat); setCatQuery(''); }
+              },
+                React.createElement("div", { className: "vse-cat-top" },
+                  React.createElement("span", null, cat),
+                  React.createElement("b", null, `${doneCnt}/${total}`)
                 ),
-                React.createElement('span', { style: { fontSize: 12, color: 'var(--muted)', fontWeight: 700 } }, items.length)
-              ),
-              React.createElement('div', { className: 'vs11-cards-grid' },
-                items.map(([name, lang, diff, short]) => {
-                  const done = Number(progress.mastery[name] || 0) >= REQUIRED_MASTERY;
-                  return React.createElement('button', {
-                    key: name,
-                    className: 'vs11-card',
-                    onClick: () => loadCommand(name, true)
+                React.createElement("div", { className: "vse-cat-prog" }, React.createElement("i", { style: { width: `${pct}%` } }))
+              );
+            })
+          ),
+          React.createElement("div", { className: "vse-items-pane" },
+            React.createElement("div", { className: "vse-items-head" },
+              React.createElement("h3", null, selectedCat),
+              React.createElement("span", { style: { fontSize: 11.5, fontWeight: 700, color: 'var(--vs-text-dim)' } }, `${catItems.length} / ${(WEB_DATABASE[selectedCat] || []).length}`)
+            ),
+            React.createElement("div", { className: "vse-items-filter" },
+              React.createElement(SIcon, { name: "search", size: 14 }),
+              React.createElement("input", { value: catQuery, onChange: e => setCatQuery(e.target.value), placeholder: ui('Фильтр внутри категории…', 'Filter in category…', 'Тоифа ичида қидириш…') })
+            ),
+            React.createElement("div", { className: "vse-items-scroll" },
+              React.createElement("div", { className: "vse-items-grid" },
+                catItems.map(item => {
+                  const isDone = progress.completed.includes(item.name);
+                  const isAct = activeItem?.name === item.name;
+                  return React.createElement("button", {
+                    key: item.name, type: "button",
+                    className: `vse-item-btn ${isAct ? 'active' : ''} ${isDone ? 'done' : ''}`,
+                    onClick: () => loadLessonFor(item, false)
                   },
-                    React.createElement('div', null,
-                      React.createElement('div', { className: 'vs11-card-top' },
-                        React.createElement('span', { className: 'vs11-card-code' }, name),
-                        React.createElement('span', { className: 'vs11-badge ' + lang }, lang)
-                      ),
-                      React.createElement('div', { className: 'vs11-card-short', style: { marginTop: 8 } }, short)
+                    React.createElement("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: 6 } },
+                      React.createElement("span", { className: "vse-item-code" }, item.name),
+                      isDone ? React.createElement(SIcon, { name: "check", size: 14, style: { color: 'var(--vs-mint)' } }) : React.createElement("span", { className: `vse-dot ${item.diff}` })
                     ),
-                    React.createElement('div', { className: 'vs11-card-foot' },
-                      React.createElement('span', { style: { color: done ? 'var(--mint)' : 'var(--accent)' } }, done ? 'Изучено ✓' : t.openNote),
-                      React.createElement(Icon, { name: 'arrowRight', size: 14 })
-                    )
+                    React.createElement("span", { className: "vse-item-short" }, item.short)
                   );
                 })
               )
             )
           )
-        ) : React.createElement(React.Fragment, null,
-          /* Detail Top Navigation */
-          React.createElement('div', { className: 'vs11-detail-bar' },
-            React.createElement('button', { className: 'vs11-btn', onClick: () => setOpenCmd(null) },
-              React.createElement(Icon, { name: 'arrowLeft', size: 14 }), t.backToList
-            ),
-            React.createElement('div', { style: { display: 'flex', gap: 8 } },
-              React.createElement('button', { className: 'vs11-btn', disabled: !prevItem, onClick: () => prevItem && loadCommand(prevItem.name, true) },
-                React.createElement(Icon, { name: 'arrowLeft', size: 14 }), prevItem ? prevItem.name : ''
-              ),
-              React.createElement('button', { className: 'vs11-btn vs11-btn-primary', disabled: !nextItem, onClick: () => nextItem && loadCommand(nextItem.name, true) },
-                nextItem ? nextItem.name : '', React.createElement(Icon, { name: 'arrowRight', size: 14 })
-              )
-            )
-          ),
+        )
+      ),
 
-          loading ? React.createElement('div', { className: 'vs11-loader' },
-            React.createElement('div', { className: 'vs11-spinner' }),
-            React.createElement('div', { style: { fontWeight: 700 } }, t.loading)
-          ) : currentLesson && React.createElement('div', { className: 'vs11-detail-grid' },
-            /* Left: Notebook Reference */
-            React.createElement('div', { className: 'vs11-docs-col' },
-              React.createElement('div', { className: 'vs11-doc-hero' },
-                React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
-                  React.createElement('span', { className: 'vs11-badge ' + (currentLesson.lang || 'html') }, (currentLesson.lang || 'html').toUpperCase()),
-                  React.createElement('span', { style: { fontSize: 12, color: 'var(--muted)', fontWeight: 700 } },
-                    `Освоено: ${Number(progress.mastery[currentLesson.name] || 0)} / ${REQUIRED_MASTERY}`
-                  )
-                ),
-                React.createElement('h2', { className: 'vs11-doc-title' }, currentLesson.name),
-                React.createElement('div', { className: 'vs11-doc-en' }, currentLesson.enName || ''),
-                React.createElement('div', { style: { display: 'flex', gap: 10, flexWrap: 'wrap' } },
-                  React.createElement('button', { className: 'vs11-btn vs11-btn-primary', onClick: () => setMode('practice') },
-                    React.createElement(Icon, { name: 'target', size: 14 }), t.toPractice
-                  ),
-                  React.createElement('button', {
-                    className: 'vs11-btn',
-                    onClick: () => copyText(`${currentLesson.name}\n${currentLesson.notebookDefinition}\n\nСинтаксис:\n${currentLesson.syntax}\n\nПравило: ${currentLesson.keyRule}`, 'Конспект скопирован')
-                  }, React.createElement(Icon, { name: 'copy', size: 14 }), t.copyDef)
+      /* MAIN CONTENT AREA */
+      React.createElement("div", { className: "vse-body" },
+        mode === 'learn' ? (
+          isGenerating ? React.createElement("div", { className: "vse-skel" },
+            React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 10, color: 'var(--vs-accent)', fontWeight: 700, fontSize: 14 } },
+              React.createElement(SIcon, { name: "sparkles", size: 18 }),
+              ui(`ИИ готовит подробный конспект и практику для ${activeItem?.name}…`, `AI is building full guide & practice for ${activeItem?.name}…`, `ИИ ${activeItem?.name} учун батафсил дарс тайёрламоқда…`)
+            ),
+            React.createElement("div", { className: "vse-skel-bar", style: { width: '42%', height: 26 } }),
+            React.createElement("div", { className: "vse-skel-bar", style: { width: '92%' } }),
+            React.createElement("div", { className: "vse-skel-bar", style: { width: '80%' } }),
+            React.createElement("div", { className: "vse-skel-bar", style: { width: '100%', height: 150, marginTop: 10 } })
+          ) : genError ? React.createElement("div", { className: "vse-skel", style: { alignItems: 'center', justifyContent: 'center', textAlign: 'center' } },
+            React.createElement(SIcon, { name: "alert", size: 32, style: { color: 'var(--vs-rose)' } }),
+            React.createElement("strong", null, genError),
+            React.createElement("button", { type: "button", className: "vs-btn vs-primary", onClick: () => loadLessonFor(activeItem, true) }, ui('Повторить', 'Retry', 'Қайта уриниш'))
+          ) : lesson && React.createElement("div", { className: "vse-lesson" },
+            React.createElement("div", { className: "vse-lesson-head" },
+              React.createElement("div", { className: "vse-lesson-id" },
+                React.createElement("span", { className: `vse-emblem lang-${lesson.lang}` }, (lesson.lang || 'web').toUpperCase()),
+                React.createElement("div", null,
+                  React.createElement("span", { className: "vse-eyebrow" }, activeItem?.category || ui('Урок VS School', 'VS School Lesson', 'VS School дарси')),
+                  React.createElement("h1", { className: "vse-lesson-title" }, lesson.name),
+                  React.createElement("div", { className: "vse-lesson-en" }, lesson.enName || '')
                 )
               ),
-
-              React.createElement('div', { className: 'vs11-box' },
-                React.createElement('div', { className: 'vs11-box-head' },
-                  React.createElement('div', { className: 'vs11-box-title' }, React.createElement(Icon, { name: 'book', size: 14 }), t.defTitle)
+              React.createElement("div", { className: "vse-badges" },
+                React.createElement("span", { className: `vse-badge ${lesson.difficulty || 'medium'}` },
+                  lesson.difficulty === 'easy' ? ui('Легко', 'Easy', 'Осон') : lesson.difficulty === 'hard' ? ui('Сложно', 'Hard', 'Мураккаб') : ui('Средне', 'Medium', 'Ўртача')),
+                React.createElement("span", { className: "vse-badge xp" }, React.createElement(SIcon, { name: "bolt", size: 13 }), `+${lesson.xp} XP`),
+                React.createElement("div", { className: "vse-mastery" },
+                  React.createElement("span", null, ui('Освоение:', 'Mastery:', 'Ўзлаштириш:')),
+                  React.createElement("i", { className: masteryCount > 0 ? 'on' : '' }),
+                  React.createElement("i", { className: masteryCount > 1 ? 'on' : '' }),
+                  React.createElement("b", null, `${Math.min(masteryCount, REQUIRED_MASTERY)}/${REQUIRED_MASTERY}`)
                 ),
-                React.createElement('p', { className: 'vs11-prose' }, currentLesson.notebookDefinition)
-              ),
+                React.createElement("div", { className: "vse-nav-mini" },
+                  React.createElement("button", { type: "button", className: "vs-btn vs-btn-sm", title: ui('Предыдущая команда', 'Previous', 'Олдинги'), onClick: () => stepCommand(-1) }, React.createElement(SIcon, { name: "arrowLeft", size: 13 })),
+                  React.createElement("button", { type: "button", className: "vs-btn vs-btn-sm", title: ui('Случайная команда', 'Random', 'Тасодифий'), onClick: randomCommand }, React.createElement(SIcon, { name: "shuffle", size: 13 })),
+                  React.createElement("button", { type: "button", className: "vs-btn vs-btn-sm", title: ui('Следующая команда', 'Next', 'Кейинги'), onClick: () => stepCommand(1) }, React.createElement(SIcon, { name: "arrowRight", size: 13 }))
+                )
+              )
+            ),
 
-              React.createElement('div', { className: 'vs11-box' },
-                React.createElement('div', { className: 'vs11-box-head' },
-                  React.createElement('div', { className: 'vs11-box-title' }, React.createElement(Icon, { name: 'code', size: 14 }), t.syntaxTitle),
-                  React.createElement('button', { className: 'vs11-btn', style: { padding: '5px 10px', fontSize: 11 }, onClick: () => copyText(currentLesson.syntax, 'Синтаксис скопирован') },
-                    React.createElement(Icon, { name: 'copy', size: 12 }), 'Copy'
-                  )
-                ),
-                React.createElement('pre', {
-                  className: 'vs11-code-block',
-                  dangerouslySetInnerHTML: { __html: tokenizeCode(currentLesson.syntax || '', currentLesson.lang || 'html') }
-                })
-              ),
-
-              Array.isArray(currentLesson.parameters) && currentLesson.parameters.length > 0 && React.createElement('div', { className: 'vs11-box' },
-                React.createElement('div', { className: 'vs11-box-head' },
-                  React.createElement('div', { className: 'vs11-box-title' }, t.paramsTitle)
-                ),
-                React.createElement('div', { className: 'vs11-param-list' },
-                  currentLesson.parameters.map((p, idx) =>
-                    React.createElement('div', { key: idx, className: 'vs11-param-item' },
-                      React.createElement('div', null,
-                        React.createElement('span', { className: 'vs11-param-name' }, p.name),
-                        p.type && React.createElement('span', { className: 'vs11-param-type' }, p.type)
-                      ),
-                      React.createElement('div', { className: 'vs11-param-desc' }, p.desc)
+            React.createElement("div", { className: "vse-split" },
+              /* LEFT: FULL NOTEBOOK THEORY */
+              React.createElement("div", { className: "vse-theory-col" },
+                React.createElement("div", { className: "vse-sec-head" },
+                  React.createElement("div", { className: "vse-sec-left" },
+                    React.createElement("span", { className: "vse-sec-ic" }, React.createElement(SIcon, { name: "book", size: 16 })),
+                    React.createElement("div", null,
+                      React.createElement("b", null, ui('Полный конспект для тетради', 'Full Notebook Guide', 'Дафтар учун тўлиқ конспект')),
+                      React.createElement("small", null, ui('Определение · Синтаксис · Параметры', 'Definition · Syntax · Parameters', 'Таъриф · Синтаксис · Параметрлар'))
                     )
-                  )
+                  ),
+                  React.createElement("button", { type: "button", className: "vs-btn vs-btn-sm", onClick: copyNotebook },
+                    React.createElement(SIcon, { name: "copy", size: 12 }), ui('Конспект', 'Copy all', 'Нусха'))
+                ),
+                React.createElement("div", { className: "vse-def-box" }, tText(lesson.def)),
+                React.createElement("div", { className: "vse-syntax-card" },
+                  React.createElement("div", { className: "vse-syntax-bar" },
+                    React.createElement("span", null, ui('Примеры синтаксиса', 'Syntax Examples', 'Синтаксис мисоллари')),
+                    React.createElement("button", {
+                      type: "button", className: "vs-btn vs-btn-sm",
+                      onClick: () => {
+                        navigator.clipboard?.writeText(lesson.syntax || '');
+                        setCopied(true); showToast(ui('Синтаксис скопирован', 'Copied', 'Нусха олинди'));
+                        setTimeout(() => setCopied(false), 1500);
+                      }
+                    }, React.createElement(SIcon, { name: copied ? "check" : "copy", size: 12 }), copied ? ui('Готово', 'Copied', 'Тайёр') : ui('Копировать', 'Copy', 'Нусха'))
+                  ),
+                  React.createElement("pre", {
+                    className: "vse-syntax-pre",
+                    dangerouslySetInnerHTML: { __html: tokenizeCode(lesson.syntax, lesson.lang) }
+                  })
+                ),
+                Array.isArray(lesson.params) && lesson.params.length > 0 && React.createElement("div", { className: "vse-params" },
+                  lesson.params.map(([k, desc], idx) => React.createElement("div", { key: idx, className: "vse-param-row" },
+                    React.createElement("code", null, k),
+                    React.createElement("span", null, desc)
+                  ))
+                ),
+                lesson.remember && React.createElement("div", { className: "vse-remember" },
+                  React.createElement("strong", null, ui('Важно запомнить: ', 'Remember: ', 'Муҳим қоида: ')),
+                  tText(lesson.remember)
                 )
               ),
 
-              currentLesson.keyRule && React.createElement('div', { className: 'vs11-callout-rule' },
-                React.createElement('div', { className: 'vs11-box-title', style: { marginBottom: 6 } }, React.createElement(Icon, { name: 'bulb', size: 14 }), t.ruleTitle),
-                React.createElement('p', { className: 'vs11-prose', style: { fontSize: 13.5 } }, currentLesson.keyRule)
-              ),
+              /* RIGHT: LIVE CODE PRACTICE + PREVIEW + CONSOLE */
+              React.createElement("div", { className: "vse-practice-col" },
+                React.createElement("div", { className: "vse-sec-head" },
+                  React.createElement("div", { className: "vse-sec-left" },
+                    React.createElement("span", { className: "vse-sec-ic", style: { color: 'var(--vs-mint)', background: 'rgba(45,212,191,.14)' } }, React.createElement(SIcon, { name: "target", size: 16 })),
+                    React.createElement("div", null,
+                      React.createElement("b", null, ui('Твоя практика', 'Your Practice', 'Сизнинг амалиётингиз')),
+                      React.createElement("small", null, ui('Пиши код — предпросмотр и консоль обновляются вживую', 'Write code — live preview & console update automatically', 'Код ёзинг — натижа жонли янгиланади'))
+                    )
+                  ),
+                  React.createElement("button", {
+                    type: "button", className: `vs-btn vs-btn-sm ${autoRun ? 'vs-primary' : ''}`,
+                    onClick: () => setAutoRun(a => !a)
+                  }, autoRun ? ui('Авто: ВКЛ', 'Auto: ON', 'Авто: ЁҚ') : ui('Авто: ВЫКЛ', 'Auto: OFF', 'Авто: ЎЧ'))
+                ),
+                React.createElement("div", { className: "vse-task-box" }, tText(lesson.taskDesc)),
 
-              currentLesson.commonMistakes && React.createElement('div', { className: 'vs11-callout-warn' },
-                React.createElement('div', { className: 'vs11-box-title', style: { marginBottom: 6, color: 'var(--rose)' } }, t.mistakeTitle),
-                React.createElement('p', { className: 'vs11-prose', style: { fontSize: 13.5 } }, currentLesson.commonMistakes)
-              )
-            ),
-
-            /* Right: Sticky Compact Live Lab */
-            React.createElement('aside', { className: 'vs11-lab-card' },
-              React.createElement('div', { className: 'vs11-lab-bar' },
-                React.createElement('div', { className: 'vs11-file-tabs' },
-                  LANG_TABS.map((tb) =>
-                    React.createElement('button', {
-                      key: tb.id,
-                      className: 'vs11-file-tab' + (labTab === tb.id ? ' active' : ''),
-                      onClick: () => setLabTab(tb.id)
-                    }, React.createElement('span', { className: 'vs11-dot', style: { background: tb.color, width: 7, height: 7 } }), tb.label)
+                React.createElement("div", { className: "vse-studio-box" },
+                  React.createElement("div", { className: "vse-tabs-bar" },
+                    React.createElement("div", { className: "vse-file-tabs" },
+                      LANGS.map(l => React.createElement("button", {
+                        key: l, type: "button",
+                        className: `vse-file-tab ${activeTab === l ? 'active' : ''}`,
+                        onClick: () => setActiveTab(l)
+                      }, React.createElement("span", { className: "vse-file-dot", style: { background: LANG_META[l].accent } }), LANG_META[l].short))
+                    ),
+                    React.createElement("div", { style: { display: 'flex', gap: 5, alignItems: 'center' } },
+                      [['code', 'Код'], ['split', 'Рядом'], ['preview', 'Сайт']].map(([vId, lbl]) => React.createElement("button", {
+                        key: vId, type: "button", className: `vse-file-tab ${edView === vId ? 'active' : ''}`,
+                        onClick: () => setEdView(vId)
+                      }, lbl)),
+                      React.createElement("button", { type: "button", className: "vs-btn vs-btn-sm", onClick: runPreview },
+                        React.createElement(SIcon, { name: "play", size: 12 }), ui('Запуск', 'Run', 'Ишга тушириш'))
+                    )
+                  ),
+                  React.createElement("div", { className: `vse-ed-grid view-${edView}` },
+                    edView !== 'preview' && React.createElement("div", { className: "vse-ed-wrap" },
+                      LANGS.map(l => React.createElement(EditorPane, {
+                        key: l, lang: l, value: code[l], isActive: activeTab === l,
+                        onChange: v => updateEditor(l, v),
+                        onKeyDown: e => handleKeyDown(e, l),
+                        onScroll: () => handleScrollSync(l),
+                        taRef: el => taRefs.current[l] = el,
+                        preRef: el => preRefs.current[l] = el,
+                        gutterRef: el => gutterRefs.current[l] = el
+                      }))
+                    ),
+                    edView !== 'code' && React.createElement("div", { className: "vse-prev-wrap" },
+                      React.createElement("iframe", {
+                        key: runVer, ref: iframeRef, srcDoc, title: "VS School Preview",
+                        sandbox: "allow-scripts allow-modals", referrerPolicy: "no-referrer"
+                      })
+                    )
+                  ),
+                  consoleLogs.length > 0 && React.createElement("div", { className: "vse-console" },
+                    React.createElement("div", { className: "vse-console-head" },
+                      React.createElement("span", null, ui('Консоль JS', 'JS Console', 'JS Консол')),
+                      React.createElement("button", { type: "button", style: { fontSize: 10, color: '#a78bfa' }, onClick: () => setConsoleLogs([]) }, ui('Очистить', 'Clear', 'Тозалаш'))
+                    ),
+                    consoleLogs.map(c => React.createElement("div", { key: c.id, className: `vse-console-line ${c.kind}` }, `> ${c.text}`))
                   )
                 ),
-                React.createElement('div', { style: { display: 'flex', gap: 6 } },
-                  React.createElement('button', {
-                    className: 'vs11-btn', style: { padding: '5px 9px', fontSize: 11.5 },
-                    onClick: () => { if (currentLesson.demoCode) { setLabCode({ ...currentLesson.demoCode }); setLabLogs([]); } }
-                  }, React.createElement(Icon, { name: 'refresh', size: 12 }), t.resetLab),
-                  React.createElement('button', {
-                    className: 'vs11-btn', style: { padding: '5px 9px', fontSize: 11.5 },
-                    onClick: () => { setSandboxCode({ ...labCode }); setMode('sandbox'); showToast('Код открыт в Песочнице'); }
-                  }, t.toSandbox)
-                )
-              ),
-              React.createElement(CodeEditor, {
-                value: labCode[labTab] || '',
-                lang: labTab,
-                onChange: (val) => setLabCode((p) => ({ ...p, [labTab]: val }))
-              }),
-              React.createElement('div', { className: 'vs11-preview-wrap' },
-                React.createElement('div', { className: 'vs11-browser-bar' },
-                  React.createElement('div', { className: 'vs11-dots' }, React.createElement('span'), React.createElement('span'), React.createElement('span')),
-                  React.createElement('div', { className: 'vs11-url' }, `live://vs-school/${currentLesson.name}`),
-                  React.createElement('span', { style: { fontSize: 10.5, color: 'var(--mint)', fontWeight: 800 } }, 'LIVE')
+
+                hintLvl > 0 && React.createElement("div", { className: "vse-hint-box" },
+                  (lesson.hints?.[lang] || lesson.hints?.ru || []).slice(0, hintLvl).map((h, i) => React.createElement("div", { key: i },
+                    React.createElement("strong", null, `${ui('Подсказка', 'Hint', 'Ёрдам')} ${i + 1}: `), h
+                  )),
+                  hintLvl >= 3 && lesson.solution && React.createElement("div", { style: { marginTop: 4 } },
+                    React.createElement("button", {
+                      type: "button", className: "vs-btn vs-btn-sm",
+                      onClick: () => { applyCode({ ...codeRef.current, ...lesson.solution }, lesson.lang); showToast(ui('Эталонное решение подставлено', 'Solution inserted', 'Ечим қўйилди')); }
+                    }, React.createElement(SIcon, { name: "eye", size: 13 }), ui('Подставить решение в редактор', 'Insert solution', 'Ечимни редакторга қўйиш'))
+                  )
                 ),
-                React.createElement('iframe', { className: 'vs11-iframe', srcDoc: labSrc, sandbox: 'allow-scripts allow-modals', referrerPolicy: 'no-referrer', title: 'Live Preview' }),
-                labLogs.length > 0 && React.createElement('div', { className: 'vs11-console' },
-                  labLogs.map((l) => React.createElement('div', { key: l.id, className: 'vs11-console-line ' + l.kind }, '> ' + l.text))
+
+                checkRes && React.createElement("div", { className: `vse-result ${checkRes.ok ? 'ok' : 'bad'}` },
+                  React.createElement("span", null, checkRes.msg),
+                  checkRes.ok && React.createElement("div", { style: { display: 'flex', gap: 8, flexWrap: 'wrap' } },
+                    React.createElement("button", { type: "button", className: "vs-btn vs-btn-sm", onClick: () => loadLessonFor(activeItem, true) },
+                      React.createElement(SIcon, { name: "refresh", size: 13 }), ui('Ещё задача', 'Another task', 'Яна вазифа')),
+                    React.createElement("button", { type: "button", className: "vs-btn vs-btn-sm vs-primary", onClick: () => stepCommand(1) },
+                      ui('Следующая команда', 'Next command', 'Кейинги буйруқ'), React.createElement(SIcon, { name: "arrowRight", size: 13 }))
+                  )
+                ),
+
+                React.createElement("div", { className: "vse-actions" },
+                  React.createElement("button", { type: "button", className: "vs-btn", onClick: () => loadLessonFor(activeItem, true) },
+                    React.createElement(SIcon, { name: "refresh", size: 14 }), ui('Другая задача', 'New task', 'Бошқа вазифа')),
+                  React.createElement("button", { type: "button", className: "vs-btn", disabled: hintLvl >= 3, onClick: () => setHintLvl(h => Math.min(3, h + 1)) },
+                    React.createElement(SIcon, { name: "bulb", size: 14 }), `${ui('Подсказка', 'Hint', 'Ёрдам')} ${hintLvl > 0 ? `(${hintLvl}/3)` : ''}`),
+                  React.createElement("button", { type: "button", className: "vs-btn vs-primary", disabled: isChecking, onClick: checkPractice },
+                    React.createElement(SIcon, { name: "check", size: 15 }), isChecking ? ui('Проверяем…', 'Checking…', 'Текширилмоқда…') : ui('Проверить решение', 'Check solution', 'Текшириш'))
                 )
               )
             )
           )
-        )
-      ),
-
-      /* 3. PRACTICE MODE */
-      mode === 'practice' && React.createElement('div', { className: 'vs11-content' },
-        React.createElement('div', { className: 'vs11-box', style: { display: 'flex', flexDirection: 'column', gap: 12 } },
-          React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 } },
-            React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: 10 } },
-              React.createElement('span', { className: 'vs11-badge ' + (currentLesson?.lang || 'html') }, currentLesson?.name || activeCmd),
-              React.createElement('h3', { style: { margin: 0, fontSize: 16, fontWeight: 800 } }, currentLesson?.task?.title || 'Практическая задача')
-            ),
-            React.createElement('div', { style: { display: 'flex', gap: 8, flexWrap: 'wrap' } },
-              React.createElement('button', { className: 'vs11-btn', onClick: () => { setOpenCmd(activeCmd); setMode('ref'); } },
-                React.createElement(Icon, { name: 'book', size: 13 }), t.tabRef
+        ) : (
+          /* FREE SANDBOX MODE ("Мой сайт") WITH DESKTOP / MOBILE PREVIEW + CONSOLE */
+          React.createElement("div", { className: "vse-lesson" },
+            React.createElement("div", { className: "vse-lesson-head" },
+              React.createElement("div", { className: "vse-lesson-id" },
+                React.createElement("span", { className: "vse-emblem" }, "</>"),
+                React.createElement("div", null,
+                  React.createElement("span", { className: "vse-eyebrow" }, ui('СВОБОДНАЯ СТУДИЯ', 'FREE STUDIO', 'ЭРКИН СТУДИЯ')),
+                  React.createElement("h1", { className: "vse-lesson-title" }, ui('Мой сайт · Песочница', 'My Site · Sandbox', 'Менинг сайтим · Қумдон'))
+                )
               ),
-              React.createElement('button', { className: 'vs11-btn', onClick: () => setHintLevel((h) => Math.min(3, h + 1)) },
-                React.createElement(Icon, { name: 'bulb', size: 13 }), `${t.hintBtn} (${hintLevel}/3)`
-              ),
-              React.createElement('button', { className: 'vs11-btn', onClick: () => loadCommand(activeCmd, false, true) },
-                React.createElement(Icon, { name: 'refresh', size: 13 }), t.newTask
-              ),
-              React.createElement('button', { className: 'vs11-btn vs11-btn-primary', disabled: checking, onClick: handleCheck },
-                React.createElement(Icon, { name: 'check', size: 14 }), checking ? t.checking : t.checkBtn
-              )
-            )
-          ),
-          React.createElement('p', { className: 'vs11-prose', style: { fontSize: 13.5 } }, currentLesson?.task?.description || ''),
-          hintLevel > 0 && currentLesson?.task?.hints && React.createElement('div', { className: 'vs11-hint' },
-            currentLesson.task.hints[Math.min(hintLevel - 1, currentLesson.task.hints.length - 1)]
-          ),
-          feedback && React.createElement('div', { className: 'vs11-feedback ' + (feedback.ok ? 'ok' : 'err') }, feedback.text)
-        ),
-        React.createElement('div', { className: 'vs11-lab-card', style: { position: 'static' } },
-          React.createElement('div', { className: 'vs11-lab-bar' },
-            React.createElement('div', { className: 'vs11-file-tabs' },
-              LANG_TABS.map((tb) =>
-                React.createElement('button', {
-                  key: tb.id,
-                  className: 'vs11-file-tab' + (practiceTab === tb.id ? ' active' : ''),
-                  onClick: () => setPracticeTab(tb.id)
-                }, React.createElement('span', { className: 'vs11-dot', style: { background: tb.color, width: 7, height: 7 } }), tb.label)
+              React.createElement("div", { className: "vse-badges" },
+                React.createElement("button", { type: "button", className: "vs-btn", onClick: () => { const blank = { html: '<h1>Чистый лист</h1>\n<p>Начни писать свой код.</p>', css: 'body { font-family: "Segoe UI", sans-serif; padding: 24px; background: #141122; color: #f5f0ff; }', js: '' }; sandboxRef.current = blank; applyCode(blank, 'html'); } },
+                  React.createElement(SIcon, { name: "trash", size: 14 }), ui('Чистый лист', 'Blank page', 'Тозалаш')),
+                React.createElement("button", { type: "button", className: "vs-btn", onClick: downloadHtml },
+                  React.createElement(SIcon, { name: "download", size: 14 }), ui('Скачать .html', 'Download .html', '.html юклаш')),
+                React.createElement("button", { type: "button", className: "vs-btn vs-primary", onClick: runPreview },
+                  React.createElement(SIcon, { name: "play", size: 14 }), ui('Запустить', 'Run', 'Ишга тушириш'))
               )
             ),
-            nextItem && React.createElement('button', { className: 'vs11-btn', style: { padding: '5px 10px', fontSize: 11.5 }, onClick: () => loadCommand(nextItem.name, false) },
-              `Следующая: ${nextItem.name}`, React.createElement(Icon, { name: 'arrowRight', size: 12 })
-            )
-          ),
-          React.createElement('div', { className: 'vs11-split' },
-            React.createElement(CodeEditor, { tall: true, value: practiceCode[practiceTab] || '', lang: practiceTab, onChange: (v) => setPracticeCode((p) => ({ ...p, [practiceTab]: v })) }),
-            React.createElement('div', { className: 'vs11-preview-wrap tall' },
-              React.createElement('div', { className: 'vs11-browser-bar' },
-                React.createElement('div', { className: 'vs11-dots' }, React.createElement('span'), React.createElement('span'), React.createElement('span')),
-                React.createElement('div', { className: 'vs11-url' }, 'practice://sandbox')
+            React.createElement("div", { className: "vse-tabs-bar" },
+              React.createElement("div", { className: "vse-file-tabs" },
+                LANGS.map(l => React.createElement("button", {
+                  key: l, type: "button",
+                  className: `vse-file-tab ${activeTab === l ? 'active' : ''}`,
+                  onClick: () => setActiveTab(l)
+                }, React.createElement("span", { className: "vse-file-dot", style: { background: LANG_META[l].accent } }), LANG_META[l].file))
               ),
-              React.createElement('iframe', { className: 'vs11-iframe', srcDoc: practiceSrc, sandbox: 'allow-scripts allow-modals', referrerPolicy: 'no-referrer', title: 'Practice Preview' }),
-              practiceLogs.length > 0 && React.createElement('div', { className: 'vs11-console' },
-                practiceLogs.map((l) => React.createElement('div', { key: l.id, className: 'vs11-console-line ' + l.kind }, '> ' + l.text))
+              React.createElement("div", { style: { display: 'flex', gap: 5, alignItems: 'center' } },
+                React.createElement("button", { type: "button", className: `vse-file-tab ${!mobilePreview ? 'active' : ''}`, title: 'ПК', onClick: () => setMobilePreview(false) }, React.createElement(SIcon, { name: "monitor", size: 14 })),
+                React.createElement("button", { type: "button", className: `vse-file-tab ${mobilePreview ? 'active' : ''}`, title: 'Телефон (375px)', onClick: () => setMobilePreview(true) }, React.createElement(SIcon, { name: "phone", size: 14 })),
+                [['code', 'Код'], ['split', 'Рядом'], ['preview', 'Сайт']].map(([vId, lbl]) => React.createElement("button", {
+                  key: vId, type: "button", className: `vse-file-tab ${edView === vId ? 'active' : ''}`,
+                  onClick: () => setEdView(vId)
+                }, lbl))
               )
+            ),
+            React.createElement("div", { className: `vse-ed-grid view-${edView}`, style: { minHeight: 460 } },
+              edView !== 'preview' && React.createElement("div", { className: "vse-ed-wrap", style: { height: 480 } },
+                LANGS.map(l => React.createElement(EditorPane, {
+                  key: l, lang: l, value: code[l], isActive: activeTab === l,
+                  onChange: v => updateEditor(l, v),
+                  onKeyDown: e => handleKeyDown(e, l),
+                  onScroll: () => handleScrollSync(l),
+                  taRef: el => taRefs.current[l] = el,
+                  preRef: el => preRefs.current[l] = el,
+                  gutterRef: el => gutterRefs.current[l] = el
+                }))
+              ),
+              edView !== 'code' && React.createElement("div", { className: `vse-prev-wrap ${mobilePreview ? 'mobile' : ''}`, style: { height: 480 } },
+                React.createElement("iframe", {
+                  key: runVer, ref: iframeRef, srcDoc, title: "VS School Sandbox",
+                  sandbox: "allow-scripts allow-modals", referrerPolicy: "no-referrer"
+                })
+              )
+            ),
+            consoleLogs.length > 0 && React.createElement("div", { className: "vse-console" },
+              React.createElement("div", { className: "vse-console-head" },
+                React.createElement("span", null, ui('Консоль JS', 'JS Console', 'JS Консол')),
+                React.createElement("button", { type: "button", style: { fontSize: 10, color: '#a78bfa' }, onClick: () => setConsoleLogs([]) }, ui('Очистить', 'Clear', 'Тозалаш'))
+              ),
+              consoleLogs.map(c => React.createElement("div", { key: c.id, className: `vse-console-line ${c.kind}` }, `> ${c.text}`))
             )
           )
         )
       ),
 
-      /* 4. SANDBOX MODE */
-      mode === 'sandbox' && React.createElement('div', { className: 'vs11-content' },
-        React.createElement('div', { className: 'vs11-lab-card', style: { position: 'static' } },
-          React.createElement('div', { className: 'vs11-lab-bar' },
-            React.createElement('div', { className: 'vs11-file-tabs' },
-              LANG_TABS.map((tb) =>
-                React.createElement('button', {
-                  key: tb.id,
-                  className: 'vs11-file-tab' + (sandboxTab === tb.id ? ' active' : ''),
-                  onClick: () => setSandboxTab(tb.id)
-                }, React.createElement('span', { className: 'vs11-dot', style: { background: tb.color, width: 7, height: 7 } }), tb.label)
-              )
-            ),
-            React.createElement('div', { style: { display: 'flex', gap: 8 } },
-              React.createElement('button', {
-                className: 'vs11-btn',
-                onClick: () => { setSandboxCode({ html: '<h1>Привет, мир!</h1>', css: 'body { font-family: system-ui; padding: 24px; background: #0f1020; color: #fff; }', js: '' }); setSandboxLogs([]); }
-              }, t.clearSheet),
-              React.createElement('button', { className: 'vs11-btn vs11-btn-primary', onClick: downloadHtml },
-                React.createElement(Icon, { name: 'download', size: 13 }), t.downloadHtml
-              )
-            )
-          ),
-          React.createElement('div', { className: 'vs11-split' },
-            React.createElement(CodeEditor, { tall: true, value: sandboxCode[sandboxTab] || '', lang: sandboxTab, onChange: (v) => setSandboxCode((p) => ({ ...p, [sandboxTab]: v })) }),
-            React.createElement('div', { className: 'vs11-preview-wrap tall' },
-              React.createElement('div', { className: 'vs11-browser-bar' },
-                React.createElement('div', { className: 'vs11-dots' }, React.createElement('span'), React.createElement('span'), React.createElement('span')),
-                React.createElement('div', { className: 'vs11-url' }, 'my-site://index.html')
-              ),
-              React.createElement('iframe', { className: 'vs11-iframe', srcDoc: sandboxSrc, sandbox: 'allow-scripts allow-modals', referrerPolicy: 'no-referrer', title: 'Sandbox Preview' }),
-              sandboxLogs.length > 0 && React.createElement('div', { className: 'vs11-console' },
-                sandboxLogs.map((l) => React.createElement('div', { key: l.id, className: 'vs11-console-line ' + l.kind }, '> ' + l.text))
-              )
-            )
-          )
-        )
-      ),
-
-      /* PROGRESS DRAWER */
-      drawerOpen && React.createElement('div', { className: 'vs11-backdrop', onClick: () => setDrawerOpen(false) },
-        React.createElement('div', { className: 'vs11-drawer', onClick: (e) => e.stopPropagation() },
-          React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
-            React.createElement('h3', { style: { margin: 0, fontSize: 17, fontWeight: 800 } }, t.progressTitle),
-            React.createElement('button', { className: 'vs11-btn', style: { padding: 7 }, onClick: () => setDrawerOpen(false) }, React.createElement(Icon, { name: 'x', size: 15 }))
-          ),
-          React.createElement('div', { className: 'vs11-stat-grid' },
-            React.createElement('div', { className: 'vs11-stat-card' },
-              React.createElement('div', { className: 'vs11-stat-lbl' }, 'Уровень'),
-              React.createElement('div', { className: 'vs11-stat-val', style: { color: 'var(--accent)' } }, level)
-            ),
-            React.createElement('div', { className: 'vs11-stat-card' },
-              React.createElement('div', { className: 'vs11-stat-lbl' }, 'XP'),
-              React.createElement('div', { className: 'vs11-stat-val' }, progress.xp)
-            ),
-            React.createElement('div', { className: 'vs11-stat-card' },
-              React.createElement('div', { className: 'vs11-stat-lbl' }, 'Изучено'),
-              React.createElement('div', { className: 'vs11-stat-val', style: { color: 'var(--mint)' } }, `${masteredCount}/${ALL_ITEMS.length}`)
-            ),
-            React.createElement('div', { className: 'vs11-stat-card' },
-              React.createElement('div', { className: 'vs11-stat-lbl' }, 'Серия'),
-              React.createElement('div', { className: 'vs11-stat-val' }, progress.streak)
-            )
-          )
-        )
-      ),
-
-      toast && React.createElement('div', { className: 'vs11-toast', role: 'status' },
-        React.createElement(Icon, { name: 'check', size: 15, style: { color: 'var(--mint)' } }),
+      toast && React.createElement("div", { className: "vse-toast", role: "status" },
+        React.createElement(SIcon, { name: "check", size: 16, style: { color: 'var(--vs-mint)' } }),
         toast
       )
     );
