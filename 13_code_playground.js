@@ -251,7 +251,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 .vs-studio .vse-studio-box{position:relative;counter-reset:vsln var(--ln,1) vscol var(--col,1);box-shadow:0 18px 50px -18px rgba(0,0,0,.45),0 0 0 1px var(--vs-border);transition:box-shadow .35s,border-color .3s}
 .vs-studio .vse-studio-box:focus-within{border-color:var(--vs-accent);box-shadow:0 22px 64px -16px rgba(124,92,230,.5),0 0 0 3px var(--vs-glow)}
 .vs-studio .vse-studio-box::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;z-index:6;pointer-events:none;background:linear-gradient(90deg,#a974e8,#2dd4bf,#6372e5,#a974e8);background-size:300% 100%;animation:vsfx-flow 6s linear infinite}
-.vs-studio .vse-studio-box::after{content:"Ln " counter(vsln) ", Col " counter(vscol) "      Пробелов: 2      UTF-8      LF";display:block;padding:5px 14px;font:600 10.5px 'Cascadia Code',Consolas,monospace;letter-spacing:.2px;color:#fff;background:linear-gradient(90deg,#7c3aed,#5b6cf0 60%,#3b82f6);background-size:200% 100%;animation:vsfx-flow 14s linear infinite}
+.vs-studio .vse-studio-box::after{content:"Ln " counter(vsln) ", Col " counter(vscol) "      Пробелов: 2      UTF-8      LF";display:block;white-space:pre;padding:5px 14px;font:600 10.5px 'Cascadia Code',Consolas,monospace;letter-spacing:.2px;color:#fff;background:linear-gradient(90deg,#7c3aed,#5b6cf0 60%,#3b82f6);background-size:200% 100%;animation:vsfx-flow 14s linear infinite}
 .vs-studio .vse-tabs-bar{background:linear-gradient(180deg,var(--vs-card),var(--vs-panel))}
 .vs-studio .vse-file-tab{position:relative;transition:color .2s,background .2s,box-shadow .25s,transform .2s cubic-bezier(.34,1.56,.64,1)}
 .vs-studio .vse-file-tab:hover{transform:translateY(-1px)}
@@ -439,6 +439,110 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
     };
   }
 
+  // ===== FX LAYER 2: hero-анимации, список категорий, квест-панель, уведомления =====
+  const RAIN_SNIPPETS = ['<div class="card">', 'const app = () =>', 'display: grid;', 'await fetch(url)', '{ }', 'async / await', '</html>', 'flex-wrap: wrap', 'let i = 0;', '#main { }', 'return true;', 'import React', '.card:hover', 'items.map()', 'onClick()', '@media (max)', '<nav> </nav>', 'gap: 16px;', 'JSON.parse()', 'padding: 0;', 'document.query', 'z-index: 9;'];
+  const HERO_CHIPS = [['{ }', '6%', '2%', '0s', '-5deg'], ['=>', '86%', '0%', '1.2s', '4deg'], ['</>', '0%', '50%', '2.1s', '-3deg'], ['#id', '92%', '46%', '.6s', '5deg'], [':hover', '10%', '90%', '1.8s', '-4deg'], ['async', '78%', '92%', '2.6s', '3deg']];
+  const HeroFx = () => React.createElement(React.Fragment, null,
+    React.createElement("div", { className: "vsx-orbit2" }),
+    HERO_CHIPS.map(([t, l, tp, d, r], i) => React.createElement("span", { key: 'c' + i, className: "vsx-chip", style: { left: l, top: tp, '--d': d, '--r': r } }, t)),
+    Array.from({ length: 12 }, (_, i) => React.createElement("i", { key: 's' + i, className: "vsx-spark", style: { left: (6 + i * 8) + '%', '--d': ((i * 0.83) % 5).toFixed(2) + 's', '--t': (4 + (i % 4) * 0.9).toFixed(1) + 's', '--x': ((i % 2 ? 1 : -1) * (8 + (i % 5) * 6)) + 'px' } }))
+  );
+  const HeroRain = () => React.createElement("div", { className: "vsx-rain", "aria-hidden": "true" },
+    RAIN_SNIPPETS.map((t, i) => React.createElement("span", { key: i, style: { left: (2 + i * (96 / RAIN_SNIPPETS.length)) + '%', '--d': ((i * 1.37) % 7).toFixed(2) + 's', '--t': (8 + (i * 0.9) % 6).toFixed(1) + 's', '--o': (0.35 + (i % 4) * 0.15).toFixed(2) } }, t))
+  );
+
+  const VS_FX2 = `
+@keyframes vsx-fall{from{transform:translateY(-110%)}to{transform:translateY(560px)}}
+@keyframes vsx-bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-11px) rotate(calc(var(--r,0deg) * -1))}}
+@keyframes vsx-spark{0%{opacity:0;transform:translate(0,0)}15%{opacity:.95}100%{opacity:0;transform:translate(var(--x,10px),-250px)}}
+@keyframes vsx-tag{0%,34%,100%{transform:none;border-color:var(--vs-border);box-shadow:none}8%,24%{transform:translateY(-4px);border-color:var(--vs-accent);background:var(--vs-glow);box-shadow:0 10px 20px -8px var(--vs-accent)}}
+@keyframes vsx-scanline{from{transform:translateY(-110%)}to{transform:translateY(300%)}}
+@keyframes vsx-sweep{from{transform:translateX(-120%)}to{transform:translateX(320%)}}
+@keyframes vsx-rev{to{transform:rotate(-360deg)}}
+@keyframes vsx-pulse-glow{0%,100%{box-shadow:0 12px 28px rgba(0,0,0,.28),0 0 0 0 rgba(168,122,255,0)}50%{box-shadow:0 12px 28px rgba(0,0,0,.28),0 0 24px 2px rgba(168,122,255,.45)}}
+@keyframes vsx-toast-in{from{opacity:0;transform:translateX(70px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes vsx-toast-out{to{opacity:0;transform:translateX(46px) scale(.95)}}
+@keyframes vsx-bar{to{transform:scaleX(0)}}
+@keyframes vsx-key{0%,70%,100%{transform:none;border-bottom-width:2px}78%,88%{transform:translateY(2px);border-bottom-width:1px;color:var(--vs-mint)}}
+@keyframes vsx-term{0%{opacity:0;transform:translateX(-10px)}8%,100%{opacity:1;transform:none}}
+@keyframes vsx-grid{to{background-position:0 28px}}
+
+/* ---- hero: code rain, chips, sparks ---- */
+.vs-studio .vsx-rain{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.28),#000 58%);mask-image:linear-gradient(90deg,rgba(0,0,0,.28),#000 58%)}
+.vs-studio .vsx-rain span{position:absolute;top:0;writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;font:700 11px Consolas,monospace;letter-spacing:3px;background:linear-gradient(180deg,transparent,var(--vs-accent) 68%,var(--vs-mint));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:var(--o,.5);transform:translateY(-110%);animation:vsx-fall var(--t,9s) linear var(--d,0s) infinite}
+.vs-studio .vsx-chip{position:absolute;z-index:4;padding:5px 10px;border-radius:10px;font:800 11px Consolas,monospace;color:var(--vs-accent);background:var(--vs-panel);border:1px solid var(--vs-border-hi);box-shadow:0 8px 20px rgba(0,0,0,.28),0 0 16px -4px var(--vs-accent);animation:vsx-bob 6s ease-in-out var(--d,0s) infinite}
+.vs-studio .vsx-spark{position:absolute;bottom:-6px;z-index:3;width:4px;height:4px;border-radius:50%;background:var(--vs-mint);box-shadow:0 0 10px var(--vs-mint);opacity:0;animation:vsx-spark var(--t,5s) ease-in var(--d,0s) infinite}
+.vs-studio .vsx-orbit2{position:absolute;width:300px;height:300px;left:18%;top:-22px;border:1px dotted var(--vs-border-hi);border-radius:50%;opacity:.7;animation:vsx-rev 40s linear infinite}
+.vs-studio .vsx-orbit2::before{content:"";position:absolute;top:50%;right:-4px;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#fbbf24;box-shadow:0 0 14px #fbbf24}
+.vs-studio .vse-win-body{position:relative;overflow:hidden}
+.vs-studio .vse-win-body::after{content:"";position:absolute;left:0;right:0;top:0;height:28px;pointer-events:none;background:linear-gradient(180deg,transparent,var(--vs-glow),transparent);animation:vsx-scanline 3.6s ease-in-out infinite}
+.vs-studio .vse-demo-p{position:relative;overflow:hidden}
+.vs-studio .vse-demo-p::after{content:"";position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,var(--vs-accent),transparent);opacity:.6;animation:vsx-sweep 2.6s ease-in-out infinite}
+.vs-studio .vse-demo-grid b{transition:none;animation:vsx-tag 4.8s ease-in-out infinite}
+.vs-studio .vse-demo-grid b:nth-child(2){animation-delay:1.6s}.vs-studio .vse-demo-grid b:nth-child(3){animation-delay:3.2s}
+.vs-studio .vse-code-pill{animation:vse-float-b 6s ease-in-out infinite,vsx-pulse-glow 3.4s ease-in-out infinite}
+.vs-studio .vse-code-lines code{color:#efe6ff;text-shadow:0 0 14px rgba(184,140,255,.85)}
+.vs-studio.theme-light .vse-code-lines code{color:#4c2fb3;text-shadow:none}
+.vs-studio .vse-code-tag{animation:vsfx-btn-glow 2.6s ease-in-out infinite}
+.vs-studio .vse-status-ic{position:relative}
+.vs-studio .vse-status-ic::after{content:"";position:absolute;inset:-4px;border-radius:13px;border:2px solid var(--vs-mint);opacity:0;animation:vsfx-ring 2.4s ease-out infinite}
+.vs-studio .vse-mini-badge{box-shadow:0 0 18px -4px var(--vs-accent)}
+
+/* ---- categories list: roomy rows with language chip ---- */
+.vs-studio .vse-browser{grid-template-columns:300px minmax(0,1fr)}
+.vs-studio .vse-cats{gap:9px;padding:14px 12px;max-height:540px}
+.vs-studio .vse-items-pane{max-height:540px}
+.vs-studio .vse-cat-btn{flex-direction:row;align-items:center;gap:12px;padding:12px 14px;border-radius:15px;border:1px solid var(--vs-border);background:var(--vs-bg-deep);color:var(--vs-text)}
+.vs-studio .vse-cat-btn:hover{transform:translateX(3px);background:var(--vs-panel);border-color:var(--vs-border-hi)}
+.vs-studio .vse-cat-btn.active{transform:none;border-color:var(--cat-color);background:linear-gradient(100deg,color-mix(in srgb,var(--cat-color) 16%,var(--vs-panel)),var(--vs-panel));box-shadow:0 10px 26px -12px var(--cat-color)}
+.vs-studio .vsx-cat-ic{position:relative;flex-shrink:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font:800 10.5px Consolas,monospace;letter-spacing:.4px;color:var(--cat-color);background:color-mix(in srgb,var(--cat-color) 15%,transparent);border:1px solid color-mix(in srgb,var(--cat-color) 40%,transparent);transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.vs-studio .vse-cat-btn:hover .vsx-cat-ic,.vs-studio .vse-cat-btn.active .vsx-cat-ic{transform:scale(1.08) rotate(-4deg);box-shadow:0 0 18px -2px var(--cat-color)}
+.vs-studio .vsx-cat-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.vs-studio .vsx-cat-name{font-size:12.5px;font-weight:700;line-height:1.35;color:var(--vs-text);white-space:normal}
+.vs-studio .vsx-cat-sub{font-size:10.5px;font-weight:600;color:var(--vs-text-dim)}
+.vs-studio .vse-cat-btn b{padding:4px 9px;border-radius:9px;font-size:10.5px;background:var(--vs-panel);border:1px solid var(--vs-border)}
+.vs-studio .vse-cat-btn b.full{color:var(--vs-mint);border-color:rgba(45,212,191,.5);background:rgba(45,212,191,.12)}
+.vs-studio .vse-cat-prog{height:4px}
+
+/* ---- practice column: lesson quest panel ---- */
+.vs-studio .vsx-quest{position:relative;overflow:hidden;flex:1 1 auto;min-height:210px;display:flex;flex-direction:column;gap:14px;padding:16px 18px;border:1px solid var(--vs-border);border-radius:16px;background:linear-gradient(165deg,var(--vs-glow),transparent 65%),var(--vs-bg-deep)}
+.vs-studio .vsx-quest::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(var(--vs-border) 1px,transparent 1px),linear-gradient(90deg,var(--vs-border) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 85%);mask-image:linear-gradient(180deg,transparent,#000 85%);animation:vsx-grid 3s linear infinite}
+.vs-studio .vsx-quest>*{position:relative;z-index:1}
+.vs-studio .vsx-quest-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vs-studio .vsx-quest-title{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--vs-text)}
+.vs-studio .vsx-quest-title svg{color:var(--vs-accent)}
+.vs-studio .vsx-xp{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:99px;font-size:11px;font-weight:800;color:#fbbf24;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.42);animation:vsfx-glow-hint 3s ease-in-out infinite}
+.vs-studio .vsx-steps{display:flex;flex-direction:column;gap:6px}
+.vs-studio .vsx-step{display:flex;align-items:center;gap:11px;padding:8px 11px;border-radius:11px;font-size:12.5px;color:var(--vs-text-dim);border:1px solid transparent;background:var(--vs-panel);transition:color .3s,border-color .3s,background .3s;animation:vsfx-slide .5s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i,0) * 100ms)}
+.vs-studio .vsx-step-dot{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 10px Consolas,monospace;border:1.5px solid var(--vs-border-hi);color:var(--vs-text-dim);transition:background .3s,border-color .3s,color .3s}
+.vs-studio .vsx-step.done{color:var(--vs-text);border-color:rgba(45,212,191,.35);background:rgba(45,212,191,.08)}
+.vs-studio .vsx-step.done .vsx-step-dot{background:var(--vs-mint);border-color:var(--vs-mint);color:#07261f;animation:vsfx-pip .5s cubic-bezier(.34,1.56,.64,1)}
+.vs-studio .vsx-keys{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:11.5px;color:var(--vs-text-dim)}
+.vs-studio .vsx-keys span{display:inline-flex;align-items:center;gap:5px}
+.vs-studio .vsx-keys kbd{font:700 10.5px Consolas,monospace;padding:3px 7px;border-radius:6px;border:1px solid var(--vs-border-hi);border-bottom-width:2px;background:var(--vs-panel);color:var(--vs-accent);animation:vsx-key 4.5s ease-in-out infinite}
+.vs-studio .vsx-keys span:nth-child(2) kbd{animation-delay:1.5s}.vs-studio .vsx-keys span:nth-child(3) kbd{animation-delay:3s}
+.vs-studio .vsx-master{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:700;color:var(--vs-text-dim)}
+.vs-studio .vsx-master div{flex:1;display:flex;gap:5px}
+.vs-studio .vsx-master i{flex:1;height:6px;border-radius:4px;background:var(--vs-border);transition:background .3s}
+.vs-studio .vsx-master i.on{background:linear-gradient(90deg,var(--vs-mint),var(--vs-accent));box-shadow:0 0 10px rgba(45,212,191,.5)}
+.vs-studio .vsx-term{flex:1;min-height:56px;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding:10px 12px;border-radius:12px;background:#0b0916;border:1px solid var(--vs-border);font:11.5px/1.55 'Cascadia Code',Consolas,monospace;color:#8778ad;overflow:hidden}
+.vs-studio .vsx-term div{animation:vsx-term 9s ease-out infinite backwards;animation-delay:calc(var(--i,0) * 1s)}
+.vs-studio .vsx-term div b{color:#5eead4;font-weight:700}
+.vs-studio .vsx-term div:last-child::after{content:"";display:inline-block;width:7px;height:13px;margin-left:4px;vertical-align:-2px;background:var(--vs-accent);animation:vsfx-blink 1s steps(1) infinite}
+
+/* ---- toast: top-right glass card with countdown ---- */
+.vs-studio .vse-toast{top:22px;right:22px;bottom:auto;left:auto;transform:none;min-width:230px;max-width:340px;padding:12px 18px 15px 12px;gap:12px;border-radius:16px;overflow:hidden;pointer-events:none;background:linear-gradient(135deg,var(--vs-panel),var(--vs-card));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 48px rgba(0,0,0,.42),0 0 0 1px var(--vs-border-hi);animation:vsx-toast-in .55s cubic-bezier(.34,1.4,.64,1) both,vsx-toast-out .4s cubic-bezier(.5,0,.75,0) 2.1s forwards}
+.vs-studio .vse-toast-ic{flex-shrink:0;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--vs-mint);background:rgba(45,212,191,.16);animation:vsfx-pip .6s .15s cubic-bezier(.34,1.56,.64,1) backwards}
+.vs-studio .vse-toast.xp .vse-toast-ic{color:#fbbf24;background:rgba(251,191,36,.18)}
+.vs-studio .vse-toast-body small{display:block;font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--vs-text-dim)}
+.vs-studio .vse-toast-body b{display:block;font-size:13.5px;font-weight:800;color:var(--vs-text);line-height:1.3}
+.vs-studio .vse-toast-bar{position:absolute;left:0;bottom:0;width:100%;height:3px;transform-origin:left;background:linear-gradient(90deg,var(--vs-mint),var(--vs-accent));animation:vsx-bar 2.5s linear forwards}
+.vs-studio .vse-toast.xp .vse-toast-bar{background:linear-gradient(90deg,#fbbf24,#fb7185)}
+@media(max-width:540px){.vs-studio .vse-toast{top:12px;left:12px;right:12px;max-width:none}}
+@media(max-width:820px){.vs-studio .vse-browser{grid-template-columns:1fr}.vs-studio .vse-cat-btn{min-width:230px}.vs-studio .vse-cats{max-height:none}}
+@media (prefers-reduced-motion:reduce){.vs-studio .vsx-rain,.vs-studio .vsx-spark{display:none}}
+`;
+
   function detectTheme() {
     const roots = [document.documentElement, document.body].filter(Boolean);
     if (roots.some(el => el.classList.contains('dark') || el.classList.contains('theme-dark') || el.dataset.theme === 'dark')) return 'dark';
@@ -499,6 +603,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
     const [masteryCount, setMasteryCount] = useState(0);
     const [copied, setCopied] = useState(false);
     const [toast, setToast] = useState('');
+    const toastSeq = useRef(0);
     const toastTimer = useRef(null);
     const autoRunTimer = useRef(null);
 
@@ -511,6 +616,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 
     const showToast = useCallback(txt => {
       clearTimeout(toastTimer.current);
+      toastSeq.current += 1;
       setToast(txt);
       toastTimer.current = setTimeout(() => setToast(''), 2500);
     }, []);
@@ -873,10 +979,11 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
     };
 
     return React.createElement("section", { className: `vs-studio theme-${theme}`, "aria-label": "VS School Encyclopedia" },
-      React.createElement("style", null, VS_STYLES + VS_FX),
+      React.createElement("style", null, VS_STYLES + VS_FX + VS_FX2),
 
       /* HERO HEADER */
       React.createElement("header", { className: "vse-hero" },
+        React.createElement(HeroRain, null),
         React.createElement("div", { className: "vse-brand" },
           React.createElement("span", { className: "vse-brand-logo" }, React.createElement(SIcon, { name: "code", size: 20 })),
           React.createElement("span", { className: "vse-brand-name" }, "VS ", React.createElement("b", null, "SCHOOL")),
@@ -903,6 +1010,7 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
           ),
           React.createElement("div", { className: "vse-scene", "aria-hidden": "true" },
             React.createElement("div", { className: "vse-halo" }),
+            React.createElement(HeroFx, null),
             React.createElement("div", { className: "vse-orbit" }),
             React.createElement("div", { className: "vse-browser-win" },
               React.createElement("div", { className: "vse-win-bar" },
@@ -1049,11 +1157,13 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
                 style: { '--cat-color': CATEGORY_META[cat]?.color || '#b88cff' },
                 onClick: () => { setSelectedCat(cat); setCatQuery(''); }
               },
-                React.createElement("div", { className: "vse-cat-top" },
-                  React.createElement("span", null, cat),
-                  React.createElement("b", null, `${doneCnt}/${total}`)
+                React.createElement("span", { className: "vsx-cat-ic" }, cat.split(' · ')[0]),
+                React.createElement("div", { className: "vsx-cat-main" },
+                  React.createElement("span", { className: "vsx-cat-name" }, cat.includes(' · ') ? cat.split(' · ').slice(1).join(' · ') : cat),
+                  React.createElement("div", { className: "vse-cat-prog" }, React.createElement("i", { style: { width: `${pct}%` } })),
+                  React.createElement("span", { className: "vsx-cat-sub" }, `${total} ${ui('команд', 'commands', 'буйруқ')} · ${pct}%`)
                 ),
-                React.createElement("div", { className: "vse-cat-prog" }, React.createElement("i", { style: { width: `${pct}%` } }))
+                React.createElement("b", { className: doneCnt >= total ? 'full' : '' }, `${doneCnt}/${total}`)
               );
             })
           ),
@@ -1269,6 +1379,36 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
                     React.createElement(SIcon, { name: "bulb", size: 14 }), `${ui('Подсказка', 'Hint', 'Ёрдам')} ${hintLvl > 0 ? `(${hintLvl}/3)` : ''}`),
                   React.createElement("button", { type: "button", className: "vs-btn vs-primary", disabled: isChecking, onClick: checkPractice },
                     React.createElement(SIcon, { name: "check", size: 15 }), isChecking ? ui('Проверяем…', 'Checking…', 'Текширилмоқда…') : ui('Проверить решение', 'Check solution', 'Текшириш'))
+                ),
+                React.createElement("div", { className: "vsx-quest" },
+                  React.createElement("div", { className: "vsx-quest-head" },
+                    React.createElement("span", { className: "vsx-quest-title" }, React.createElement(SIcon, { name: "target", size: 15 }), ui('Квест урока', 'Lesson quest', 'Дарс квести')),
+                    React.createElement("span", { className: "vsx-xp" }, React.createElement(SIcon, { name: "bolt", size: 12 }), `+${lesson.xp || 100} XP`)
+                  ),
+                  React.createElement("div", { className: "vsx-steps" },
+                    [
+                      [true, ui('Изучи конспект слева', 'Read the guide on the left', 'Чапдаги конспектни ўқинг')],
+                      [runVer > 0 || !!checkRes, ui('Напиши код и запусти его', 'Write code and run it', 'Код ёзинг ва ишга туширинг')],
+                      [!!(checkRes && checkRes.ok), ui('Нажми «Проверить решение»', 'Press “Check solution”', '«Текшириш» тугмасини босинг')]
+                    ].map(([done, txt], n) => React.createElement("div", { key: n, className: `vsx-step ${done ? 'done' : ''}`, style: { '--i': n } },
+                      React.createElement("span", { className: "vsx-step-dot" }, done ? React.createElement(SIcon, { name: "check", size: 12 }) : n + 1),
+                      React.createElement("span", null, txt)))
+                  ),
+                  React.createElement("div", { className: "vsx-keys" },
+                    React.createElement("span", null, React.createElement("kbd", null, "Ctrl"), "+", React.createElement("kbd", null, "Enter"), ui('запуск', 'run', 'ишга тушириш')),
+                    React.createElement("span", null, React.createElement("kbd", null, "Tab"), ui('отступ', 'indent', 'чекиниш')),
+                    React.createElement("span", null, React.createElement("kbd", null, "💡"), ui('3 подсказки', '3 hints', '3 та ёрдам'))
+                  ),
+                  React.createElement("div", { className: "vsx-master" },
+                    React.createElement("span", null, ui('Освоение', 'Mastery', 'Ўзлаштириш')),
+                    React.createElement("div", null, Array.from({ length: REQUIRED_MASTERY }, (_, n) => React.createElement("i", { key: n, className: masteryCount > n ? 'on' : '' }))),
+                    React.createElement("span", null, `${Math.min(masteryCount, REQUIRED_MASTERY)}/${REQUIRED_MASTERY}`)
+                  ),
+                  React.createElement("div", { className: "vsx-term" },
+                    React.createElement("div", { style: { '--i': 0 } }, React.createElement("b", null, "$ "), ui('урок загружен', 'lesson loaded', 'дарс юкланди')),
+                    React.createElement("div", { style: { '--i': 1 } }, React.createElement("b", null, "$ "), ui('предпросмотр готов', 'live preview ready', 'натижа тайёр')),
+                    React.createElement("div", { style: { '--i': 2 } }, React.createElement("b", null, "$ "), ui('жду твой код', 'waiting for your code', 'кодингизни кутяпман'))
+                  )
                 )
               )
             )
@@ -1340,9 +1480,13 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
         )
       ),
 
-      toast && React.createElement("div", { className: "vse-toast", role: "status" },
-        React.createElement(SIcon, { name: "check", size: 16, style: { color: 'var(--vs-mint)' } }),
-        toast
+      toast && React.createElement("div", { key: toastSeq.current, className: `vse-toast ${/XP/.test(toast) ? 'xp' : ''}`, role: "status" },
+        React.createElement("span", { className: "vse-toast-ic" }, React.createElement(SIcon, { name: /XP/.test(toast) ? 'bolt' : 'check', size: 17 })),
+        React.createElement("div", { className: "vse-toast-body" },
+          React.createElement("small", null, /XP/.test(toast) ? ui('Награда', 'Reward', 'Мукофот') : ui('Готово', 'Done', 'Тайёр')),
+          React.createElement("b", null, toast)
+        ),
+        React.createElement("i", { className: "vse-toast-bar" })
       )
     );
   };
