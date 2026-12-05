@@ -174,7 +174,6 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 .vs-studio .vse-item-btn{animation:vsfx-pop .5s cubic-bezier(.16,1,.3,1) backwards;transition:transform .22s cubic-bezier(.16,1,.3,1),border-color .2s,background .2s,box-shadow .25s}
 .vs-studio .vse-item-btn:hover{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.26),0 0 0 1px var(--vs-accent)}
 .vs-studio .vse-item-btn.active{box-shadow:inset 3px 0 0 var(--vs-accent),0 0 22px -4px var(--vs-accent)}
-.vs-studio .vse-item-btn.done::after{content:"✓";position:absolute;top:8px;right:10px;font-size:11px;font-weight:800;color:var(--vs-mint);animation:vsfx-pip .5s cubic-bezier(.34,1.56,.64,1)}
 .vs-studio .vse-dot{transition:transform .25s,box-shadow .25s}
 .vs-studio .vse-item-btn:hover .vse-dot{transform:scale(1.5);box-shadow:0 0 10px currentColor}
 .vs-studio .vse-dot.easy{box-shadow:0 0 8px rgba(45,212,191,.6)}.vs-studio .vse-dot.medium{box-shadow:0 0 8px rgba(251,191,36,.6)}.vs-studio .vse-dot.hard{box-shadow:0 0 8px rgba(251,113,133,.6)}
@@ -525,10 +524,6 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 .vs-studio .vsx-master div{flex:1;display:flex;gap:5px}
 .vs-studio .vsx-master i{flex:1;height:6px;border-radius:4px;background:var(--vs-border);transition:background .3s}
 .vs-studio .vsx-master i.on{background:linear-gradient(90deg,var(--vs-mint),var(--vs-accent));box-shadow:0 0 10px rgba(45,212,191,.5)}
-.vs-studio .vsx-term{flex:1;min-height:56px;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding:10px 12px;border-radius:12px;background:#0b0916;border:1px solid var(--vs-border);font:11.5px/1.55 'Cascadia Code',Consolas,monospace;color:#8778ad;overflow:hidden}
-.vs-studio .vsx-term div{animation:vsx-term 9s ease-out infinite backwards;animation-delay:calc(var(--i,0) * 1s)}
-.vs-studio .vsx-term div b{color:#5eead4;font-weight:700}
-.vs-studio .vsx-term div:last-child::after{content:"";display:inline-block;width:7px;height:13px;margin-left:4px;vertical-align:-2px;background:var(--vs-accent);animation:vsfx-blink 1s steps(1) infinite}
 
 /* ---- toast: top-right glass card with countdown ---- */
 .vs-studio .vse-toast{top:22px;right:22px;bottom:auto;left:auto;transform:none;min-width:230px;max-width:340px;padding:12px 18px 15px 12px;gap:12px;border-radius:16px;overflow:hidden;pointer-events:none;background:linear-gradient(135deg,var(--vs-panel),var(--vs-card));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 48px rgba(0,0,0,.42),0 0 0 1px var(--vs-border-hi);animation:vsx-toast-in .55s cubic-bezier(.34,1.4,.64,1) both,vsx-toast-out .4s cubic-bezier(.5,0,.75,0) 2.1s forwards}
@@ -581,7 +576,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
     const cur = canRun && tab === 'result' ? 'result' : 'code';
     const fc = lang === 'css' ? '#38bdf8' : lang === 'js' ? '#eab308' : '#f97316';
     const file = lang === 'css' ? 'style.css' : lang === 'js' ? 'script.js' : 'index.html';
-    const srcDoc = '<!doctype html><meta charset="utf-8"><body style="margin:14px;font-family:Segoe UI,sans-serif;color:#f3f0ff;background:#171329;line-height:1.5">' + code + '</body>';
+    const srcDoc = '<!doctype html><meta charset="utf-8"><body style="margin:14px;font-family:Segoe UI,sans-serif;color:#201836;background:#ffffff;line-height:1.5">' + code + '</body>';
     return h('div', { className: 'vsx-code-card', 'data-vsx': 'syn', style: { '--fc': fc } },
       h('div', { className: 'vsx-code-top' },
         h('span', { className: 'vsx-dots' }, h('i', null), h('i', null), h('i', null)),
@@ -689,7 +684,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 .vs-studio .vsx-ln{flex:0 0 42px;padding-right:14px;text-align:right;color:var(--vs-text-dim);opacity:.55;user-select:none;transition:color .15s,opacity .15s}
 .vs-studio .vsx-row:hover .vsx-ln{opacity:1}
 .vs-studio .vsx-lc{white-space:pre;color:var(--vs-text)}
-.vs-studio .vsx-result iframe{display:block;width:100%;height:170px;border:0;background:#171329;animation:vsfx-iframe .5s cubic-bezier(.16,1,.3,1) backwards}
+.vs-studio .vsx-result iframe{display:block;width:100%;height:170px;border:0;background:#fff;animation:vsfx-iframe .5s cubic-bezier(.16,1,.3,1) backwards}
 .vs-studio .vsx-code-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:7px 14px;border-top:1px solid var(--vs-border);background:var(--vs-card);font-size:10.5px;font-weight:700;color:var(--vs-text-dim)}
 .vs-studio .vsx-hint{margin-left:auto;color:var(--vs-accent)}
 
@@ -713,6 +708,163 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
   .vs-studio .vse-theory-col{padding:16px}
   .vs-studio .vsx-note{padding-left:58px}
   .vs-studio .vsx-hint{margin-left:0}
+}
+`;
+
+  // ===== FX LAYER 4: профиль-карточка, живой квест, терминал, светлая тема, фиксы списков =====
+  const CountUp = ({ value, ms = 900 }) => {
+    const [v, setV] = useState(0);
+    const prev = useRef(0);
+    useEffect(() => {
+      const to = Number(value) || 0, from = prev.current;
+      prev.current = to;
+      const calm = typeof window === 'undefined' || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (from === to || calm || typeof requestAnimationFrame === 'undefined') { setV(to); return undefined; }
+      let raf = 0;
+      const t0 = performance.now();
+      const tick = now => {
+        const p = Math.min(1, (now - t0) / ms);
+        setV(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      return () => cancelAnimationFrame(raf);
+    }, [value]);
+    return React.createElement(React.Fragment, null, v);
+  };
+
+  const ProfileCard = ({ name, xp, lvl, lvlPct, completed, total, streak, ui }) => {
+    const h = React.createElement;
+    const [w, setW] = useState(0);
+    useEffect(() => { const t = setTimeout(() => setW(lvlPct), 140); return () => clearTimeout(t); }, [lvlPct]);
+    const left = 500 - (xp % 500);
+    const mPct = Math.round((completed / Math.max(1, total)) * 100);
+    const flame = h('svg', { viewBox: '0 0 24 24', width: 20, height: 20, className: 'vsx-flame', 'aria-hidden': 'true' },
+      h('path', { d: 'M12 2s5 4.5 5 9.5a5 5 0 0 1-10 0c0-1.7.8-3 1.6-4C9 9 10 10 10.5 10 11 7 10 4.5 12 2z', fill: 'currentColor' }));
+    const stat = (sc, icon, val, label, tag) => h('div', { className: 'vsx-stat', style: { '--sc': sc } },
+      h('span', { className: 'vsx-stat-ic' }, icon),
+      h('div', { className: 'vsx-stat-t' }, h('b', null, h(CountUp, { value: val })), h('span', null, label)),
+      tag ? h('em', null, tag) : null);
+    return h('div', { className: 'vsx-pc' },
+      h('div', { className: 'vsx-pc-top' },
+        h('div', { className: 'vsx-pc-user' },
+          h('div', { className: 'vsx-av' },
+            h('span', { className: 'vsx-av-in' }, (name || 'U')[0].toUpperCase()),
+            h('span', { className: 'vsx-lvl' }, 'LVL ' + lvl)),
+          h('div', { className: 'vsx-pc-name' },
+            h('strong', null, name || ui('Ученик', 'Student', 'Ўқувчи')),
+            h('span', null, `${ui('Уровень', 'Level', 'Даража')} ${lvl} · ${xp % 500} / 500 XP`))),
+        h('div', { className: 'vsx-pc-next' }, h(SIcon, { name: 'bolt', size: 13 }), `${ui('До уровня', 'To level', 'Даражагача')} ${lvl + 1}: `, h('b', null, left + ' XP'))),
+      h('div', { className: 'vsx-pc-stats' },
+        stat('#fbbf24', h(SIcon, { name: 'bolt', size: 18 }), xp, ui('Всего XP', 'Total XP', 'Жами XP')),
+        stat('#2dd4bf', h(SIcon, { name: 'check', size: 18 }), completed, `${ui('Освоено из', 'Mastered of', 'Ўзлаштирилди')} ${total}`, mPct + '%'),
+        stat('#fb7185', flame, streak, ui('Серия', 'Streak', 'Серия'))),
+      h('div', { className: 'vsx-pc-bar' },
+        h('div', { className: 'vsx-pc-labels' }, h('span', null, ui('Ур. ', 'Lv ', 'Д. ') + lvl), h('span', null, ui('Ур. ', 'Lv ', 'Д. ') + (lvl + 1))),
+        h('div', { className: 'vsx-pc-track' },
+          h('div', { className: 'vsx-pc-fill', style: { width: w + '%' } },
+            h('span', { className: 'vsx-pc-pct' }, lvlPct + '%'),
+            h('span', { className: 'vsx-pc-knob' })))));
+  };
+
+  const VS_FX4 = `
+@keyframes vsx-wave{0%,100%{transform:scaleY(.22)}50%{transform:scaleY(1)}}
+@keyframes vsx-spin{to{transform:rotate(360deg)}}
+@keyframes vsx-flame{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.1,1.22) rotate(3deg)}}
+@keyframes vsx-knob{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,.55)}50%{box-shadow:0 0 0 9px rgba(45,212,191,0)}}
+@keyframes vsx-draw{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+@keyframes vsx-attn{0%,100%{box-shadow:0 0 0 0 rgba(168,122,255,.75)}50%{box-shadow:0 0 0 14px rgba(168,122,255,0)}}
+@keyframes vsx-win{from{opacity:0;transform:scale(.9) translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---- list fixes: rows never shrink, single check badge ---- */
+.vs-studio .vse-cats{align-content:flex-start;scrollbar-width:thin;scrollbar-color:var(--vs-border-hi) transparent}
+.vs-studio .vse-cat-btn{flex:0 0 auto}
+.vs-studio .vse-items-grid>.vse-item-btn{flex:0 0 auto}
+.vs-studio .vse-item-btn>div:first-child{align-items:center}
+.vs-studio .vsx-done{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:var(--vs-mint);background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.55);box-shadow:0 0 12px -2px rgba(45,212,191,.6);animation:vsfx-pip .55s cubic-bezier(.34,1.56,.64,1)}
+.vs-studio .vse-item-btn .vse-dot{flex-shrink:0;margin-right:6px}
+
+/* ---- light theme: preview / terminal / badges ---- */
+.vs-studio.theme-light .vse-prev-wrap{background:linear-gradient(180deg,#ffffff,#f3eeff)}
+.vs-studio.theme-light .vse-prev-wrap::after{background:rgba(255,255,255,.92);color:#0d9488;border-color:rgba(13,148,136,.45)}
+.vs-studio.theme-light .vse-studio-box{box-shadow:0 18px 44px -20px rgba(68,42,126,.28),0 0 0 1px var(--vs-border)}
+.vs-studio.theme-light .vsx-quest{background:linear-gradient(165deg,var(--vs-glow),transparent 65%),var(--vs-panel)}
+
+/* ---- quest steps are real navigation ---- */
+.vs-studio .vsx-quest-head{flex-wrap:wrap}
+.vs-studio .vsx-qbar{height:5px;border-radius:5px;background:var(--vs-border);overflow:hidden}
+.vs-studio .vsx-qbar i{display:block;width:var(--w,0%);height:100%;border-radius:5px;background:linear-gradient(90deg,var(--vs-accent),var(--vs-mint));transition:width .7s cubic-bezier(.16,1,.3,1)}
+.vs-studio .vsx-step{width:100%;text-align:left;cursor:pointer;border:1px solid transparent;justify-content:flex-start}
+.vs-studio .vsx-step:hover{transform:translateX(3px);border-color:var(--vs-border-hi)}
+.vs-studio .vsx-step.current{color:var(--vs-text);border-color:var(--vs-accent);background:var(--vs-glow);box-shadow:0 10px 22px -14px var(--vs-accent)}
+.vs-studio .vsx-step.current .vsx-step-dot{border-color:var(--vs-accent);color:var(--vs-accent);animation:vsfx-btn-glow 2.4s ease-in-out infinite}
+.vs-studio .vsx-step.bad{border-color:rgba(251,113,133,.55);background:rgba(251,113,133,.08);color:var(--vs-text)}
+.vs-studio .vsx-step.bad .vsx-step-dot{background:var(--vs-rose);border-color:var(--vs-rose);color:#fff}
+.vs-studio .vsx-step-tag{margin-left:auto;flex-shrink:0;font-size:9.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--vs-text-dim)}
+.vs-studio .vsx-step.done .vsx-step-tag{color:var(--vs-mint)}
+.vs-studio .vsx-step.current .vsx-step-tag{color:var(--vs-accent)}
+.vs-studio .vsx-step.bad .vsx-step-tag{color:var(--vs-rose)}
+.vs-studio .vsx-quest.complete{border-color:rgba(45,212,191,.6);box-shadow:0 0 36px -12px rgba(45,212,191,.55)}
+.vs-studio .vsx-quest.complete .vsx-xp{color:#0d9488;background:rgba(45,212,191,.14);border-color:rgba(45,212,191,.5)}
+.vs-studio .vsx-win{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;border:1px solid rgba(45,212,191,.45);background:rgba(45,212,191,.09);animation:vsx-win .55s cubic-bezier(.34,1.4,.64,1) backwards}
+.vs-studio .vsx-win svg{flex-shrink:0;color:var(--vs-mint)}
+.vs-studio .vsx-win svg circle{stroke-dasharray:70;stroke-dashoffset:70;animation:vsx-draw .8s .1s ease forwards}
+.vs-studio .vsx-win svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:vsx-draw .5s .6s ease forwards}
+.vs-studio .vsx-win b{display:block;font-size:13px;color:var(--vs-text)}
+.vs-studio .vsx-win span{font-size:11.5px;color:var(--vs-text-dim)}
+.vs-studio .vsx-attn{animation:vsx-attn .8s ease-in-out 2!important}
+
+/* ---- terminal (theme-aware, one-shot lines + equalizer) ---- */
+.vs-studio .vsx-term{flex:1;min-height:92px;display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:13px;border:1px solid var(--vs-border);background:var(--vs-bg-deep);font:11.5px/1.6 'Cascadia Code',Consolas,monospace;color:var(--vs-text-dim);overflow:hidden}
+.vs-studio .vsx-tl{animation:vsx-term .5s ease-out backwards;animation-delay:calc(var(--i,0) * .3s)}
+.vs-studio .vsx-tl b{color:var(--vs-mint);font-weight:700}
+.vs-studio .vsx-tl.ok{color:var(--vs-mint);font-weight:700}
+.vs-studio .vsx-tl.bad{color:var(--vs-rose);font-weight:700}
+.vs-studio .vsx-tl.last::after{content:"";display:inline-block;width:7px;height:13px;margin-left:5px;vertical-align:-2px;background:var(--vs-accent);animation:vsfx-blink 1s steps(1) infinite}
+.vs-studio .vsx-wave{margin-top:auto;display:flex;align-items:flex-end;gap:3px;height:34px;padding-top:10px}
+.vs-studio .vsx-wave i{flex:1;max-width:9px;height:100%;border-radius:3px;background:linear-gradient(180deg,var(--vs-accent),var(--vs-mint));opacity:.6;transform-origin:bottom;animation:vsx-wave 1.7s ease-in-out infinite;animation-delay:calc(var(--i,0) * 70ms)}
+
+/* ---- profile card ---- */
+.vs-studio .vsx-pc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:18px;padding:22px 24px;border:1px solid var(--vs-border);border-radius:20px;background:linear-gradient(135deg,var(--vs-glow),transparent 55%),var(--vs-panel);box-shadow:0 20px 50px -28px var(--vs-accent)}
+.vs-studio .vsx-pc::before{content:"";position:absolute;right:-60px;top:-80px;width:240px;height:240px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(45,212,191,.2),transparent 66%);animation:vsfx-aurora 12s ease-in-out infinite alternate}
+.vs-studio .vsx-pc>*{position:relative}
+.vs-studio .vsx-pc-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.vs-studio .vsx-pc-user{display:flex;align-items:center;gap:16px;min-width:0}
+.vs-studio .vsx-av{position:relative;flex-shrink:0;width:56px;height:56px}
+.vs-studio .vsx-av::before{content:"";position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(from 0deg,var(--vs-accent),var(--vs-mint),#fbbf24,var(--vs-accent));filter:blur(7px);opacity:.75;animation:vsx-spin 6s linear infinite}
+.vs-studio .vsx-av-in{position:relative;width:100%;height:100%;border-radius:17px;display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;background:linear-gradient(135deg,#b578eb,#5f7ce6);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 20px rgba(128,90,224,.4)}
+.vs-studio .vsx-lvl{position:absolute;right:-9px;bottom:-9px;padding:2px 8px;border-radius:99px;font:800 9.5px Consolas,monospace;letter-spacing:.5px;color:#3a2600;background:#fbbf24;border:2px solid var(--vs-panel);animation:vsfx-pip .6s .3s cubic-bezier(.34,1.56,.64,1) backwards}
+.vs-studio .vsx-pc-name{display:flex;flex-direction:column;gap:3px;min-width:0}
+.vs-studio .vsx-pc-name strong{font-size:16px;font-weight:800;color:var(--vs-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs-studio .vsx-pc-name span{font-size:12px;font-weight:600;color:var(--vs-text-dim)}
+.vs-studio .vsx-pc-next{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;font-size:11.5px;font-weight:700;color:var(--vs-text-dim);background:var(--vs-bg-deep);border:1px solid var(--vs-border)}
+.vs-studio .vsx-pc-next svg{color:#fbbf24}
+.vs-studio .vsx-pc-next b{color:var(--vs-text)}
+.vs-studio .vsx-pc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.vs-studio .vsx-stat{position:relative;display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;border:1px solid var(--vs-border);background:var(--vs-bg-deep);transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .2s,box-shadow .25s;animation:vsfx-pop .55s cubic-bezier(.16,1,.3,1) backwards}
+.vs-studio .vsx-stat:nth-child(2){animation-delay:.08s}.vs-studio .vsx-stat:nth-child(3){animation-delay:.16s}
+.vs-studio .vsx-stat:hover{transform:translateY(-4px);border-color:var(--sc);box-shadow:0 14px 28px -16px var(--sc)}
+.vs-studio .vsx-stat-ic{flex-shrink:0;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:var(--sc);background:rgba(255,255,255,.05);border:1px solid var(--sc);box-shadow:0 0 18px -6px var(--sc)}
+.vs-studio .vsx-flame{animation:vsx-flame 1.4s ease-in-out infinite;transform-origin:50% 90%}
+.vs-studio .vsx-stat-t{min-width:0;display:flex;flex-direction:column}
+.vs-studio .vsx-stat-t b{font-size:22px;font-weight:800;line-height:1.1;color:var(--vs-text);font-variant-numeric:tabular-nums}
+.vs-studio .vsx-stat-t span{margin-top:3px;font-size:10.5px;font-weight:600;color:var(--vs-text-dim)}
+.vs-studio .vsx-stat em{position:absolute;top:9px;right:10px;font-style:normal;font-size:10px;font-weight:800;color:var(--sc);padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.06)}
+.vs-studio .vsx-pc-bar{display:flex;flex-direction:column;gap:8px;padding-top:14px}
+.vs-studio .vsx-pc-labels{display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--vs-text-dim)}
+.vs-studio .vsx-pc-track{position:relative;height:12px;border-radius:99px;background:var(--vs-card);box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
+.vs-studio .vsx-pc-track::after{content:"";position:absolute;inset:0;border-radius:99px;pointer-events:none;opacity:.55;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--vs-border-hi) calc(25% - 1px) 25%)}
+.vs-studio .vsx-pc-fill{position:relative;height:100%;min-width:12px;border-radius:99px;background:linear-gradient(90deg,#b88cff,#6372e5 55%,#2dd4bf);box-shadow:0 0 18px rgba(99,114,229,.55);transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.vs-studio .vsx-pc-fill::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(45deg,rgba(255,255,255,.26) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.26) 50%,rgba(255,255,255,.26) 75%,transparent 75%);background-size:20px 20px;animation:vsfx-stripes .9s linear infinite}
+.vs-studio .vsx-pc-knob{position:absolute;right:-8px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:#fff;border:4px solid var(--vs-mint);animation:vsx-knob 2s ease-out infinite}
+.vs-studio .vsx-pc-pct{position:absolute;right:-18px;bottom:calc(100% + 11px);padding:2px 8px;border-radius:8px;font:800 10.5px Consolas,monospace;color:#fff;background:var(--vs-accent);white-space:nowrap}
+.vs-studio .vsx-pc-pct::after{content:"";position:absolute;left:50%;top:100%;margin-left:-4px;border:4px solid transparent;border-top-color:var(--vs-accent)}
+@media(max-width:620px){
+  .vs-studio .vsx-pc{padding:16px}
+  .vs-studio .vsx-stat{flex-direction:column;text-align:center;gap:8px;padding:12px 6px}
+  .vs-studio .vsx-stat-t{align-items:center}
+  .vs-studio .vsx-stat-t b{font-size:19px}
+  .vs-studio .vsx-stat em{top:6px;right:6px}
 }
 `;
 
@@ -778,6 +930,24 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
     const [toast, setToast] = useState('');
     const toastSeq = useRef(0);
     const [synTab, setSynTab] = useState({ name: '', tab: 'code' });
+    const [quest, setQuest] = useState({ read: false, typed: false, ran: false });
+    useEffect(() => {
+      if (!lesson || mode !== 'learn') return undefined;
+      const col = document.querySelector('.vs-studio .vse-theory-col');
+      if (!col) return undefined;
+      const mark = () => setQuest(q => (q.read ? q : { ...q, read: true }));
+      let io = null, timer = 0;
+      const last = col.lastElementChild;
+      if (last && typeof IntersectionObserver !== 'undefined') {
+        io = new IntersectionObserver(es => {
+          clearTimeout(timer);
+          if (es.some(x => x.isIntersecting)) timer = setTimeout(mark, 2500);
+        }, { threshold: 0.5 });
+        io.observe(last);
+      }
+      col.addEventListener('pointerdown', mark);
+      return () => { clearTimeout(timer); if (io) io.disconnect(); col.removeEventListener('pointerdown', mark); };
+    }, [lesson, mode]);
     const toastTimer = useRef(null);
     const autoRunTimer = useRef(null);
 
@@ -861,12 +1031,14 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
       codeRef.current = next;
       if (mode === 'sandbox') sandboxRef.current = next;
       setCode(next);
+      setQuest(q => (q.typed ? q : { ...q, typed: true }));
       if (autoRun) {
         clearTimeout(autoRunTimer.current);
         autoRunTimer.current = setTimeout(() => {
           setConsoleLogs([]);
           setSrcDoc(siteDocument(codeRef.current, true));
           setRunVer(v => v + 1);
+          setQuest(q => (q.ran ? q : { ...q, ran: true }));
         }, 450);
       }
     }
@@ -876,6 +1048,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
       setConsoleLogs([]);
       setSrcDoc(siteDocument(codeRef.current, true));
       setRunVer(v => v + 1);
+      setQuest(q => (q.ran ? q : { ...q, ran: true }));
     }
 
     async function loadLessonFor(item, forceNew = false) {
@@ -886,6 +1059,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
       if (item.category && WEB_DATABASE[item.category]) setSelectedCat(item.category);
       setHintLvl(0);
       setCheckRes(null);
+      setQuest({ read: false, typed: false, ran: false });
       setGenError('');
       if (!forceNew) setMasteryCount(0);
 
@@ -1153,7 +1327,7 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
     };
 
     return React.createElement("section", { className: `vs-studio theme-${theme}`, "aria-label": "VS School Encyclopedia" },
-      React.createElement("style", null, VS_STYLES + VS_FX + VS_FX2 + VS_FX3),
+      React.createElement("style", null, VS_STYLES + VS_FX + VS_FX2 + VS_FX3 + VS_FX4),
 
       /* HERO HEADER */
       React.createElement("header", { className: "vse-hero" },
@@ -1277,21 +1451,7 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
 
       /* EXPANDABLE PROGRESS PANEL */
       profileOpen && React.createElement("div", { className: "vse-prog-panel" },
-        React.createElement("div", { className: "vse-prog-card" },
-          React.createElement("div", { className: "vse-user-row" },
-            React.createElement("div", { className: "vse-avatar" }, (userInfo.name || userInfo.email || 'U')[0].toUpperCase()),
-            React.createElement("div", null,
-              React.createElement("strong", { style: { fontSize: 14, display: 'block' } }, userInfo.name || userInfo.email || ui('Ученик', 'Student', 'Ўқувчи')),
-              React.createElement("span", { style: { fontSize: 11.5, color: 'var(--vs-text-dim)' } }, `${ui('Уровень', 'Level', 'Даража')} ${lvl} · ${progress.xp % 500} / 500 XP`)
-            )
-          ),
-          React.createElement("div", { className: "vse-stats-3" },
-            React.createElement("div", { className: "vse-stat-box" }, React.createElement("b", null, progress.xp), React.createElement("span", null, "Всего XP")),
-            React.createElement("div", { className: "vse-stat-box" }, React.createElement("b", null, `${progress.completed.length}/${ALL_ITEMS.length}`), React.createElement("span", null, ui('Освоено', 'Mastered', 'Ўзлаштирилди'))),
-            React.createElement("div", { className: "vse-stat-box" }, React.createElement("b", null, progress.streak), React.createElement("span", null, ui('Серия', 'Streak', 'Серия')))
-          ),
-          React.createElement("div", { className: "vse-lvl-track" }, React.createElement("i", { style: { width: `${lvlPct}%` } }))
-        )
+        React.createElement(ProfileCard, { name: userInfo.name || userInfo.email, xp: progress.xp, lvl, lvlPct, completed: progress.completed.length, total: ALL_ITEMS.length, streak: progress.streak, ui })
       ),
 
       /* EXPANDABLE 215-COMMAND CATALOG WITH FILTER PILLS & CATEGORY PROGRESS */
@@ -1362,7 +1522,7 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
                   },
                     React.createElement("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: 6 } },
                       React.createElement("span", { className: "vse-item-code" }, item.name),
-                      isDone ? React.createElement(SIcon, { name: "check", size: 14, style: { color: 'var(--vs-mint)' } }) : React.createElement("span", { className: `vse-dot ${item.diff}` })
+                      isDone ? React.createElement("span", { className: "vsx-done" }, React.createElement(SIcon, { name: "check", size: 12 })) : React.createElement("span", { className: `vse-dot ${item.diff}` })
                     ),
                     React.createElement("span", { className: "vse-item-short" }, item.short)
                   );
@@ -1555,36 +1715,77 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
                   React.createElement("button", { type: "button", className: "vs-btn vs-primary", disabled: isChecking, onClick: checkPractice },
                     React.createElement(SIcon, { name: "check", size: 15 }), isChecking ? ui('Проверяем…', 'Checking…', 'Текширилмоқда…') : ui('Проверить решение', 'Check solution', 'Текшириш'))
                 ),
-                React.createElement("div", { className: "vsx-quest" },
-                  React.createElement("div", { className: "vsx-quest-head" },
-                    React.createElement("span", { className: "vsx-quest-title" }, React.createElement(SIcon, { name: "target", size: 15 }), ui('Квест урока', 'Lesson quest', 'Дарс квести')),
-                    React.createElement("span", { className: "vsx-xp" }, React.createElement(SIcon, { name: "bolt", size: 12 }), `+${lesson.xp || 100} XP`)
-                  ),
-                  React.createElement("div", { className: "vsx-steps" },
-                    [
-                      [true, ui('Изучи конспект слева', 'Read the guide on the left', 'Чапдаги конспектни ўқинг')],
-                      [runVer > 0 || !!checkRes, ui('Напиши код и запусти его', 'Write code and run it', 'Код ёзинг ва ишга туширинг')],
-                      [!!(checkRes && checkRes.ok), ui('Нажми «Проверить решение»', 'Press “Check solution”', '«Текшириш» тугмасини босинг')]
-                    ].map(([done, txt], n) => React.createElement("div", { key: n, className: `vsx-step ${done ? 'done' : ''}`, style: { '--i': n } },
-                      React.createElement("span", { className: "vsx-step-dot" }, done ? React.createElement(SIcon, { name: "check", size: 12 }) : n + 1),
-                      React.createElement("span", null, txt)))
-                  ),
-                  React.createElement("div", { className: "vsx-keys" },
-                    React.createElement("span", null, React.createElement("kbd", null, "Ctrl"), "+", React.createElement("kbd", null, "Enter"), ui('запуск', 'run', 'ишга тушириш')),
-                    React.createElement("span", null, React.createElement("kbd", null, "Tab"), ui('отступ', 'indent', 'чекиниш')),
-                    React.createElement("span", null, React.createElement("kbd", null, "💡"), ui('3 подсказки', '3 hints', '3 та ёрдам'))
-                  ),
-                  React.createElement("div", { className: "vsx-master" },
-                    React.createElement("span", null, ui('Освоение', 'Mastery', 'Ўзлаштириш')),
-                    React.createElement("div", null, Array.from({ length: REQUIRED_MASTERY }, (_, n) => React.createElement("i", { key: n, className: masteryCount > n ? 'on' : '' }))),
-                    React.createElement("span", null, `${Math.min(masteryCount, REQUIRED_MASTERY)}/${REQUIRED_MASTERY}`)
-                  ),
-                  React.createElement("div", { className: "vsx-term" },
-                    React.createElement("div", { style: { '--i': 0 } }, React.createElement("b", null, "$ "), ui('урок загружен', 'lesson loaded', 'дарс юкланди')),
-                    React.createElement("div", { style: { '--i': 1 } }, React.createElement("b", null, "$ "), ui('предпросмотр готов', 'live preview ready', 'натижа тайёр')),
-                    React.createElement("div", { style: { '--i': 2 } }, React.createElement("b", null, "$ "), ui('жду твой код', 'waiting for your code', 'кодингизни кутяпман'))
-                  )
-                )
+                (() => {
+                  const ok = !!(checkRes && checkRes.ok);
+                  const bad = !!(checkRes && !checkRes.ok);
+                  const flags = [ok || quest.read, ok || (quest.typed && quest.ran), ok];
+                  const cur = flags.findIndex(x => !x);
+                  const pct = Math.round((flags.filter(Boolean).length / 3) * 100);
+                  const texts = [
+                    ui('Изучи конспект слева', 'Read the guide', 'Конспектни ўқинг'),
+                    ui('Напиши код и запусти его', 'Write code and run it', 'Код ёзинг ва ишга туширинг'),
+                    bad ? ui('Решение не принято — поправь код и проверь снова', 'Not accepted — fix the code and check again', 'Қабул қилинмади — тузатинг ва қайта текширинг') : ui('Нажми «Проверить решение»', 'Press “Check solution”', '«Текшириш» тугмасини босинг')
+                  ];
+                  const goTo = n => {
+                    if (n === 0) {
+                      const c = document.querySelector('.vs-studio .vse-theory-col');
+                      if (c && c.scrollIntoView) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      setQuest(q => (q.read ? q : { ...q, read: true }));
+                    } else if (n === 1) {
+                      const ta = Array.from(document.querySelectorAll('.vs-studio .vs-code-ta')).find(t => t.offsetParent !== null);
+                      if (ta) { ta.focus(); if (ta.scrollIntoView) ta.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+                    } else {
+                      const b = document.querySelector('.vs-studio .vse-actions .vs-primary');
+                      if (b) { if (b.scrollIntoView) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); b.classList.add('vsx-attn'); setTimeout(() => b.classList.remove('vsx-attn'), 1700); }
+                    }
+                  };
+                  const lastLine = ok ? [ui('решение верно — XP начислены', 'solution accepted — XP added', 'ечим тўғри — XP қўшилди'), 'ok']
+                    : bad ? [ui('есть ошибки — исправь и проверь снова', 'issues found — fix and check again', 'хатолар бор — тузатинг'), 'bad']
+                    : quest.ran ? [ui('код запущен — жду проверку', 'code is running — waiting for check', 'код ишга тушди — текширувни кутяпман'), '']
+                    : quest.typed ? [ui('пишешь код… запусти его', 'typing… run it', 'код ёзилмоқда… ишга туширинг'), '']
+                    : [ui('жду твой код', 'waiting for your code', 'кодингизни кутяпман'), ''];
+                  return React.createElement("div", { className: `vsx-quest ${ok ? 'complete' : ''}` },
+                    React.createElement("div", { className: "vsx-quest-head" },
+                      React.createElement("span", { className: "vsx-quest-title" }, React.createElement(SIcon, { name: ok ? "check" : "target", size: 15 }), ok ? ui('Квест выполнен!', 'Quest complete!', 'Квест бажарилди!') : ui('Квест урока', 'Lesson quest', 'Дарс квести')),
+                      React.createElement("span", { className: "vsx-xp" }, React.createElement(SIcon, { name: ok ? "check" : "bolt", size: 12 }), ok ? `+${lesson.xp || 100} XP ${ui('получено', 'earned', 'олинди')}` : `+${lesson.xp || 100} XP`)
+                    ),
+                    React.createElement("div", { className: "vsx-qbar" }, React.createElement("i", { style: { '--w': pct + '%' } })),
+                    React.createElement("div", { className: "vsx-steps" },
+                      flags.map((d, n) => React.createElement("button", {
+                        key: n, type: "button", style: { '--i': n },
+                        className: `vsx-step ${d ? 'done' : ''} ${n === cur ? 'current' : ''} ${n === 2 && bad ? 'bad' : ''}`,
+                        onClick: () => goTo(n)
+                      },
+                        React.createElement("span", { className: "vsx-step-dot" }, d ? React.createElement(SIcon, { name: "check", size: 12 }) : n + 1),
+                        React.createElement("span", null, texts[n]),
+                        React.createElement("span", { className: "vsx-step-tag" }, d ? ui('готово', 'done', 'тайёр') : (n === 2 && bad) ? ui('ещё раз', 'retry', 'яна') : n === cur ? ui('сейчас', 'now', 'ҳозир') : '')
+                      ))
+                    ),
+                    ok && React.createElement("div", { className: "vsx-win" },
+                      React.createElement("svg", { viewBox: "0 0 24 24", width: 38, height: 38, fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" },
+                        React.createElement("circle", { cx: 12, cy: 12, r: 10.5 }), React.createElement("path", { d: "M7.5 12.5l3 3 6-6.5" })),
+                      React.createElement("div", null,
+                        React.createElement("b", null, ui('Команда освоена', 'Command mastered', 'Буйруқ ўзлаштирилди')),
+                        React.createElement("span", null, ui('Жми «Следующая команда» или возьми ещё задачу — квест сбросится сам.', 'Hit “Next command” or take another task — the quest resets itself.', '«Кейинги буйруқ»ни босинг — квест ўзи янгиланади.')))
+                    ),
+                    React.createElement("div", { className: "vsx-keys" },
+                      React.createElement("span", null, React.createElement("kbd", null, "Ctrl"), "+", React.createElement("kbd", null, "Enter"), ui('запуск', 'run', 'ишга тушириш')),
+                      React.createElement("span", null, React.createElement("kbd", null, "Tab"), ui('отступ', 'indent', 'чекиниш')),
+                      React.createElement("span", null, React.createElement("kbd", null, "💡"), ui('3 подсказки', '3 hints', '3 та ёрдам'))
+                    ),
+                    React.createElement("div", { className: "vsx-master" },
+                      React.createElement("span", null, ui('Освоение', 'Mastery', 'Ўзлаштириш')),
+                      React.createElement("div", null, Array.from({ length: REQUIRED_MASTERY }, (_, n) => React.createElement("i", { key: n, className: masteryCount > n ? 'on' : '' }))),
+                      React.createElement("span", null, `${Math.min(masteryCount, REQUIRED_MASTERY)}/${REQUIRED_MASTERY}`)
+                    ),
+                    React.createElement("div", { className: "vsx-term" },
+                      React.createElement("div", { className: "vsx-tl", style: { '--i': 0 } }, React.createElement("b", null, "$ "), `${ui('урок загружен', 'lesson loaded', 'дарс юкланди')}: ${lesson.name}`),
+                      React.createElement("div", { className: "vsx-tl", style: { '--i': 1 } }, React.createElement("b", null, "$ "), ui('предпросмотр готов', 'live preview ready', 'натижа тайёр')),
+                      React.createElement("div", { key: lastLine[0], className: `vsx-tl last ${lastLine[1]}`, style: { '--i': 2 } }, React.createElement("b", null, "$ "), lastLine[0]),
+                      React.createElement("div", { className: "vsx-wave", "aria-hidden": "true" }, Array.from({ length: 30 }, (_, n) => React.createElement("i", { key: n, style: { '--i': n } })))
+                    )
+                  );
+                })()
               )
             )
           )
