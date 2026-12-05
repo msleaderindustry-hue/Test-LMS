@@ -1,4 +1,4 @@
-// 22_sql_trainer.js — SQL LAB Hyper-FX v11 для Ultimate LMS (стили изолированы, синхронизация с темой LMS и Firestore)
+// 22_sql_trainer.js — SQL LAB для Ultimate LMS (стили изолированы, синхронизация с темой LMS и Firestore)
 (function () {
   'use strict';
   if (window.SqlTrainerLMS) return;
@@ -466,122 +466,44 @@ button.schema-col-row{display:flex;align-items:center;justify-content:space-betw
 @media (max-width:640px){.lms-shell{padding:14px;border-radius:20px;gap:12px}.main-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.lab-mini-sub{display:none}.kpi-grid{gap:10px}.kpi-card{padding:13px 14px;gap:11px;border-radius:16px}.kpi-ic{width:38px;height:38px;border-radius:11px}.kpi-val{font-size:19px}.hero-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.sql-hero .hero-actions .btn.primary{grid-column:1/-1}.lesson-btn{grid-template-columns:30px minmax(0,1fr) 74px;gap:10px;padding:10px 11px}.lesson-btn .badge{width:74px;font-size:10px}.ws-top{padding:10px 12px}.card,.mod-card,.schema-card,.cheat-card{padding:15px;border-radius:17px}.rank-steps{min-width:100%}.ai-form-grid{grid-template-columns:1fr}.lesson-grid{padding-left:16px}.lesson-grid::before{left:6px}.lesson-btn::before{left:-10px;width:10px}}
 @media (max-width:440px){.main-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.page.view-in>*,.sql-hero-title span,.silk-a,.silk-b,.halo-g,.graph-ticker-txt,.btn.glow,.rank-line-fill,.card.top-bar::before,.mod-card::before,.er-svg-card::before,.er-flow-path,.er-flow-path-alt,.pipe-line.active::after{animation:none!important}.sql-table tbody tr{animation:none}}
+/* ================= FX LAYER v2: редактор, герой, карточки ================= */
+@keyframes slxFall{from{transform:translateY(-110%)}to{transform:translateY(460px)}}
+@keyframes slxBob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(calc(var(--r,0deg) * -1))}}
+@keyframes slxSpark{0%{opacity:0;transform:translate(0,0)}15%{opacity:.95}100%{opacity:0;transform:translate(var(--x,10px),-230px)}}
+@keyframes slxFlow{to{background-position:300% 0}}
+@keyframes slxGrowX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes slxRed{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}50%{box-shadow:0 0 0 9px rgba(239,68,68,0)}}
+@keyframes slxCaret{0%,100%{opacity:1}50%{opacity:.35}}
 
-/* ===== SQL LAB HYPER-FX v11 LAYER ===== */
-@keyframes slfxPop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
-@keyframes slfxSlide{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
-@keyframes slfxRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes slfxFall{from{transform:translateY(-110%)}to{transform:translateY(420px)}}
-@keyframes slfxBob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-9px) rotate(calc(var(--r,0deg) * -1))}}
-@keyframes slfxSpark{0%{opacity:0;transform:translate(0,0)}18%{opacity:.95}100%{opacity:0;transform:translate(var(--x,8px),-220px)}}
-@keyframes slfxAurora{0%{transform:translate(-6%,-4%) scale(1)}50%{transform:translate(6%,5%) scale(1.14)}100%{transform:translate(-3%,7%) scale(1.04)}}
-@keyframes slfxWave{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
-@keyframes slfxGrid{to{background-position:0 26px}}
-@keyframes slfxKey{0%,70%,100%{transform:none;border-bottom-width:2px}78%,88%{transform:translateY(2px);border-bottom-width:1px;color:var(--green-bright)}}
-@keyframes slfxPip{0%{transform:scale(.4);opacity:.4}60%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
-@keyframes slfxRing{0%{opacity:.6;transform:scale(.92)}100%{opacity:0;transform:scale(1.32)}}
-@keyframes slfxBlink{0%,100%{opacity:1}50%{opacity:.3}}
-@keyframes slfxScan{0%{transform:translateY(-110%)}65%,100%{transform:translateY(280%)}}
-@keyframes slfxDraw{from{stroke-dashoffset:70}to{stroke-dashoffset:0}}
-@keyframes slfxAttn{0%,100%{box-shadow:0 0 0 0 rgba(14,165,233,.75)}50%{box-shadow:0 0 0 14px rgba(14,165,233,0)}}
-@keyframes slfxToastIn{from{opacity:0;transform:translateX(70px) scale(.92)}to{opacity:1;transform:none}}
-@keyframes slfxToastOut{to{opacity:0;transform:translateX(46px) scale(.95)}}
-@keyframes slfxBar{to{transform:scaleX(0)}}
-@keyframes slfxTerm{0%{opacity:0;transform:translateX(-10px)}12%,100%{opacity:1;transform:none}}
+.sql-hero .fx-rain{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.22),#000 58%);mask-image:linear-gradient(90deg,rgba(0,0,0,.22),#000 58%)}
+.sql-hero .fx-rain span{position:absolute;top:0;writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;font:700 11px 'JetBrains Mono',monospace;letter-spacing:3px;background:linear-gradient(180deg,transparent,var(--accent-2) 68%,var(--green-bright));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:var(--o,.5);transform:translateY(-110%);animation:slxFall var(--t,9s) linear var(--d,0s) infinite}
+.sql-hero .fx-chip{position:absolute;z-index:3;pointer-events:none;padding:5px 11px;border-radius:10px;font:800 11px 'JetBrains Mono',monospace;color:var(--accent-2);background:var(--surface);border:1px solid var(--border-2);box-shadow:0 8px 20px rgba(0,0,0,.22),0 0 16px -4px var(--accent);animation:slxBob 6s ease-in-out var(--d,0s) infinite}
+.sql-hero .fx-spark{position:absolute;bottom:-6px;z-index:3;width:4px;height:4px;border-radius:50%;pointer-events:none;background:var(--green-bright);box-shadow:0 0 10px var(--green-bright);opacity:0;animation:slxSpark var(--t,5s) ease-in var(--d,0s) infinite}
+.sql-hero-title span{background-size:300% auto}
 
-/* Brand prism sheen */
-.lab-prism{position:relative;overflow:hidden}
-.lab-prism::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.35) 50%,transparent 75%);transform:translateX(-130%);animation:slSheen 4.6s ease-in-out infinite}
+/* editor: живая строка, статус-бар, свечение при наборе */
+.code-frame{position:relative;transition:border-color .18s,box-shadow .35s var(--ease)}
+.code-frame.typing{box-shadow:0 0 0 1px var(--accent-ring),0 0 38px rgba(14,165,233,.34)}
+.code-band{position:absolute;left:0;right:0;top:14px;height:22px;z-index:0;pointer-events:none;background:linear-gradient(90deg,var(--accent-soft),transparent 88%);border-top:1px solid var(--border-2);border-bottom:1px solid var(--border-2);opacity:0;transition:opacity .25s,top .08s ease-out}
+.code-frame:focus-within .code-band{opacity:1}
+.code-mirror{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;margin:0;border:0;overflow:hidden}
+.code-gutter b.cur{color:var(--accent-2);font-weight:800;text-shadow:0 0 10px var(--accent)}
+:root[data-theme="light"] .code-gutter b.cur{color:#0369a1;text-shadow:none}
+.code-status{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:5px 14px;font:700 10.5px 'JetBrains Mono',monospace;letter-spacing:.2px;color:#fff;background:linear-gradient(90deg,#0369a1,#2563eb 50%,#4f46e5,#0369a1);background-size:300% 100%;animation:slxFlow 16s linear infinite}
+.code-status .st-push{margin-left:auto;opacity:.85}
+.code-status .st-pos::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:slxCaret 1.4s ease-in-out infinite}
 
-/* Hero SQL Rain + Aurora + Floating Chips */
-.sql-hero::before{content:"";position:absolute;inset:-30%;z-index:0;pointer-events:none;background:radial-gradient(circle at 26% 36%,rgba(14,165,233,.24),transparent 42%),radial-gradient(circle at 74% 64%,rgba(16,185,129,.18),transparent 42%),radial-gradient(circle at 55% 15%,rgba(99,102,241,.2),transparent 38%);filter:blur(34px);animation:slfxAurora 15s ease-in-out infinite alternate}
-.slfx-rain{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.25),#000 58%);mask-image:linear-gradient(90deg,rgba(0,0,0,.25),#000 58%)}
-.slfx-rain span{position:absolute;top:0;writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;font:700 10.5px 'JetBrains Mono',Consolas,monospace;letter-spacing:3px;background:linear-gradient(180deg,transparent,#38bdf8 65%,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:var(--o,.42);transform:translateY(-110%);animation:slfxFall var(--t,9s) linear var(--d,0s) infinite}
-:root[data-theme="light"] .slfx-rain span{opacity:.24}
-.slfx-chip{position:absolute;z-index:4;padding:4px 9px;border-radius:9px;font:800 10px 'JetBrains Mono',monospace;color:#38bdf8;background:rgba(15,25,46,.86);border:1px solid rgba(56,189,248,.42);box-shadow:0 8px 18px rgba(0,0,0,.28),0 0 14px -4px #0ea5e9;animation:slfxBob 5.8s ease-in-out var(--d,0s) infinite}
-:root[data-theme="light"] .slfx-chip{background:rgba(255,255,255,.92);color:#0284c7;box-shadow:0 6px 14px rgba(14,165,233,.18)}
-.slfx-spark{position:absolute;bottom:-6px;z-index:3;width:4px;height:4px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;opacity:0;animation:slfxSpark var(--t,5s) ease-in var(--d,0s) infinite}
-.graph-stage::after{content:"";position:absolute;left:0;right:0;top:0;height:36px;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(56,189,248,.16),transparent);animation:slfxScan 5.2s ease-in-out infinite}
+/* карточки: подсветка под курсором и наклон */
+.lesson-btn:hover,.kpi-card:hover,.cheat-card:hover,.schema-card:hover,.hist-item:hover,.ai-lesson-card-row:hover,.exam-mode-card:not(.selected):hover{background-image:radial-gradient(210px circle at var(--mx,50%) var(--my,50%),var(--accent-soft),transparent 72%)}
+.kpi-card:hover,.cheat-card:hover,.exam-mode-card:hover{transform:perspective(720px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px)}
+.mod-bar i{transform-origin:left;animation:slxGrowX .9s var(--ease) backwards}
+.stat-pill{transition:transform .2s var(--ease),box-shadow .2s}
+.stat-pill:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px var(--accent)}
+.exam-timer.low{animation:slxRed 1s ease-in-out infinite}
+.filter-pill.active{background-size:200% 100%}
 
-/* Cursor spotlight + 3D tilt on cards */
-.kpi-card,.mod-card,.cheat-card,.exam-mode-card,.schema-card{position:relative;overflow:hidden;transition:transform .24s cubic-bezier(.16,1,.3,1),border-color .2s,box-shadow .25s}
-.kpi-card::after,.cheat-card::after,.exam-mode-card::after,.lesson-btn .slfx-spot{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .28s;background:radial-gradient(210px circle at var(--mx,50%) var(--my,50%),rgba(56,189,248,.16),transparent 72%)}
-.kpi-card:hover::after,.cheat-card:hover::after,.exam-mode-card:hover::after{opacity:1}
-.kpi-card:hover,.cheat-card:hover,.exam-mode-card:hover{transform:perspective(750px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px);box-shadow:0 16px 34px -10px rgba(14,165,233,.28),0 0 0 1px var(--accent-ring)}
-.kpi-card{animation:slfxPop .5s cubic-bezier(.16,1,.3,1) backwards}
-.kpi-card:nth-child(2){animation-delay:.07s}.kpi-card:nth-child(3){animation-delay:.14s}.kpi-card:nth-child(4){animation-delay:.21s}
-.mod-card{animation:slfxRise .55s cubic-bezier(.16,1,.3,1) backwards}
-.mod-card:nth-child(2){animation-delay:.08s}.mod-card:nth-child(3){animation-delay:.16s}.mod-card:nth-child(4){animation-delay:.24s}
-.lesson-btn{animation:slfxSlide .42s cubic-bezier(.16,1,.3,1) backwards}
-.lesson-btn:nth-child(1){animation-delay:30ms}.lesson-btn:nth-child(2){animation-delay:70ms}.lesson-btn:nth-child(3){animation-delay:110ms}.lesson-btn:nth-child(4){animation-delay:150ms}.lesson-btn:nth-child(5){animation-delay:190ms}
-.cheat-card{animation:slfxPop .46s cubic-bezier(.16,1,.3,1) backwards}
-.cheat-card:nth-child(2){animation-delay:45ms}.cheat-card:nth-child(3){animation-delay:90ms}.cheat-card:nth-child(4){animation-delay:135ms}.cheat-card:nth-child(5){animation-delay:180ms}.cheat-card:nth-child(6){animation-delay:225ms}
-.mod-bar i{position:relative;overflow:hidden}
-.mod-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(45deg,rgba(255,255,255,.26) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.26) 50%,rgba(255,255,255,.26) 75%,transparent 75%);background-size:20px 20px;animation:slPipe 1.2s linear infinite}
-
-/* Upgraded Theory Box + DataGrip Example Card */
-.theory-box{position:relative;overflow:hidden;padding:16px 18px 16px 22px;border-radius:16px;background:linear-gradient(150deg,rgba(14,165,233,.11),transparent 62%),var(--surface-2);transition:border-color .22s,box-shadow .26s}
-.theory-box:hover{border-color:var(--border-2);box-shadow:0 12px 28px -14px rgba(14,165,233,.4)}
-.theory-box::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:linear-gradient(180deg,#38bdf8,#34d399)}
-.slfx-ex-card{margin-top:12px;border:1px solid var(--border-2);border-radius:13px;overflow:hidden;background:var(--surface);box-shadow:0 10px 26px -14px rgba(0,0,0,.45);transition:border-color .22s,transform .2s}
-.slfx-ex-card:hover{border-color:var(--accent);transform:translateY(-1px)}
-.slfx-ex-top{display:flex;align-items:center;gap:8px;padding:7px 11px;background:rgba(14,165,233,.09);border-bottom:1px solid var(--border);font:700 10.5px 'JetBrains Mono',monospace;color:var(--muted)}
-.slfx-ex-dots{display:inline-flex;gap:5px}.slfx-ex-dots i{width:8px;height:8px;border-radius:50%}.slfx-ex-dots i:nth-child(1){background:#fb7185}.slfx-ex-dots i:nth-child(2){background:#fbbf24}.slfx-ex-dots i:nth-child(3){background:#34d399}
-.slfx-ex-copy{margin-left:auto;font:700 10px 'Montserrat',sans-serif;color:var(--accent-2);padding:2px 8px;border-radius:6px;border:1px solid rgba(56,189,248,.32);background:rgba(14,165,233,.12);cursor:pointer;transition:all .16s}
-.slfx-ex-copy:hover{background:var(--accent);color:#fff;border-color:transparent}
-.slfx-ex-code{padding:11px 13px;font:12.5px/1.6 'JetBrains Mono',monospace;overflow-x:auto;white-space:pre-wrap;color:var(--text)}
-.slfx-ex-note{padding:6px 13px 9px;font-size:11px;color:var(--muted);border-top:1px dashed var(--border)}
-
-/* DataGrip-style Editor Active Line + Status Bar + Typing Glow */
-.code-frame{position:relative;counter-reset:slln var(--ln,1) slcol var(--col,1)}
-.code-frame::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;z-index:5;pointer-events:none;background:linear-gradient(90deg,#0ea5e9,#34d399,#6366f1,#0ea5e9);background-size:300% 100%;animation:slFlow 5.5s linear infinite}
-.code-frame.slfx-typing{box-shadow:0 0 0 1px var(--accent),0 0 36px rgba(14,165,233,.32)}
-.code-layer::before{content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none;height:22.2px;top:calc(14px + (var(--ln,1) - 1) * 22.2px - var(--st,0px));background:rgba(56,189,248,.09);border-top:1px solid rgba(56,189,248,.18);border-bottom:1px solid rgba(56,189,248,.18);opacity:0;transition:opacity .25s}
-.code-frame:focus-within .code-layer::before{opacity:1}
-.code-gutter .slfx-cur{color:#38bdf8;font-weight:800;text-shadow:0 0 10px rgba(56,189,248,.7)}
-.slfx-statusbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 14px;font:700 10.5px 'JetBrains Mono',monospace;color:#fff;background:linear-gradient(90deg,#0284c7,#2563eb 55%,#0ea5e9);background-size:200% 100%;animation:slFlow 12s linear infinite}
-.slfx-statusbar span::before{content:"Ln " counter(slln) ", Col " counter(slcol) "   ·   SQL Engine v11   ·   UTF-8"}
-
-/* Interactive Lesson Quest + Live SQL Terminal */
-.slfx-quest{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:13px;padding:16px 18px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(165deg,rgba(14,165,233,.11),transparent 65%),var(--surface);box-shadow:var(--card-shadow)}
-.slfx-quest::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.4;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 85%);mask-image:linear-gradient(180deg,transparent,#000 85%);animation:slfxGrid 3.2s linear infinite}
-.slfx-quest>*{position:relative;z-index:1}
-.slfx-quest.complete{border-color:rgba(16,185,129,.55);box-shadow:0 0 34px -12px rgba(16,185,129,.5)}
-.slfx-q-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.slfx-q-title{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--text)}
-.slfx-q-title svg{color:var(--accent-2)}
-.slfx-q-xp{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:99px;font-size:11px;font-weight:800;color:var(--amber-bright);background:var(--amber-soft);border:1px solid rgba(245,158,11,.36)}
-.slfx-quest.complete .slfx-q-xp{color:var(--green-bright);background:var(--green-soft);border-color:rgba(16,185,129,.42)}
-.slfx-qbar{height:5px;border-radius:99px;background:var(--surface-2);overflow:hidden}
-.slfx-qbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0ea5e9,#38bdf8,#34d399);transition:width .6s cubic-bezier(.16,1,.3,1)}
-.slfx-steps{display:flex;flex-direction:column;gap:6px}
-.slfx-step{width:100%;display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:11px;font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--border);background:var(--surface-2);text-align:left;transition:all .2s var(--ease)}
-.slfx-step:hover{transform:translateX(3px);border-color:var(--border-2);color:var(--text)}
-.slfx-step.current{color:var(--text);border-color:var(--accent);background:var(--accent-soft);box-shadow:0 8px 20px -12px var(--accent)}
-.slfx-step.done{color:var(--text);border-color:rgba(16,185,129,.35);background:var(--green-soft)}
-.slfx-step.bad{color:var(--text);border-color:rgba(239,68,68,.45);background:var(--red-soft)}
-.slfx-sdot{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font:800 10px 'JetBrains Mono',monospace;border:1.5px solid var(--border-2);color:var(--muted)}
-.slfx-step.current .slfx-sdot{border-color:var(--accent);color:var(--accent-2)}
-.slfx-step.done .slfx-sdot{background:var(--green);border-color:var(--green);color:#fff;animation:slfxPip .45s var(--ease)}
-.slfx-step.bad .slfx-sdot{background:var(--red);border-color:var(--red);color:#fff}
-.slfx-stag{margin-left:auto;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
-.slfx-step.current .slfx-stag{color:var(--accent-2)}.slfx-step.done .slfx-stag{color:var(--green-bright)}.slfx-step.bad .slfx-stag{color:#f87171}
-.slfx-win{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:13px;border:1px solid rgba(16,185,129,.42);background:var(--green-soft);animation:slfxPop .45s var(--ease)}
-.slfx-win svg{color:var(--green-bright);flex-shrink:0}
-.slfx-win circle,.slfx-win path{stroke-dasharray:70;stroke-dashoffset:70;animation:slfxDraw .7s ease forwards}
-.slfx-keys{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:11px;color:var(--muted)}
-.slfx-keys span{display:inline-flex;align-items:center;gap:5px}
-.slfx-keys kbd{font:700 10px 'JetBrains Mono',monospace;padding:2px 6px;border-radius:6px;border:1px solid var(--border-2);border-bottom-width:2px;background:var(--surface-2);color:var(--accent-2);animation:slfxKey 4.6s ease-in-out infinite}
-.slfx-keys span:nth-child(2) kbd{animation-delay:1.5s}.slfx-keys span:nth-child(3) kbd{animation-delay:3s}
-.slfx-term{display:flex;flex-direction:column;gap:3px;padding:11px 13px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);font:11.5px/1.55 'JetBrains Mono',monospace;color:var(--muted)}
-.slfx-tl{animation:slfxTerm .45s ease-out backwards}.slfx-tl b{color:var(--green-bright)}.slfx-tl.ok{color:var(--green-bright);font-weight:700}.slfx-tl.bad{color:#f87171;font-weight:700}
-.slfx-tl.last::after{content:"";display:inline-block;width:7px;height:12px;margin-left:5px;vertical-align:-2px;background:var(--accent-2);animation:slfxBlink 1s steps(1) infinite}
-.slfx-wave{margin-top:8px;display:flex;align-items:flex-end;gap:3px;height:28px}
-.slfx-wave i{flex:1;max-width:8px;height:100%;border-radius:3px;background:linear-gradient(180deg,#38bdf8,#34d399);opacity:.58;transform-origin:bottom;animation:slfxWave 1.6s ease-in-out infinite;animation-delay:calc(var(--i,0) * 65ms)}
-.slfx-attn{animation:slfxAttn .75s ease-in-out 2!important}
-
-@media (prefers-reduced-motion:reduce){.slfx-rain,.slfx-spark,.slfx-wave{display:none!important}}
-
+@media(max-width:920px){.sql-hero .fx-chip{display:none}}
+@media (prefers-reduced-motion:reduce){.sql-hero .fx-rain,.sql-hero .fx-chip,.sql-hero .fx-spark{display:none}.code-status,.code-status .st-pos::before,.exam-timer.low,.mod-bar i{animation:none}}
 `;
 
 /* ================= ДАННЫЕ КУРСА ================= */
@@ -1308,6 +1230,15 @@ function tableDiffHtml(actual, expected) {
   return legend + '<table class="sql-table"><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table>';
 }
 const stmtType = sql => ((String(sql || '').trim().match(/^[A-Za-z]+/) || [''])[0]).toUpperCase();
+const HERO_RAIN = ['SELECT * FROM', 'WHERE score > 80', 'JOIN orders ON', 'GROUP BY city', 'ORDER BY id DESC', 'COUNT(*) AS n', 'LIMIT 10;', 'INSERT INTO', 'UPDATE SET', 'DELETE FROM', 'HAVING SUM()', 'DISTINCT city', 'LEFT JOIN', 'AVG(price)', 'CASE WHEN', 'BETWEEN 1 AND 9', 'IS NOT NULL', 'students.id'];
+const HERO_CHIPS = [['SELECT', '53%', '3%', '0s', '-4deg'], ['JOIN', '89%', '4%', '1.1s', '4deg'], ['WHERE', '94%', '52%', '2.2s', '-3deg'], ['GROUP BY', '58%', '90%', '.7s', '3deg'], ['COUNT(*)', '88%', '91%', '1.8s', '-4deg']];
+function heroFxHtml() {
+  const rain = HERO_RAIN.map((t, i) => '<span style="left:' + (2 + i * (96 / HERO_RAIN.length)).toFixed(1) + '%;--d:' + ((i * 1.37) % 7).toFixed(2) + 's;--t:' + (8 + (i * 0.9) % 6).toFixed(1) + 's;--o:' + (0.35 + (i % 4) * 0.15).toFixed(2) + '">' + esc(t) + '</span>').join('');
+  const chips = HERO_CHIPS.map(c => '<span class="fx-chip" style="left:' + c[1] + ';top:' + c[2] + ';--d:' + c[3] + ';--r:' + c[4] + '">' + esc(c[0]) + '</span>').join('');
+  let sparks = '';
+  for (let i = 0; i < 10; i++) sparks += '<i class="fx-spark" style="left:' + (50 + i * 5) + '%;--d:' + ((i * 0.83) % 5).toFixed(2) + 's;--t:' + (4 + (i % 4) * 0.9).toFixed(1) + 's;--x:' + ((i % 2 ? 1 : -1) * (8 + (i % 5) * 6)) + 'px"></i>';
+  return '<div class="fx-rain" aria-hidden="true">' + rain + '</div>' + chips + sparks;
+}
 function todayStr(d) { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 
 async function askAI(prompt, ms) {
@@ -1470,31 +1401,15 @@ function mountSqlLab(rootEl) {
   function scrollTop() { try { rootEl.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' }); } catch (_) {} }
   function toast(txt) {
     let host = document.getElementById('slCenterToastHost');
-    if (!host) {
-      host = document.createElement('div');
-      host.id = 'slCenterToastHost';
-      host.style.cssText = 'position:fixed;top:22px;right:22px;z-index:99999;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:min(360px,calc(100vw - 24px));';
-      document.body.appendChild(host);
-    }
+    if (!host) { host = document.createElement('div'); host.id = 'slCenterToastHost'; document.body.appendChild(host); }
+    host.setAttribute('data-theme', rootEl.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
     host.innerHTML = '';
-    const isXp = /XP/.test(txt);
-    const isLight = rootEl.getAttribute('data-theme') === 'light';
     const el = document.createElement('div');
-    el.setAttribute('role', 'status');
-    el.style.cssText = 'position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;padding:12px 18px 15px 12px;border-radius:16px;font-family:Montserrat,system-ui,sans-serif;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);' +
-      (isLight ? 'background:rgba(255,255,255,.94);color:#0c172a;border:1px solid rgba(14,165,233,.32);box-shadow:0 18px 42px rgba(12,23,42,.16);' : 'background:linear-gradient(135deg,rgba(15,25,46,.95),rgba(19,35,66,.95));color:#f0f6ff;border:1px solid rgba(56,189,248,.42);box-shadow:0 20px 48px rgba(0,0,0,.48);') +
-      'opacity:0;transform:translateX(44px) scale(.94);transition:opacity .32s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.34,1.4,.64,1);';
-    const icBg = isXp ? 'background:rgba(245,158,11,.18);color:#fbbf24;' : 'background:rgba(16,185,129,.18);color:#34d399;';
-    const barGrad = isXp ? 'linear-gradient(90deg,#fbbf24,#f97316)' : 'linear-gradient(90deg,#34d399,#38bdf8)';
-    el.innerHTML = '<span style="flex-shrink:0;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;' + icBg + '">' + ic(isXp ? 'sparkle' : 'check', 18) + '</span>' +
-      '<div style="min-width:0"><small style="display:block;font-size:9.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.68">' + (isXp ? 'SQL LAB · НАГРАДА' : 'SQL LAB · ГОТОВО') + '</small><b style="display:block;font-size:13px;font-weight:800;line-height:1.3;margin-top:2px">' + esc(txt) + '</b></div>' +
-      '<i style="position:absolute;left:0;bottom:0;width:100%;height:3px;background:' + barGrad + ';transform-origin:left;transform:scaleX(1);transition:transform 2.2s linear"></i>';
+    const xp = /XP/.test(String(txt));
+    el.className = 'slx-toast' + (xp ? ' xp' : ''); el.setAttribute('role', 'status');
+    el.innerHTML = '<span class="slx-toast-ic">' + ic(xp ? 'sparkle' : 'check', 18) + '</span><div class="slx-toast-body"><small>' + (xp ? 'Награда' : 'Готово') + '</small><b>' + esc(txt) + '</b></div><i class="slx-toast-bar"></i>';
     host.appendChild(el);
-    requestAnimationFrame(() => {
-      el.style.opacity = '1'; el.style.transform = 'translateX(0) scale(1)';
-      const bar = el.querySelector('i'); if (bar) requestAnimationFrame(() => { bar.style.transform = 'scaleX(0)'; });
-    });
-    later(() => { el.style.opacity = '0'; el.style.transform = 'translateX(36px) scale(.95)'; }, 2150);
+    later(() => el.classList.add('out'), 2100);
     later(() => { if (el.parentNode === host) el.remove(); }, 2550);
   }
   function celebrate() {
@@ -1564,7 +1479,8 @@ function mountSqlLab(rootEl) {
     else if (view === 'cheat') renderCheat();
     else renderSandbox();
     if (animate && !REDUCE) { void appEl.offsetWidth; appEl.classList.add('view-in'); later(() => appEl.classList.remove('view-in'), 900); }
-    startTicker(); animateCountUps();
+    startTicker();
+    fxCount(animate);
   }
   const onResize = () => { prevInd = null; const old = navEl.querySelector('.nav-ind'); if (old) old.remove(); placeInd(); };
   window.addEventListener('resize', onResize);
@@ -1578,71 +1494,96 @@ function mountSqlLab(rootEl) {
     b.appendChild(s); later(() => s.remove(), 700);
   };
   rootEl.addEventListener('pointerdown', onRipple, true);
-  /* Tactile FX: cursor spotlight, 3D tilt, DataGrip editor active line & typing glow */
+
+  /* подсветка под курсором и 3D-наклон карточек */
+  const FX_HOVER = '.lesson-btn,.kpi-card,.cheat-card,.schema-card,.exam-mode-card,.hist-item,.ai-lesson-card-row';
   const onFxMove = e => {
-    const c = e.target && e.target.closest && e.target.closest('.kpi-card,.cheat-card,.exam-mode-card');
+    const c = e.target && e.target.closest ? e.target.closest(FX_HOVER) : null;
     if (!c || !rootEl.contains(c)) return;
     const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px');
-    if (!REDUCE) {
+    if (!REDUCE && c.matches('.kpi-card,.cheat-card,.exam-mode-card')) {
       c.style.setProperty('--rx', ((y / r.height - 0.5) * -7).toFixed(2) + 'deg');
       c.style.setProperty('--ry', ((x / r.width - 0.5) * 7).toFixed(2) + 'deg');
     }
   };
   const onFxOut = e => {
-    const c = e.target && e.target.closest && e.target.closest('.kpi-card,.cheat-card,.exam-mode-card');
+    const c = e.target && e.target.closest ? e.target.closest('.kpi-card,.cheat-card,.exam-mode-card') : null;
     if (c && !c.contains(e.relatedTarget)) { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }
   };
-  const syncEditorCursor = ta => {
-    if (!ta || !ta.classList || !ta.classList.contains('sql-textarea')) return;
-    const frame = ta.closest('.code-frame'), layer = ta.closest('.code-layer'), gut = frame && frame.querySelector('.code-gutter');
-    if (!frame || !layer) return;
-    const pos = ta.selectionStart || 0, before = ta.value.slice(0, pos);
-    const ln = before.split('\n').length, col = pos - before.lastIndexOf('\n');
-    frame.style.setProperty('--ln', String(ln)); frame.style.setProperty('--col', String(col));
-    layer.style.setProperty('--ln', String(ln)); layer.style.setProperty('--st', ta.scrollTop + 'px');
-    if (gut) {
-      const totalLines = Math.max(4, ta.value.split('\n').length);
-      gut.innerHTML = Array.from({ length: totalLines }, (_, i) => '<div class="' + (i + 1 === ln ? 'slfx-cur' : '') + '">' + (i + 1) + '</div>').join('');
-    }
-  };
-  const onFxKey = e => syncEditorCursor(e.target);
-  const onFxInput = e => {
-    syncEditorCursor(e.target);
-    const frame = e.target && e.target.closest && e.target.closest('.code-frame');
-    if (!frame || REDUCE) return;
-    frame.classList.add('slfx-typing');
-    clearTimeout(frame._slfxT);
-    frame._slfxT = later(() => frame.classList.remove('slfx-typing'), 360);
-  };
-  rootEl.addEventListener('pointermove', onFxMove, true);
-  rootEl.addEventListener('pointerout', onFxOut, true);
-  rootEl.addEventListener('keyup', onFxKey, true);
-  rootEl.addEventListener('click', onFxKey, true);
-  rootEl.addEventListener('focusin', onFxKey, true);
-  rootEl.addEventListener('input', onFxInput, true);
-  rootEl.addEventListener('scroll', onFxKey, true);
-
+  rootEl.addEventListener('pointermove', onFxMove);
+  rootEl.addEventListener('pointerout', onFxOut);
+  let fxCounted = false;
+  function fxCount(animate) {
+    if (REDUCE || (fxCounted && !animate)) return;
+    fxCounted = true;
+    rootEl.querySelectorAll('.kpi-val').forEach(el => {
+      const m = /^(\d+)(.*)$/.exec(el.textContent.trim()); if (!m) return;
+      const to = Number(m[1]), tail = m[2]; if (!to) return;
+      const t0 = performance.now();
+      const tick = now => {
+        if (disposed || !el.isConnected) return;
+        const p = Math.min(1, (now - t0) / 900);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + tail;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
 
   /* ---------- общие редакторы ---------- */
   function bindEditor(taId, hlId, gutId, pipeId) {
     const ta = $(taId), hl = $(hlId), gut = $(gutId); if (!ta || !hl || !gut) return;
+    const frame = ta.closest('.code-frame'), layer = ta.parentElement;
+    let band = null, mirror = null, status = null;
+    if (frame && layer) {
+      band = document.createElement('div'); band.className = 'code-band'; layer.insertBefore(band, layer.firstChild);
+      mirror = document.createElement('div'); mirror.className = 'code-mirror'; mirror.setAttribute('aria-hidden', 'true'); layer.appendChild(mirror);
+      status = document.createElement('div'); status.className = 'code-status';
+      status.innerHTML = '<span class="st-pos">Ln 1, Col 1</span><span>SQL</span><span>UTF-8</span><span class="st-push st-len"></span>';
+      frame.appendChild(status);
+    }
+    /* позиция курсора: подсветка строки, номер в гутере, статус-бар */
+    const caret = () => {
+      const pos = ta.selectionStart == null ? 0 : ta.selectionStart;
+      const before = ta.value.slice(0, pos);
+      const ln = before.split('\n').length, col = pos - before.lastIndexOf('\n');
+      const total = Math.max(4, ta.value.split('\n').length), focused = document.activeElement === ta;
+      gut.innerHTML = Array.from({ length: total }, (_, i) => (focused && i + 1 === ln) ? '<b class="cur">' + (i + 1) + '</b>' : String(i + 1)).join('<br>');
+      if (status) {
+        status.querySelector('.st-pos').textContent = 'Ln ' + ln + ', Col ' + col;
+        status.querySelector('.st-len').textContent = ta.value.length + ' симв.';
+      }
+      if (band && mirror) {
+        const cs = getComputedStyle(ta), lh = parseFloat(cs.lineHeight) || 22;
+        const pt = parseFloat(cs.paddingTop) || 0, pb = parseFloat(cs.paddingBottom) || 0;
+        ['fontFamily', 'fontSize', 'lineHeight', 'letterSpacing', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'whiteSpace', 'overflowWrap', 'wordBreak', 'tabSize', 'boxSizing'].forEach(k => { mirror.style[k] = cs[k]; });
+        mirror.style.width = ta.clientWidth + 'px';
+        mirror.textContent = before + '\u200b';
+        const visual = Math.max(1, Math.round((mirror.scrollHeight - pt - pb) / lh));
+        band.style.height = lh + 'px';
+        band.style.top = (pt + (visual - 1) * lh - ta.scrollTop) + 'px';
+      }
+    };
     const sync = () => {
       hl.innerHTML = highlightSQL(ta.value);
-      const lines = Math.max(4, ta.value.split('\n').length);
-      gut.innerHTML = Array.from({ length: lines }, (_, i) => i + 1).join('<br>');
+      caret();
       hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft;
       if (pipeId) { const ph = $(pipeId); if (ph) ph.innerHTML = renderPipelineHtml(ta.value); }
     };
-    ta.addEventListener('input', sync);
-    ta.addEventListener('scroll', () => { hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; });
+    ta.addEventListener('input', () => {
+      sync();
+      if (frame && !REDUCE) { frame.classList.add('typing'); clearTimeout(frame._slT); frame._slT = later(() => frame.classList.remove('typing'), 380); }
+    });
+    ta.addEventListener('scroll', () => { hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; caret(); });
+    ['keyup', 'click', 'focus', 'blur', 'select'].forEach(ev => ta.addEventListener(ev, caret));
     ta.addEventListener('keydown', e => {
       if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
         e.preventDefault(); const s = ta.selectionStart, en = ta.selectionEnd;
         ta.value = ta.value.slice(0, s) + '  ' + ta.value.slice(en); ta.selectionStart = ta.selectionEnd = s + 2; ta.dispatchEvent(new Event('input'));
       }
     });
-    if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(() => { hl.scrollTop = ta.scrollTop; }); ro.observe(ta); cleanups.push(() => ro.disconnect()); }
+    if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(() => { hl.scrollTop = ta.scrollTop; caret(); }); ro.observe(ta); cleanups.push(() => ro.disconnect()); }
     sync();
   }
   const cleanups = [];
@@ -1662,7 +1603,7 @@ function mountSqlLab(rootEl) {
         <div class="code-layer"><pre class="code-hl" id="${prefix}Hl" aria-hidden="true"></pre>
         <textarea class="sql-textarea" id="${prefix}Ta" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL-редактор" placeholder="${esc(placeholder)}">${esc(value)}</textarea></div></div>
         <div class="code-foot"><span class="card-sub">Ctrl + Enter — выполнить · Tab — отступ</span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">${extraBtns || ''}<button type="button" class="btn sm" id="${prefix}Copy">${ic('copy', 13)}<span>Копировать</span></button><button type="button" class="btn sm" id="${prefix}Clear">${ic('trash', 13)}<span>Очистить</span></button><button type="button" class="btn primary" id="${prefix}Run">${ic('play', 14)}<span>${runLabel}</span></button></div></div><div class="slfx-statusbar"><span></span><b>LIVE</b></div></div>`;
+        <div style="display:flex;gap:8px;flex-wrap:wrap">${extraBtns || ''}<button type="button" class="btn sm" id="${prefix}Copy">${ic('copy', 13)}<span>Копировать</span></button><button type="button" class="btn sm" id="${prefix}Clear">${ic('trash', 13)}<span>Очистить</span></button><button type="button" class="btn primary" id="${prefix}Run">${ic('play', 14)}<span>${runLabel}</span></button></div></div></div>`;
   }
   const KEYWORDS = ['SELECT', 'DISTINCT', 'FROM', 'WHERE', 'AND', 'OR', 'ORDER BY', 'DESC', 'GROUP BY', 'HAVING', 'COUNT(*)', 'SUM()', 'AVG()', 'JOIN', 'LEFT JOIN', 'ON', 'LIMIT', 'LIKE', 'BETWEEN', 'IS NULL', 'CASE WHEN', 'INSERT INTO', 'UPDATE', 'DELETE FROM'];
   function fillKeywords(prefix, onPick) {
@@ -1683,34 +1624,6 @@ function mountSqlLab(rootEl) {
   /* ---------- КУРС ---------- */
   let tickerId = null;
   const HERO_QUERIES = ['SELECT students.name, orders.total FROM orders JOIN students ON orders.student_id = students.id;', 'SELECT city, AVG(score) AS avg_score FROM students GROUP BY city ORDER BY avg_score DESC;', 'SELECT students.name FROM students LEFT JOIN orders ON orders.student_id = students.id WHERE orders.id IS NULL;', 'SELECT category, COUNT(*) FROM products GROUP BY category HAVING COUNT(*) > 1;'];
-  
-  const SQL_RAIN_TOKENS = ['SELECT *', 'FROM students', 'JOIN orders ON', 'GROUP BY city', 'HAVING COUNT(*)', 'ORDER BY DESC', 'WHERE score >= 90', 'LEFT JOIN', 'IS NULL', 'PK -> FK', 'SUM(total)', 'AVG(score)', 'DISTINCT', 'LIMIT 3', 'CASE WHEN', 'INSERT INTO', 'UPDATE SET', 'DELETE FROM'];
-  const SQL_HERO_CHIPS = [['PK', '5%', '6%', '0s', '-5deg'], ['FK', '88%', '5%', '1.1s', '4deg'], ['JOIN', '3%', '74%', '2.0s', '-4deg'], ['1:N', '86%', '70%', '.7s', '5deg']];
-  function sqlRainHtml() {
-    return '<div class="slfx-rain" aria-hidden="true">' + SQL_RAIN_TOKENS.map((t, i) => '<span style="left:' + (2 + i * (96 / SQL_RAIN_TOKENS.length)).toFixed(1) + '%;--d:' + ((i * 1.23) % 6.5).toFixed(2) + 's;--t:' + (7.5 + (i * 0.85) % 5.5).toFixed(1) + 's;--o:' + (0.3 + (i % 4) * 0.14).toFixed(2) + '">' + esc(t) + '</span>').join('') + '</div>';
-  }
-  function sqlStageFxHtml() {
-    return SQL_HERO_CHIPS.map(c => '<span class="slfx-chip" style="left:' + c[1] + ';top:' + c[2] + ';--d:' + c[3] + ';--r:' + c[4] + '">' + c[0] + '</span>').join('') +
-      Array.from({ length: 10 }, (_, i) => '<i class="slfx-spark" style="left:' + (8 + i * 9) + '%;--d:' + ((i * 0.77) % 4.5).toFixed(2) + 's;--t:' + (3.8 + (i % 4) * 0.8).toFixed(1) + 's;--x:' + ((i % 2 ? 1 : -1) * (6 + (i % 4) * 5)) + 'px"></i>').join('');
-  }
-  function animateCountUps() {
-    if (REDUCE || typeof requestAnimationFrame === 'undefined') return;
-    rootEl.querySelectorAll('.kpi-val[data-count]').forEach(el => {
-      const target = Number(el.dataset.count) || 0;
-      const suffix = el.dataset.suffix || '';
-      if (target <= 0) return;
-      const t0 = performance.now(), dur = 750;
-      const tick = now => {
-        if (disposed) return;
-        const p = Math.min(1, (now - t0) / dur);
-        const cur = Math.round(target * (1 - Math.pow(1 - p, 3)));
-        el.textContent = cur + suffix;
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-  }
-
   function startTicker() {
     if (tickerId) { clearInterval(tickerId); tickerId = null; }
     if (!$('heroSqlTicker')) return;
@@ -1732,7 +1645,7 @@ function mountSqlLab(rootEl) {
     const counts = { all: allL.length, easy: allL.filter(l => l.cls === 'easy').length, mid: allL.filter(l => l.cls === 'mid').length, hard: allL.filter(l => l.cls === 'hard').length, todo: allL.filter(l => !saved.solved.includes(l.id)).length };
     const lineW = Math.min(76, Math.round((cs / CORE_COUNT) * 76));
     appEl.innerHTML = `
-    <section class="sql-hero">${artOf('waves')}${sqlRainHtml()}
+    <section class="sql-hero">${artOf('waves')}${heroFxHtml()}
       <div class="sql-hero-left">
         <div class="sql-hero-kicker"><i></i><span>SQL LAB · ИНТЕРАКТИВНЫЙ КУРС С ИИ</span></div>
         <h2 class="sql-hero-title">Управляй данными<span>на языке SQL.</span></h2>
@@ -1744,7 +1657,7 @@ function mountSqlLab(rootEl) {
           <button type="button" class="btn" id="openExamQuickBtn">${ic('timer', 15)}<span>Спринт-экзамен</span></button>
         </div>
       </div>
-      <div class="graph-stage" aria-hidden="true">${sqlStageFxHtml()}<svg viewBox="0 0 460 220">
+      <div class="graph-stage" aria-hidden="true"><svg viewBox="0 0 460 220">
         <defs><linearGradient id="slGsGrad" gradientUnits="userSpaceOnUse" x1="136" y1="110" x2="376" y2="110"><stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#3b82f6"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs>
         <path class="gs-line" d="M 136 52 C 185 52, 180 110, 224 110"/><path class="gs-line" d="M 136 168 C 185 168, 180 110, 224 110"/><path class="gs-line" d="M 332 110 C 354 110, 358 110, 376 110"/>
         <circle r="3.6" fill="#38bdf8" class="gs-pulse"><animateMotion dur="2.3s" repeatCount="indefinite" path="M 136 52 C 185 52, 180 110, 224 110"/></circle>
@@ -1760,9 +1673,9 @@ function mountSqlLab(rootEl) {
     ${!saved.introDone ? `<section class="intro-banner"><div class="intro-banner-left"><div class="intro-ic">${ic('bulb', 22)}</div><div><strong style="font-size:15px;display:block">Новичок в SQL? Пройди короткое введение!</strong><span class="card-sub">За 3 минуты простыми словами: таблицы, строки, столбцы, ключи PK/FK и первый SQL-запрос.</span></div></div><button type="button" class="btn primary sm" id="openIntroBannerBtn">${ic('play', 13)}<span>Открыть введение (+10 XP)</span></button></section>` : ''}
     <section class="kpi-grid">
       <div class="kpi-card"><div class="kpi-ic violet">${ic('book', 20)}</div><div class="kpi-meta"><span class="kpi-label">Пройдено уроков</span><strong class="kpi-val">${cs} / ${CORE_COUNT}</strong></div></div>
-      <div class="kpi-card"><div class="kpi-ic emerald">${ic('check', 20)}</div><div class="kpi-meta"><span class="kpi-label">Прогресс курса</span><strong class="kpi-val" data-count="${pct}" data-suffix="%">${pct}%</strong></div></div>
-      <div class="kpi-card"><div class="kpi-ic amber">${ic('sparkle', 20)}</div><div class="kpi-meta"><span class="kpi-label">Набрано опыта</span><strong class="kpi-val" data-count="${saved.xp}" data-suffix=" XP">${saved.xp} XP</strong></div></div>
-      <div class="kpi-card"><div class="kpi-ic indigo">${ic('timer', 20)}</div><div class="kpi-meta"><span class="kpi-label">Лучший экзамен</span><strong class="kpi-val" data-count="${saved.bestExam || 0}" data-suffix="%">${saved.bestExam || 0}%</strong></div></div>
+      <div class="kpi-card"><div class="kpi-ic emerald">${ic('check', 20)}</div><div class="kpi-meta"><span class="kpi-label">Прогресс курса</span><strong class="kpi-val">${pct}%</strong></div></div>
+      <div class="kpi-card"><div class="kpi-ic amber">${ic('sparkle', 20)}</div><div class="kpi-meta"><span class="kpi-label">Набрано опыта</span><strong class="kpi-val">${saved.xp} XP</strong></div></div>
+      <div class="kpi-card"><div class="kpi-ic indigo">${ic('timer', 20)}</div><div class="kpi-meta"><span class="kpi-label">Лучший экзамен</span><strong class="kpi-val">${saved.bestExam || 0}%</strong></div></div>
     </section>
     <section class="course-toolbar">
       <div class="rank-track"><div class="rank-info"><div class="rank-badge-ic">${ic('award', 16)}</div><div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Ранг SQL</div><div style="font-size:13px;font-weight:800">${rankName(cs)}</div></div></div>
@@ -1857,7 +1770,7 @@ function mountSqlLab(rootEl) {
       <div class="ws-col">
         <article class="card top-bar">${artOf('streams')}
           <div class="card-head"><span class="card-title">${ic('book', 16)}<span>Урок ${l.id}: ${esc(l.title)}</span></span></div>
-          <div class="theory-box"><h4>${ic('bulb', 14)}<span>Как это работает</span></h4><p>${esc(l.theory)}</p><div class="slfx-ex-card"><div class="slfx-ex-top"><span class="slfx-ex-dots"><i></i><i></i><i></i></span><span>example.sql</span><button type="button" class="slfx-ex-copy" id="copyExBtn">Копировать</button></div><div class="slfx-ex-code">${highlightSQL(l.example)}</div><div class="slfx-ex-note">${esc(l.exampleNote)}</div></div></div>
+          <div class="theory-box"><h4>${ic('bulb', 14)}<span>Как это работает</span></h4><p>${esc(l.theory)}</p><div class="theory-example">${esc(l.example)}<span class="cm">${esc(l.exampleNote)}</span></div></div>
           <div class="task-goal" style="margin-top:14px"><span class="task-goal-label">Твоя задача</span><div class="task-goal-text">${safeHtml(l.desc)}</div></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
             <button type="button" class="btn sm warn" id="hint1Btn">${ic('bulb', 14)}<span>Подсказка</span></button>
@@ -1873,7 +1786,7 @@ function mountSqlLab(rootEl) {
         <article class="card"><div class="card-head"><span class="card-title">${ic('code', 16)}<span>Напиши или собери SQL</span></span>
           <div class="seg-tabs"><button type="button" class="seg-tab ${inputMode === 'code' ? 'active' : ''}" id="modeCodeBtn">Код</button><button type="button" class="seg-tab ${inputMode === 'blocks' ? 'active' : ''}" id="modeBlocksBtn">Из блоков</button></div></div>
           <div id="editorHost"></div></article>
-        <article class="card" id="resPanel"></article><section class="slfx-quest" id="lessonQuest"></section>
+        <article class="card" id="resPanel"></article>
       </div>
     </div>`;
     $('backCourseBtn').onclick = () => go('course');
@@ -1894,7 +1807,7 @@ function mountSqlLab(rootEl) {
     };
     $('modeCodeBtn').onclick = () => { if (inputMode === 'blocks' && pickedBlocks.length) currentSql = pickedBlocks.map(i => activeBlocks[i]).join(' ') + ';'; inputMode = 'code'; renderLesson(); };
     $('modeBlocksBtn').onclick = () => { inputMode = 'blocks'; renderLesson(); };
-    const cex = $('copyExBtn'); if (cex) cex.onclick = () => copyText(l.example); paintEditor(l); paintResult(l);
+    paintEditor(l); paintResult(l);
   }
 
   function paintEditor(l) {
@@ -1918,7 +1831,7 @@ function mountSqlLab(rootEl) {
     }
     host.innerHTML = editorHtml('lessonEd', currentSql, 'SELECT ... FROM ' + l.table + ';', 'Выполнить и проверить');
     fillKeywords('lessonEd', kw => insertIntoTa($('lessonEdTa'), kw));
-    wireEditor('lessonEd', q => runAndCheck(l, q), v => { currentSql = v; paintQuest(l); });
+    wireEditor('lessonEd', q => runAndCheck(l, q), v => { currentSql = v; });
   }
 
   function paintResult(l) {
@@ -1938,54 +1851,7 @@ function mountSqlLab(rootEl) {
     $('resExpBtn').onclick = () => { resultTab = 'expected'; paintResult(l); };
     const nx = $('goNextOkBtn'); if (nx) nx.onclick = () => openLesson(allL[idx + 1].id);
     const gn = $('genNextAiBtn'); if (gn) gn.onclick = async () => { gn.disabled = true; gn.innerHTML = ic('sparkle', 14) + '<span>ИИ создаёт…</span>'; const c = await createAiLesson('auto', l.cls || 'mid', ''); if (!disposed) openLesson(c.id); };
-    paintQuest(l);
   }
-  
-  function paintQuest(l) {
-    const host = $('lessonQuest'); if (!host) return;
-    const ok = Boolean((lastVerdict && lastVerdict.kind === 'ok') || saved.solved.includes(l.id));
-    const bad = Boolean(lastVerdict && (lastVerdict.kind === 'err' || lastVerdict.kind === 'warn'));
-    const normS = s => String(s || '').replace(/\s+/g, '').toUpperCase();
-    const edited = inputMode === 'blocks' ? pickedBlocks.length > 0 : normS(currentSql) !== normS(starterSql(l));
-    const flags = [true, ok || edited, ok];
-    const cur = flags.findIndex(x => !x);
-    const pct = Math.round((flags.filter(Boolean).length / 3) * 100);
-    const steps = [
-      'Изучи теорию и таблицу «' + l.table + '» слева',
-      'Напиши SQL-запрос или собери его из блоков',
-      bad ? 'Есть замечания — поправь запрос и проверь снова' : 'Нажми «Выполнить и проверить»'
-    ];
-    const lastLog = ok ? ['запрос принят — результат совпал с эталоном', 'ok']
-      : bad ? ['найдена ошибка или расхождение — смотри разбор выше', 'bad']
-      : edited ? ['запрос изменён — готов к запуску (Ctrl+Enter)', '']
-      : ['движок SQL готов — жду твой запрос', ''];
-    host.className = 'slfx-quest' + (ok ? ' complete' : '');
-    host.innerHTML =
-      '<div class="slfx-q-head"><span class="slfx-q-title">' + ic(ok ? 'check' : 'sparkle', 15) + '<span>' + (ok ? 'Квест урока выполнен!' : 'Квест урока') + '</span></span>' +
-      '<span class="slfx-q-xp">' + ic(ok ? 'check' : 'award', 13) + '<span>' + (ok ? '+' + l.xp + ' XP получено' : '+' + l.xp + ' XP') + '</span></span></div>' +
-      '<div class="slfx-qbar"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="slfx-steps">' + steps.map((txt, n) => {
-        const d = flags[n], cls = (d ? ' done' : '') + (n === cur ? ' current' : '') + (n === 2 && bad ? ' bad' : '');
-        const tag = d ? 'готово' : (n === 2 && bad) ? 'ещё раз' : (n === cur ? 'сейчас' : '');
-        return '<button type="button" class="slfx-step' + cls + '" data-qstep="' + n + '"><span class="slfx-sdot">' + (d ? ic('check', 12) : (n + 1)) + '</span><span>' + esc(txt) + '</span><span class="slfx-stag">' + tag + '</span></button>';
-      }).join('') + '</div>' +
-      (ok ? '<div class="slfx-win"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><div><strong style="display:block;font-size:13px">Урок #' + l.id + ' освоен</strong><span class="card-sub">Переходи к следующему уроку или сгенерируй новую задачу от ИИ.</span></div></div>' : '') +
-      '<div class="slfx-keys"><span><kbd>Ctrl</kbd>+<kbd>Enter</kbd> запуск</span><span><kbd>Tab</kbd> отступ</span><span><kbd>Клик по полю</kbd> вставка</span></div>' +
-      '<div class="slfx-term">' +
-      '<div class="slfx-tl"><b>sql&gt;</b> таблица подключена: ' + esc(l.table) + ' (' + DB_SEED[l.table].rows.length + ' строк)</div>' +
-      '<div class="slfx-tl"><b>sql&gt;</b> режим: ' + (inputMode === 'blocks' ? 'конструктор блоков' : 'редактор кода DataGrip') + '</div>' +
-      '<div class="slfx-tl last ' + lastLog[1] + '"><b>sql&gt;</b> ' + esc(lastLog[0]) + '</div>' +
-      '<div class="slfx-wave" aria-hidden="true">' + Array.from({ length: 28 }, (_, i) => '<i style="--i:' + i + '"></i>').join('') + '</div></div>';
-    host.querySelectorAll('[data-qstep]').forEach(btn => {
-      btn.onclick = () => {
-        const n = Number(btn.dataset.qstep);
-        if (n === 0) { const tb = rootEl.querySelector('.theory-box'); if (tb) tb.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-        else if (n === 1) { const ta = $('lessonEdTa'); if (ta) { ta.focus(); ta.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
-        else { const rb = $('lessonEdRun') || $('bRun'); if (rb) { rb.scrollIntoView({ behavior: 'smooth', block: 'center' }); rb.classList.add('slfx-attn'); later(() => rb.classList.remove('slfx-attn'), 1600); } }
-      };
-    });
-  }
-
   function fxVerdict() {
     const box = $('verdictBox'); if (!box || REDUCE || !lastVerdict) return;
     box.classList.remove('fx-ok', 'fx-err', 'fx-warn'); void box.offsetWidth; box.classList.add('fx-' + lastVerdict.kind);
@@ -2377,7 +2243,7 @@ function mountSqlLab(rootEl) {
     disposed = true;
     timers.forEach(clearTimeout); timers.clear();
     stopExamTimer(); if (tickerId) clearInterval(tickerId);
-    window.removeEventListener('resize', onResize); document.removeEventListener('keydown', onKey); rootEl.removeEventListener('pointerdown', onRipple, true); rootEl.removeEventListener('pointermove', onFxMove, true); rootEl.removeEventListener('pointerout', onFxOut, true); rootEl.removeEventListener('keyup', onFxKey, true); rootEl.removeEventListener('click', onFxKey, true); rootEl.removeEventListener('focusin', onFxKey, true); rootEl.removeEventListener('input', onFxInput, true); rootEl.removeEventListener('scroll', onFxKey, true);
+    window.removeEventListener('resize', onResize); document.removeEventListener('keydown', onKey); rootEl.removeEventListener('pointerdown', onRipple, true); rootEl.removeEventListener('pointermove', onFxMove); rootEl.removeEventListener('pointerout', onFxOut);
     if (cloudTimer) { clearTimeout(cloudTimer); cloudPush(); }
     if (unsubDoc) { try { unsubDoc(); } catch (_) {} }
     if (unsubAuth) { try { unsubAuth(); } catch (_) {} }
@@ -2387,11 +2253,33 @@ function mountSqlLab(rootEl) {
 }
 
 /* ================= REACT-КОМПОНЕНТ ================= */
+const TOAST_CSS = String.raw`
+@keyframes slxToastIn{from{opacity:0;transform:translateX(70px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes slxToastOut{to{opacity:0;transform:translateX(46px) scale(.95)}}
+@keyframes slxBar{to{transform:scaleX(0)}}
+@keyframes slxPip{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+#slCenterToastHost{position:fixed;top:20px;right:20px;z-index:99999;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+#slCenterToastHost .slx-toast{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;min-width:230px;max-width:min(360px,calc(100vw - 32px));padding:12px 18px 15px 12px;border-radius:16px;font-family:'Montserrat',system-ui,sans-serif;color:#f0f6ff;background:linear-gradient(135deg,rgba(15,25,46,.95),rgba(21,35,64,.95));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 48px rgba(0,0,0,.42),0 0 0 1px rgba(56,189,248,.32);animation:slxToastIn .55s cubic-bezier(.34,1.4,.64,1) both}
+#slCenterToastHost[data-theme="light"] .slx-toast{color:#0c172a;background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(241,247,254,.97));box-shadow:0 18px 40px rgba(12,23,42,.16),0 0 0 1px rgba(2,132,199,.28)}
+#slCenterToastHost .slx-toast.out{animation:slxToastOut .4s cubic-bezier(.5,0,.75,0) forwards}
+#slCenterToastHost .slx-toast-ic{flex-shrink:0;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#10b981;background:rgba(16,185,129,.16);animation:slxPip .6s .15s cubic-bezier(.34,1.56,.64,1) backwards}
+#slCenterToastHost .slx-toast.xp .slx-toast-ic{color:#f59e0b;background:rgba(245,158,11,.18)}
+#slCenterToastHost .slx-toast-ic svg{display:block}
+#slCenterToastHost .slx-toast-body small{display:block;font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;opacity:.6}
+#slCenterToastHost .slx-toast-body b{display:block;font-size:13.5px;font-weight:800;line-height:1.3}
+#slCenterToastHost .slx-toast-bar{position:absolute;left:0;bottom:0;width:100%;height:3px;transform-origin:left;background:linear-gradient(90deg,#10b981,#38bdf8);animation:slxBar 2.1s linear forwards}
+#slCenterToastHost .slx-toast.xp .slx-toast-bar{background:linear-gradient(90deg,#f59e0b,#fb7185)}
+@media(max-width:540px){#slCenterToastHost{top:12px;right:12px;left:12px;align-items:stretch}}
+@media (prefers-reduced-motion:reduce){#slCenterToastHost .slx-toast,#slCenterToastHost .slx-toast-bar{animation-duration:.01ms}}
+`;
 function ensureSqlStyles() {
   if (!document.getElementById('sqllab-fonts')) {
     const link = document.createElement('link'); link.id = 'sqllab-fonts'; link.rel = 'stylesheet';
     link.href = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@500;600;700;800&display=swap';
     document.head.appendChild(link);
+  }
+  if (!document.getElementById('sqllab-toast-css')) {
+    const ts = document.createElement('style'); ts.id = 'sqllab-toast-css'; ts.textContent = TOAST_CSS; document.head.appendChild(ts);
   }
   if (!document.getElementById('sqllab-styles')) {
     const st = document.createElement('style'); st.id = 'sqllab-styles'; st.textContent = scopeCss(SQL_LAB_CSS, '.sqllab-root'); document.head.appendChild(st);
