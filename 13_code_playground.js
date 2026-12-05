@@ -543,6 +543,179 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 @media (prefers-reduced-motion:reduce){.vs-studio .vsx-rain,.vs-studio .vsx-spark{display:none}}
 `;
 
+  // ===== FX LAYER 3: блок теории урока (конспект, синтаксис-редактор, параметры, заметка) =====
+  const VSX_PALETTE = ['#8bc0f0', '#5eead4', '#fbbf24', '#c4a1ff', '#fb7185', '#60a5fa'];
+
+  function vsxRich(text) {
+    const s = String(text || '');
+    const re = /(`[^`]+`|<\/?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^<>]*)?>(?:[–-]<\/?[a-zA-Z][a-zA-Z0-9-]*>)?|\b[a-zA-Z_$][\w$]*\(\))/g;
+    const out = [];
+    let last = 0, m, k = 0;
+    while ((m = re.exec(s))) {
+      if (m.index > last) out.push(s.slice(last, m.index));
+      out.push(React.createElement('code', { key: 'k' + k++, className: 'vsx-ic' }, m[0].replace(/^`|`$/g, '')));
+      last = m.index + m[0].length;
+    }
+    if (last < s.length) out.push(s.slice(last));
+    return out;
+  }
+
+  const TheoryDef = ({ text }) => {
+    const h = React.createElement;
+    const sentences = String(text || '').split(/(?<=[.!?])\s+/).filter(Boolean);
+    const lead = sentences[0] || '';
+    const rest = [];
+    for (let i = 1; i < sentences.length; i += 2) rest.push(sentences.slice(i, i + 2).join(' '));
+    return h('div', { className: 'vsx-def' },
+      lead && h('p', { className: 'vsx-lead' }, vsxRich(lead)),
+      rest.map((p, i) => h('p', { key: i, className: 'vsx-p' }, vsxRich(p)))
+    );
+  };
+
+  const SyntaxCard = ({ lesson, ui, tab, setTab, copied, onCopy, onCopyLine }) => {
+    const h = React.createElement;
+    const lang = lesson.lang || 'html';
+    const code = String(lesson.syntax || '').replace(/\s+$/, '');
+    const rows = code.split('\n');
+    const canRun = lang === 'html' && /<[a-z]/i.test(code);
+    const cur = canRun && tab === 'result' ? 'result' : 'code';
+    const fc = lang === 'css' ? '#38bdf8' : lang === 'js' ? '#eab308' : '#f97316';
+    const file = lang === 'css' ? 'style.css' : lang === 'js' ? 'script.js' : 'index.html';
+    const srcDoc = '<!doctype html><meta charset="utf-8"><body style="margin:14px;font-family:Segoe UI,sans-serif;color:#f3f0ff;background:#171329;line-height:1.5">' + code + '</body>';
+    return h('div', { className: 'vsx-code-card', 'data-vsx': 'syn', style: { '--fc': fc } },
+      h('div', { className: 'vsx-code-top' },
+        h('span', { className: 'vsx-dots' }, h('i', null), h('i', null), h('i', null)),
+        h('span', { className: 'vsx-file' }, file),
+        canRun && h('div', { className: 'vsx-code-tabs' },
+          h('button', { type: 'button', className: 'vsx-tab ' + (cur === 'code' ? 'active' : ''), onClick: () => setTab('code') }, ui('Код', 'Code', 'Код')),
+          h('button', { type: 'button', className: 'vsx-tab ' + (cur === 'result' ? 'active' : ''), onClick: () => setTab('result') }, ui('Результат', 'Result', 'Натижа'))
+        ),
+        h('button', { type: 'button', className: 'vs-btn vs-btn-sm vsx-copy', onClick: onCopy },
+          h(SIcon, { name: copied ? 'check' : 'copy', size: 12 }), copied ? ui('Готово', 'Copied', 'Тайёр') : ui('Копировать', 'Copy', 'Нусха'))
+      ),
+      cur === 'code'
+        ? h('div', { className: 'vsx-code' },
+            rows.map((r, i) => h('div', { key: i, className: 'vsx-row', style: { '--i': i }, title: ui('Клик — скопировать строку', 'Click to copy the line', 'Босинг — қаторни нусхалаш'), onClick: () => onCopyLine(r) },
+              h('span', { className: 'vsx-ln' }, i + 1),
+              h('span', { className: 'vsx-lc', dangerouslySetInnerHTML: { __html: tokenizeCode(r, lang) || '&nbsp;' } })
+            )))
+        : h('div', { className: 'vsx-result' }, h('iframe', { title: 'result', sandbox: '', srcDoc })),
+      h('div', { className: 'vsx-code-foot' },
+        h('span', null, `${rows.length} ${ui('строк', 'lines', 'қатор')}`),
+        h('span', null, 'UTF-8'),
+        h('span', { className: 'vsx-hint' }, cur === 'code' ? ui('клик по строке — копировать', 'click a line to copy', 'қаторни босинг — нусха') : ui('так код выглядит в браузере', 'how it looks in a browser', 'браузерда шундай кўринади'))
+      )
+    );
+  };
+
+  const ParamsList = ({ params, ui }) => {
+    const h = React.createElement;
+    return h('div', { className: 'vsx-params', 'data-vsx': 'par' },
+      h('div', { className: 'vsx-label', style: { '--lc': '#fbbf24', '--lc-bg': 'rgba(251,191,36,.14)' } },
+        h('span', null, h(SIcon, { name: 'target', size: 13 })), ui('Параметры и значения', 'Parameters & values', 'Параметрлар ва қийматлар'),
+        h('em', { className: 'vsx-count' }, params.length)),
+      params.map(([k, desc], i) => h('div', { key: i, className: 'vsx-param', style: { '--pc': VSX_PALETTE[i % VSX_PALETTE.length], '--i': i } },
+        h('span', { className: 'vsx-pn' }, String(i + 1).padStart(2, '0')),
+        h('div', null,
+          h('code', { className: 'vsx-pk' }, k),
+          h('div', { className: 'vsx-pd' }, vsxRich(desc))
+        )
+      ))
+    );
+  };
+
+  const NoteCard = ({ text, ui }) => {
+    const h = React.createElement;
+    return h('div', { className: 'vsx-note', 'data-vsx': 'rem' },
+      h('span', { className: 'vsx-note-ic' }, h(SIcon, { name: 'bulb', size: 17 })),
+      h('div', { className: 'vsx-note-t' }, ui('Важно запомнить', 'Remember this', 'Муҳим қоида')),
+      h('div', { className: 'vsx-note-b' }, vsxRich(text))
+    );
+  };
+
+  const VS_FX3 = `
+/* ---- lesson header ---- */
+.vs-studio .vse-lesson-head{position:relative;overflow:hidden;padding:22px 26px;gap:18px}
+.vs-studio .vse-lesson-head::before{content:"";position:absolute;right:-70px;top:-90px;width:280px;height:280px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--vs-glow),transparent 68%);filter:blur(8px);animation:vsfx-aurora 14s ease-in-out infinite alternate}
+.vs-studio .vse-lesson-head>*{position:relative}
+.vs-studio .vse-emblem{width:66px;height:66px;border-radius:20px;font-size:17px;letter-spacing:.5px;box-shadow:0 14px 32px -8px rgba(132,90,224,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.vs-studio .vse-lesson-title{font-family:'Cascadia Code',Consolas,'Segoe UI',monospace;background:linear-gradient(100deg,var(--vs-text) 25%,var(--vs-accent) 52%,var(--vs-text) 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vsfx-slide .6s .08s cubic-bezier(.16,1,.3,1) backwards,vsfx-flow 9s linear infinite}
+.vs-studio .vse-lesson-en{display:inline-flex;align-items:center;gap:8px;margin-top:7px;font-size:11.5px;font-weight:600}
+.vs-studio .vse-lesson-en::before{content:"EN";padding:2px 6px;border-radius:6px;font:800 9px Consolas,monospace;letter-spacing:.8px;color:var(--vs-accent);background:var(--vs-glow);border:1px solid var(--vs-border-hi)}
+.vs-studio .vse-badge.pos{background:var(--vs-bg-deep);border:1px solid var(--vs-border);color:var(--vs-text-dim)}
+
+/* ---- theory column ---- */
+.vs-studio .vse-theory-col{padding:24px;gap:18px}
+.vs-studio .vse-sec-head{align-items:flex-start;flex-wrap:wrap}
+.vs-studio .vse-sec-left{align-items:flex-start;flex:1;min-width:0}
+.vs-studio .vse-sec-left>div{min-width:0}
+.vs-studio .vse-sec-left b{font-size:15px;letter-spacing:-.2px}
+.vs-studio .vsx-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.vs-studio .vsx-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;border:1px solid var(--vs-border);background:var(--vs-panel);font-size:10.5px;font-weight:700;color:var(--vs-text-dim);transition:transform .2s cubic-bezier(.34,1.56,.64,1),color .2s,border-color .2s,box-shadow .2s}
+.vs-studio .vsx-pill i{width:6px;height:6px;border-radius:50%;background:var(--pc);box-shadow:0 0 8px var(--pc)}
+.vs-studio .vsx-pill:hover{transform:translateY(-2px);color:var(--vs-text);border-color:var(--pc);box-shadow:0 8px 18px -10px var(--pc)}
+.vs-studio .vsx-label{display:flex;align-items:center;gap:9px;font-size:10.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:var(--vs-text-dim)}
+.vs-studio .vsx-label>span{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;color:var(--lc,var(--vs-accent));background:var(--lc-bg,var(--vs-glow))}
+.vs-studio .vsx-label::after{content:"";flex:1;order:2;height:1px;background:linear-gradient(90deg,var(--vs-border-hi),transparent)}
+.vs-studio .vsx-count{order:3;font-style:normal;padding:2px 8px;border-radius:99px;font-size:10px;color:var(--lc);background:var(--lc-bg)}
+
+/* definition */
+.vs-studio .vsx-def{position:relative;overflow:hidden;padding:18px 20px 18px 24px;border:1px solid var(--vs-border);border-radius:16px;background:linear-gradient(150deg,var(--vs-glow),transparent 62%),var(--vs-panel);transition:border-color .25s,box-shadow .3s}
+.vs-studio .vsx-def:hover{border-color:var(--vs-border-hi);box-shadow:0 14px 34px -16px var(--vs-accent)}
+.vs-studio .vsx-def::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--vs-accent),var(--vs-mint))}
+.vs-studio .vsx-lead{margin:0 0 11px;font-size:15px;font-weight:700;line-height:1.55;color:var(--vs-text)}
+.vs-studio .vsx-p{margin:0 0 9px;font-size:13px;line-height:1.82;color:var(--vs-text-dim)}
+.vs-studio .vsx-def>p:last-child{margin-bottom:0}
+.vs-studio .vsx-ic{display:inline-block;font:700 .88em 'Cascadia Code',Consolas,monospace;padding:1px 7px;border-radius:7px;color:var(--vs-accent);background:var(--vs-glow);border:1px solid var(--vs-border);white-space:nowrap;vertical-align:baseline}
+
+/* syntax editor card */
+.vs-studio .vsx-code-card{position:relative;overflow:hidden;border:1px solid var(--vs-border);border-radius:16px;background:var(--vs-bg-deep);box-shadow:0 16px 38px -20px rgba(0,0,0,.7);transition:border-color .25s,box-shadow .3s}
+.vs-studio .vsx-code-card:hover{border-color:var(--vs-border-hi);box-shadow:0 18px 44px -18px var(--vs-accent)}
+.vs-studio .vsx-code-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;z-index:2;background:linear-gradient(90deg,var(--fc),var(--vs-accent),var(--vs-mint),var(--fc));background-size:300% 100%;animation:vsfx-flow 6s linear infinite}
+.vs-studio .vsx-code-top{display:flex;align-items:center;gap:10px;height:44px;padding:0 10px 0 14px;background:var(--vs-card);border-bottom:1px solid var(--vs-border)}
+.vs-studio .vsx-dots{display:flex;gap:6px}
+.vs-studio .vsx-dots i{width:10px;height:10px;border-radius:50%;background:#fb7185}
+.vs-studio .vsx-dots i:nth-child(2){background:#fbbf24}.vs-studio .vsx-dots i:nth-child(3){background:#34d399}
+.vs-studio .vsx-file{display:inline-flex;align-items:center;gap:7px;height:100%;margin-left:6px;padding:0 12px;font:700 11.5px 'Cascadia Code',Consolas,monospace;color:var(--vs-text);border-bottom:2px solid var(--fc)}
+.vs-studio .vsx-file::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--fc);box-shadow:0 0 10px var(--fc)}
+.vs-studio .vsx-code-tabs{display:inline-flex;gap:2px;margin-left:auto;padding:3px;border-radius:10px;background:var(--vs-bg-deep)}
+.vs-studio .vsx-tab{padding:4px 11px;border-radius:7px;font-size:10.5px;font-weight:800;color:var(--vs-text-dim);transition:background .25s,color .25s}
+.vs-studio .vsx-tab.active{background:linear-gradient(135deg,#b578eb,#5f7ce6);color:#fff;box-shadow:0 4px 12px -4px rgba(132,90,224,.7)}
+.vs-studio .vsx-code-tabs+.vsx-copy,.vs-studio .vsx-file+.vsx-copy{margin-left:auto}
+.vs-studio .vsx-code{padding:12px 0;font:12.5px/1.8 'Cascadia Code',Consolas,monospace;overflow-x:auto}
+.vs-studio .vsx-row{display:flex;min-width:max-content;padding-right:16px;cursor:copy;transition:background .15s;animation:vsfx-slide .45s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i,0) * 70ms)}
+.vs-studio .vsx-row:hover{background:var(--vs-glow)}
+.vs-studio .vsx-row:hover .vsx-ln{color:var(--vs-accent)}
+.vs-studio .vsx-ln{flex:0 0 42px;padding-right:14px;text-align:right;color:var(--vs-text-dim);opacity:.55;user-select:none;transition:color .15s,opacity .15s}
+.vs-studio .vsx-row:hover .vsx-ln{opacity:1}
+.vs-studio .vsx-lc{white-space:pre;color:var(--vs-text)}
+.vs-studio .vsx-result iframe{display:block;width:100%;height:170px;border:0;background:#171329;animation:vsfx-iframe .5s cubic-bezier(.16,1,.3,1) backwards}
+.vs-studio .vsx-code-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:7px 14px;border-top:1px solid var(--vs-border);background:var(--vs-card);font-size:10.5px;font-weight:700;color:var(--vs-text-dim)}
+.vs-studio .vsx-hint{margin-left:auto;color:var(--vs-accent)}
+
+/* parameters */
+.vs-studio .vsx-params{display:flex;flex-direction:column;gap:9px}
+.vs-studio .vsx-param{display:grid;grid-template-columns:36px minmax(0,1fr);gap:13px;align-items:start;padding:12px 14px;border:1px solid var(--vs-border);border-radius:14px;background:var(--vs-panel);transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .2s,box-shadow .25s;animation:vsfx-slide .45s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i,0) * 80ms)}
+.vs-studio .vsx-param:hover{transform:translateX(4px);border-color:var(--pc);box-shadow:-3px 0 0 var(--pc),0 12px 26px -14px var(--pc)}
+.vs-studio .vsx-pn{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font:800 11px Consolas,monospace;color:var(--pc);background:rgba(255,255,255,.04);border:1px solid var(--pc)}
+.vs-studio .vsx-pk{display:block;margin-bottom:4px;font:700 12.5px 'Cascadia Code',Consolas,monospace;color:var(--pc);word-break:break-word}
+.vs-studio .vsx-pd{font-size:12.5px;line-height:1.62;color:var(--vs-text-dim)}
+
+/* remember note */
+.vs-studio .vsx-note{position:relative;padding:16px 18px 16px 66px;border-radius:16px;border:1px solid transparent;background:linear-gradient(var(--vs-panel),var(--vs-panel)) padding-box,linear-gradient(120deg,var(--vs-accent),var(--vs-mint),#fbbf24,var(--vs-accent)) border-box;background-size:auto,300% 100%;animation:vsfx-rise .6s cubic-bezier(.16,1,.3,1) backwards,vsfx-flow 9s linear infinite,vsfx-note 3.6s ease-in-out 1s infinite}
+.vs-studio .vsx-note-ic{position:absolute;left:16px;top:16px;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fbbf24;background:rgba(251,191,36,.16);box-shadow:0 0 20px -4px #fbbf24;animation:vsx-bob 4s ease-in-out infinite}
+.vs-studio .vsx-note-t{margin-bottom:5px;font-size:10.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#fbbf24}
+.vs-studio .vsx-note-b{font-size:13px;line-height:1.72;color:var(--vs-text)}
+
+@media(max-width:620px){
+  .vs-studio .vse-lesson-head{padding:16px}
+  .vs-studio .vse-lesson-id,.vs-studio .vse-badges{width:100%}
+  .vs-studio .vse-theory-col{padding:16px}
+  .vs-studio .vsx-note{padding-left:58px}
+  .vs-studio .vsx-hint{margin-left:0}
+}
+`;
+
   function detectTheme() {
     const roots = [document.documentElement, document.body].filter(Boolean);
     if (roots.some(el => el.classList.contains('dark') || el.classList.contains('theme-dark') || el.dataset.theme === 'dark')) return 'dark';
@@ -604,6 +777,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
     const [copied, setCopied] = useState(false);
     const [toast, setToast] = useState('');
     const toastSeq = useRef(0);
+    const [synTab, setSynTab] = useState({ name: '', tab: 'code' });
     const toastTimer = useRef(null);
     const autoRunTimer = useRef(null);
 
@@ -979,7 +1153,7 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
     };
 
     return React.createElement("section", { className: `vs-studio theme-${theme}`, "aria-label": "VS School Encyclopedia" },
-      React.createElement("style", null, VS_STYLES + VS_FX + VS_FX2),
+      React.createElement("style", null, VS_STYLES + VS_FX + VS_FX2 + VS_FX3),
 
       /* HERO HEADER */
       React.createElement("header", { className: "vse-hero" },
@@ -1226,6 +1400,7 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
                 )
               ),
               React.createElement("div", { className: "vse-badges" },
+                (() => { const arr = WEB_DATABASE[activeItem?.category] || []; const ix = arr.findIndex(r => r[0] === activeItem?.name); return ix >= 0 ? React.createElement("span", { className: "vse-badge pos" }, `№ ${ix + 1} / ${arr.length}`) : null; })(),
                 React.createElement("span", { className: `vse-badge ${lesson.difficulty || 'medium'}` },
                   lesson.difficulty === 'easy' ? ui('Легко', 'Easy', 'Осон') : lesson.difficulty === 'hard' ? ui('Сложно', 'Hard', 'Мураккаб') : ui('Средне', 'Medium', 'Ўртача')),
                 React.createElement("span", { className: "vse-badge xp" }, React.createElement(SIcon, { name: "bolt", size: 13 }), `+${lesson.xp} XP`),
@@ -1251,40 +1426,40 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
                     React.createElement("span", { className: "vse-sec-ic" }, React.createElement(SIcon, { name: "book", size: 16 })),
                     React.createElement("div", null,
                       React.createElement("b", null, ui('Полный конспект для тетради', 'Full Notebook Guide', 'Дафтар учун тўлиқ конспект')),
-                      React.createElement("small", null, ui('Определение · Синтаксис · Параметры', 'Definition · Syntax · Parameters', 'Таъриф · Синтаксис · Параметрлар'))
+                      React.createElement("div", { className: "vsx-pills" },
+                        [
+                          ['def', ui('Определение', 'Definition', 'Таъриф'), '#8bc0f0'],
+                          ['syn', ui('Синтаксис', 'Syntax', 'Синтаксис'), '#5eead4'],
+                          Array.isArray(lesson.params) && lesson.params.length > 0 ? ['par', ui('Параметры', 'Parameters', 'Параметрлар'), '#fbbf24'] : null,
+                          lesson.remember ? ['rem', ui('Запомнить', 'Remember', 'Эслаб қолинг'), '#c4a1ff'] : null
+                        ].filter(Boolean).map(([id, lbl, c]) => React.createElement("button", {
+                          key: id, type: "button", className: "vsx-pill", style: { '--pc': c },
+                          onClick: ev => { const col = ev.currentTarget.closest('.vse-theory-col'); const t = col && col.querySelector('[data-vsx="' + id + '"]'); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+                        }, React.createElement("i", null), lbl))
+                      )
                     )
                   ),
                   React.createElement("button", { type: "button", className: "vs-btn vs-btn-sm", onClick: copyNotebook },
                     React.createElement(SIcon, { name: "copy", size: 12 }), ui('Конспект', 'Copy all', 'Нусха'))
                 ),
-                React.createElement("div", { className: "vse-def-box" }, tText(lesson.def)),
-                React.createElement("div", { className: "vse-syntax-card" },
-                  React.createElement("div", { className: "vse-syntax-bar" },
-                    React.createElement("span", null, ui('Примеры синтаксиса', 'Syntax Examples', 'Синтаксис мисоллари')),
-                    React.createElement("button", {
-                      type: "button", className: "vs-btn vs-btn-sm",
-                      onClick: () => {
-                        navigator.clipboard?.writeText(lesson.syntax || '');
-                        setCopied(true); showToast(ui('Синтаксис скопирован', 'Copied', 'Нусха олинди'));
-                        setTimeout(() => setCopied(false), 1500);
-                      }
-                    }, React.createElement(SIcon, { name: copied ? "check" : "copy", size: 12 }), copied ? ui('Готово', 'Copied', 'Тайёр') : ui('Копировать', 'Copy', 'Нусха'))
-                  ),
-                  React.createElement("pre", {
-                    className: "vse-syntax-pre",
-                    dangerouslySetInnerHTML: { __html: tokenizeCode(lesson.syntax, lesson.lang) }
-                  })
+                React.createElement("div", { "data-vsx": "def", style: { display: 'flex', flexDirection: 'column', gap: 10 } },
+                  React.createElement("div", { className: "vsx-label", style: { '--lc': '#8bc0f0', '--lc-bg': 'rgba(139,192,240,.14)' } },
+                    React.createElement("span", null, React.createElement(SIcon, { name: "book", size: 13 })), ui('Определение', 'Definition', 'Таъриф')),
+                  React.createElement(TheoryDef, { text: tText(lesson.def) })
                 ),
-                Array.isArray(lesson.params) && lesson.params.length > 0 && React.createElement("div", { className: "vse-params" },
-                  lesson.params.map(([k, desc], idx) => React.createElement("div", { key: idx, className: "vse-param-row" },
-                    React.createElement("code", null, k),
-                    React.createElement("span", null, desc)
-                  ))
-                ),
-                lesson.remember && React.createElement("div", { className: "vse-remember" },
-                  React.createElement("strong", null, ui('Важно запомнить: ', 'Remember: ', 'Муҳим қоида: ')),
-                  tText(lesson.remember)
-                )
+                React.createElement(SyntaxCard, {
+                  lesson, ui, copied,
+                  tab: synTab.name === lesson.name ? synTab.tab : 'code',
+                  setTab: t => setSynTab({ name: lesson.name, tab: t }),
+                  onCopy: () => {
+                    navigator.clipboard?.writeText(lesson.syntax || '');
+                    setCopied(true); showToast(ui('Синтаксис скопирован', 'Copied', 'Нусха олинди'));
+                    setTimeout(() => setCopied(false), 1500);
+                  },
+                  onCopyLine: line => { navigator.clipboard?.writeText(line); showToast(ui('Строка скопирована', 'Line copied', 'Қатор нусхаланди')); }
+                }),
+                Array.isArray(lesson.params) && lesson.params.length > 0 && React.createElement(ParamsList, { params: lesson.params, ui }),
+                lesson.remember && React.createElement(NoteCard, { text: tText(lesson.remember), ui })
               ),
 
               /* RIGHT: LIVE CODE PRACTICE + PREVIEW + CONSOLE */
