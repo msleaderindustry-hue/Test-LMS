@@ -466,6 +466,44 @@ button.schema-col-row{display:flex;align-items:center;justify-content:space-betw
 @media (max-width:640px){.lms-shell{padding:14px;border-radius:20px;gap:12px}.main-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.lab-mini-sub{display:none}.kpi-grid{gap:10px}.kpi-card{padding:13px 14px;gap:11px;border-radius:16px}.kpi-ic{width:38px;height:38px;border-radius:11px}.kpi-val{font-size:19px}.hero-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.sql-hero .hero-actions .btn.primary{grid-column:1/-1}.lesson-btn{grid-template-columns:30px minmax(0,1fr) 74px;gap:10px;padding:10px 11px}.lesson-btn .badge{width:74px;font-size:10px}.ws-top{padding:10px 12px}.card,.mod-card,.schema-card,.cheat-card{padding:15px;border-radius:17px}.rank-steps{min-width:100%}.ai-form-grid{grid-template-columns:1fr}.lesson-grid{padding-left:16px}.lesson-grid::before{left:6px}.lesson-btn::before{left:-10px;width:10px}}
 @media (max-width:440px){.main-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.page.view-in>*,.sql-hero-title span,.silk-a,.silk-b,.halo-g,.graph-ticker-txt,.btn.glow,.rank-line-fill,.card.top-bar::before,.mod-card::before,.er-svg-card::before,.er-flow-path,.er-flow-path-alt,.pipe-line.active::after{animation:none!important}.sql-table tbody tr{animation:none}}
+/* ================= FX LAYER v2: редактор, герой, карточки ================= */
+@keyframes slxFall{from{transform:translateY(-110%)}to{transform:translateY(460px)}}
+@keyframes slxBob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(calc(var(--r,0deg) * -1))}}
+@keyframes slxSpark{0%{opacity:0;transform:translate(0,0)}15%{opacity:.95}100%{opacity:0;transform:translate(var(--x,10px),-230px)}}
+@keyframes slxFlow{to{background-position:300% 0}}
+@keyframes slxGrowX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes slxRed{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}50%{box-shadow:0 0 0 9px rgba(239,68,68,0)}}
+@keyframes slxCaret{0%,100%{opacity:1}50%{opacity:.35}}
+
+.sql-hero .fx-rain{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.22),#000 58%);mask-image:linear-gradient(90deg,rgba(0,0,0,.22),#000 58%)}
+.sql-hero .fx-rain span{position:absolute;top:0;writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;font:700 11px 'JetBrains Mono',monospace;letter-spacing:3px;background:linear-gradient(180deg,transparent,var(--accent-2) 68%,var(--green-bright));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:var(--o,.5);transform:translateY(-110%);animation:slxFall var(--t,9s) linear var(--d,0s) infinite}
+.sql-hero .fx-chip{position:absolute;z-index:3;pointer-events:none;padding:5px 11px;border-radius:10px;font:800 11px 'JetBrains Mono',monospace;color:var(--accent-2);background:var(--surface);border:1px solid var(--border-2);box-shadow:0 8px 20px rgba(0,0,0,.22),0 0 16px -4px var(--accent);animation:slxBob 6s ease-in-out var(--d,0s) infinite}
+.sql-hero .fx-spark{position:absolute;bottom:-6px;z-index:3;width:4px;height:4px;border-radius:50%;pointer-events:none;background:var(--green-bright);box-shadow:0 0 10px var(--green-bright);opacity:0;animation:slxSpark var(--t,5s) ease-in var(--d,0s) infinite}
+.sql-hero-title span{background-size:300% auto}
+
+/* editor: живая строка, статус-бар, свечение при наборе */
+.code-frame{position:relative;transition:border-color .18s,box-shadow .35s var(--ease)}
+.code-frame.typing{box-shadow:0 0 0 1px var(--accent-ring),0 0 38px rgba(14,165,233,.34)}
+.code-band{position:absolute;left:0;right:0;top:14px;height:22px;z-index:0;pointer-events:none;background:linear-gradient(90deg,var(--accent-soft),transparent 88%);border-top:1px solid var(--border-2);border-bottom:1px solid var(--border-2);opacity:0;transition:opacity .25s,top .08s ease-out}
+.code-frame:focus-within .code-band{opacity:1}
+.code-mirror{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;margin:0;border:0;overflow:hidden}
+.code-gutter b.cur{color:var(--accent-2);font-weight:800;text-shadow:0 0 10px var(--accent)}
+:root[data-theme="light"] .code-gutter b.cur{color:#0369a1;text-shadow:none}
+.code-status{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:5px 14px;font:700 10.5px 'JetBrains Mono',monospace;letter-spacing:.2px;color:#fff;background:linear-gradient(90deg,#0369a1,#2563eb 50%,#4f46e5,#0369a1);background-size:300% 100%;animation:slxFlow 16s linear infinite}
+.code-status .st-push{margin-left:auto;opacity:.85}
+.code-status .st-pos::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:slxCaret 1.4s ease-in-out infinite}
+
+/* карточки: подсветка под курсором и наклон */
+.lesson-btn:hover,.kpi-card:hover,.cheat-card:hover,.schema-card:hover,.hist-item:hover,.ai-lesson-card-row:hover,.exam-mode-card:not(.selected):hover{background-image:radial-gradient(210px circle at var(--mx,50%) var(--my,50%),var(--accent-soft),transparent 72%)}
+.kpi-card:hover,.cheat-card:hover,.exam-mode-card:hover{transform:perspective(720px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px)}
+.mod-bar i{transform-origin:left;animation:slxGrowX .9s var(--ease) backwards}
+.stat-pill{transition:transform .2s var(--ease),box-shadow .2s}
+.stat-pill:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px var(--accent)}
+.exam-timer.low{animation:slxRed 1s ease-in-out infinite}
+.filter-pill.active{background-size:200% 100%}
+
+@media(max-width:920px){.sql-hero .fx-chip{display:none}}
+@media (prefers-reduced-motion:reduce){.sql-hero .fx-rain,.sql-hero .fx-chip,.sql-hero .fx-spark{display:none}.code-status,.code-status .st-pos::before,.exam-timer.low,.mod-bar i{animation:none}}
 `;
 
 /* ================= ДАННЫЕ КУРСА ================= */
@@ -1192,6 +1230,15 @@ function tableDiffHtml(actual, expected) {
   return legend + '<table class="sql-table"><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table>';
 }
 const stmtType = sql => ((String(sql || '').trim().match(/^[A-Za-z]+/) || [''])[0]).toUpperCase();
+const HERO_RAIN = ['SELECT * FROM', 'WHERE score > 80', 'JOIN orders ON', 'GROUP BY city', 'ORDER BY id DESC', 'COUNT(*) AS n', 'LIMIT 10;', 'INSERT INTO', 'UPDATE SET', 'DELETE FROM', 'HAVING SUM()', 'DISTINCT city', 'LEFT JOIN', 'AVG(price)', 'CASE WHEN', 'BETWEEN 1 AND 9', 'IS NOT NULL', 'students.id'];
+const HERO_CHIPS = [['SELECT', '53%', '3%', '0s', '-4deg'], ['JOIN', '89%', '4%', '1.1s', '4deg'], ['WHERE', '94%', '52%', '2.2s', '-3deg'], ['GROUP BY', '58%', '90%', '.7s', '3deg'], ['COUNT(*)', '88%', '91%', '1.8s', '-4deg']];
+function heroFxHtml() {
+  const rain = HERO_RAIN.map((t, i) => '<span style="left:' + (2 + i * (96 / HERO_RAIN.length)).toFixed(1) + '%;--d:' + ((i * 1.37) % 7).toFixed(2) + 's;--t:' + (8 + (i * 0.9) % 6).toFixed(1) + 's;--o:' + (0.35 + (i % 4) * 0.15).toFixed(2) + '">' + esc(t) + '</span>').join('');
+  const chips = HERO_CHIPS.map(c => '<span class="fx-chip" style="left:' + c[1] + ';top:' + c[2] + ';--d:' + c[3] + ';--r:' + c[4] + '">' + esc(c[0]) + '</span>').join('');
+  let sparks = '';
+  for (let i = 0; i < 10; i++) sparks += '<i class="fx-spark" style="left:' + (50 + i * 5) + '%;--d:' + ((i * 0.83) % 5).toFixed(2) + 's;--t:' + (4 + (i % 4) * 0.9).toFixed(1) + 's;--x:' + ((i % 2 ? 1 : -1) * (8 + (i % 5) * 6)) + 'px"></i>';
+  return '<div class="fx-rain" aria-hidden="true">' + rain + '</div>' + chips + sparks;
+}
 function todayStr(d) { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 
 async function askAI(prompt, ms) {
@@ -1354,21 +1401,16 @@ function mountSqlLab(rootEl) {
   function scrollTop() { try { rootEl.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' }); } catch (_) {} }
   function toast(txt) {
     let host = document.getElementById('slCenterToastHost');
-    if (!host) {
-      host = document.createElement('div');
-      host.id = 'slCenterToastHost';
-      host.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;pointer-events:none;padding:16px;';
-      document.body.appendChild(host);
-    }
+    if (!host) { host = document.createElement('div'); host.id = 'slCenterToastHost'; document.body.appendChild(host); }
+    host.setAttribute('data-theme', rootEl.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
     host.innerHTML = '';
     const el = document.createElement('div');
-    el.setAttribute('role', 'status');
-    el.style.cssText = 'display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:18px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font:800 15px/1.35 Montserrat,system-ui,sans-serif;box-shadow:0 20px 50px rgba(16,185,129,.45),0 0 0 1px rgba(255,255,255,.22);text-align:center;max-width:90vw;opacity:0;transform:scale(.86) translateY(8px);transition:opacity .26s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1);';
-    el.innerHTML = ic('check', 18) + '<span>' + esc(txt) + '</span>';
+    const xp = /XP/.test(String(txt));
+    el.className = 'slx-toast' + (xp ? ' xp' : ''); el.setAttribute('role', 'status');
+    el.innerHTML = '<span class="slx-toast-ic">' + ic(xp ? 'sparkle' : 'check', 18) + '</span><div class="slx-toast-body"><small>' + (xp ? 'Награда' : 'Готово') + '</small><b>' + esc(txt) + '</b></div><i class="slx-toast-bar"></i>';
     host.appendChild(el);
-    requestAnimationFrame(() => { el.style.opacity = '1'; el.style.transform = 'scale(1) translateY(0)'; });
-    later(() => { el.style.opacity = '0'; el.style.transform = 'scale(.94) translateY(-10px)'; }, 1850);
-    later(() => { if (el.parentNode === host) el.remove(); }, 2250);
+    later(() => el.classList.add('out'), 2100);
+    later(() => { if (el.parentNode === host) el.remove(); }, 2550);
   }
   function celebrate() {
     try { if (typeof window.confetti === 'function') { window.confetti({ particleCount: 60, spread: 75, origin: { y: 0.35 }, colors: ['#0ea5e9', '#34d399', '#38bdf8', '#fbbf24'] }); return; } } catch (_) {}
@@ -1438,6 +1480,7 @@ function mountSqlLab(rootEl) {
     else renderSandbox();
     if (animate && !REDUCE) { void appEl.offsetWidth; appEl.classList.add('view-in'); later(() => appEl.classList.remove('view-in'), 900); }
     startTicker();
+    fxCount(animate);
   }
   const onResize = () => { prevInd = null; const old = navEl.querySelector('.nav-ind'); if (old) old.remove(); placeInd(); };
   window.addEventListener('resize', onResize);
@@ -1452,25 +1495,95 @@ function mountSqlLab(rootEl) {
   };
   rootEl.addEventListener('pointerdown', onRipple, true);
 
+  /* подсветка под курсором и 3D-наклон карточек */
+  const FX_HOVER = '.lesson-btn,.kpi-card,.cheat-card,.schema-card,.exam-mode-card,.hist-item,.ai-lesson-card-row';
+  const onFxMove = e => {
+    const c = e.target && e.target.closest ? e.target.closest(FX_HOVER) : null;
+    if (!c || !rootEl.contains(c)) return;
+    const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px');
+    if (!REDUCE && c.matches('.kpi-card,.cheat-card,.exam-mode-card')) {
+      c.style.setProperty('--rx', ((y / r.height - 0.5) * -7).toFixed(2) + 'deg');
+      c.style.setProperty('--ry', ((x / r.width - 0.5) * 7).toFixed(2) + 'deg');
+    }
+  };
+  const onFxOut = e => {
+    const c = e.target && e.target.closest ? e.target.closest('.kpi-card,.cheat-card,.exam-mode-card') : null;
+    if (c && !c.contains(e.relatedTarget)) { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }
+  };
+  rootEl.addEventListener('pointermove', onFxMove);
+  rootEl.addEventListener('pointerout', onFxOut);
+  let fxCounted = false;
+  function fxCount(animate) {
+    if (REDUCE || (fxCounted && !animate)) return;
+    fxCounted = true;
+    rootEl.querySelectorAll('.kpi-val').forEach(el => {
+      const m = /^(\d+)(.*)$/.exec(el.textContent.trim()); if (!m) return;
+      const to = Number(m[1]), tail = m[2]; if (!to) return;
+      const t0 = performance.now();
+      const tick = now => {
+        if (disposed || !el.isConnected) return;
+        const p = Math.min(1, (now - t0) / 900);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + tail;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
   /* ---------- общие редакторы ---------- */
   function bindEditor(taId, hlId, gutId, pipeId) {
     const ta = $(taId), hl = $(hlId), gut = $(gutId); if (!ta || !hl || !gut) return;
+    const frame = ta.closest('.code-frame'), layer = ta.parentElement;
+    let band = null, mirror = null, status = null;
+    if (frame && layer) {
+      band = document.createElement('div'); band.className = 'code-band'; layer.insertBefore(band, layer.firstChild);
+      mirror = document.createElement('div'); mirror.className = 'code-mirror'; mirror.setAttribute('aria-hidden', 'true'); layer.appendChild(mirror);
+      status = document.createElement('div'); status.className = 'code-status';
+      status.innerHTML = '<span class="st-pos">Ln 1, Col 1</span><span>SQL</span><span>UTF-8</span><span class="st-push st-len"></span>';
+      frame.appendChild(status);
+    }
+    /* позиция курсора: подсветка строки, номер в гутере, статус-бар */
+    const caret = () => {
+      const pos = ta.selectionStart == null ? 0 : ta.selectionStart;
+      const before = ta.value.slice(0, pos);
+      const ln = before.split('\n').length, col = pos - before.lastIndexOf('\n');
+      const total = Math.max(4, ta.value.split('\n').length), focused = document.activeElement === ta;
+      gut.innerHTML = Array.from({ length: total }, (_, i) => (focused && i + 1 === ln) ? '<b class="cur">' + (i + 1) + '</b>' : String(i + 1)).join('<br>');
+      if (status) {
+        status.querySelector('.st-pos').textContent = 'Ln ' + ln + ', Col ' + col;
+        status.querySelector('.st-len').textContent = ta.value.length + ' симв.';
+      }
+      if (band && mirror) {
+        const cs = getComputedStyle(ta), lh = parseFloat(cs.lineHeight) || 22;
+        const pt = parseFloat(cs.paddingTop) || 0, pb = parseFloat(cs.paddingBottom) || 0;
+        ['fontFamily', 'fontSize', 'lineHeight', 'letterSpacing', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'whiteSpace', 'overflowWrap', 'wordBreak', 'tabSize', 'boxSizing'].forEach(k => { mirror.style[k] = cs[k]; });
+        mirror.style.width = ta.clientWidth + 'px';
+        mirror.textContent = before + '\u200b';
+        const visual = Math.max(1, Math.round((mirror.scrollHeight - pt - pb) / lh));
+        band.style.height = lh + 'px';
+        band.style.top = (pt + (visual - 1) * lh - ta.scrollTop) + 'px';
+      }
+    };
     const sync = () => {
       hl.innerHTML = highlightSQL(ta.value);
-      const lines = Math.max(4, ta.value.split('\n').length);
-      gut.innerHTML = Array.from({ length: lines }, (_, i) => i + 1).join('<br>');
+      caret();
       hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft;
       if (pipeId) { const ph = $(pipeId); if (ph) ph.innerHTML = renderPipelineHtml(ta.value); }
     };
-    ta.addEventListener('input', sync);
-    ta.addEventListener('scroll', () => { hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; });
+    ta.addEventListener('input', () => {
+      sync();
+      if (frame && !REDUCE) { frame.classList.add('typing'); clearTimeout(frame._slT); frame._slT = later(() => frame.classList.remove('typing'), 380); }
+    });
+    ta.addEventListener('scroll', () => { hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; caret(); });
+    ['keyup', 'click', 'focus', 'blur', 'select'].forEach(ev => ta.addEventListener(ev, caret));
     ta.addEventListener('keydown', e => {
       if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
         e.preventDefault(); const s = ta.selectionStart, en = ta.selectionEnd;
         ta.value = ta.value.slice(0, s) + '  ' + ta.value.slice(en); ta.selectionStart = ta.selectionEnd = s + 2; ta.dispatchEvent(new Event('input'));
       }
     });
-    if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(() => { hl.scrollTop = ta.scrollTop; }); ro.observe(ta); cleanups.push(() => ro.disconnect()); }
+    if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(() => { hl.scrollTop = ta.scrollTop; caret(); }); ro.observe(ta); cleanups.push(() => ro.disconnect()); }
     sync();
   }
   const cleanups = [];
@@ -1532,7 +1645,7 @@ function mountSqlLab(rootEl) {
     const counts = { all: allL.length, easy: allL.filter(l => l.cls === 'easy').length, mid: allL.filter(l => l.cls === 'mid').length, hard: allL.filter(l => l.cls === 'hard').length, todo: allL.filter(l => !saved.solved.includes(l.id)).length };
     const lineW = Math.min(76, Math.round((cs / CORE_COUNT) * 76));
     appEl.innerHTML = `
-    <section class="sql-hero">${artOf('waves')}
+    <section class="sql-hero">${artOf('waves')}${heroFxHtml()}
       <div class="sql-hero-left">
         <div class="sql-hero-kicker"><i></i><span>SQL LAB · ИНТЕРАКТИВНЫЙ КУРС С ИИ</span></div>
         <h2 class="sql-hero-title">Управляй данными<span>на языке SQL.</span></h2>
@@ -2130,7 +2243,7 @@ function mountSqlLab(rootEl) {
     disposed = true;
     timers.forEach(clearTimeout); timers.clear();
     stopExamTimer(); if (tickerId) clearInterval(tickerId);
-    window.removeEventListener('resize', onResize); document.removeEventListener('keydown', onKey); rootEl.removeEventListener('pointerdown', onRipple, true);
+    window.removeEventListener('resize', onResize); document.removeEventListener('keydown', onKey); rootEl.removeEventListener('pointerdown', onRipple, true); rootEl.removeEventListener('pointermove', onFxMove); rootEl.removeEventListener('pointerout', onFxOut);
     if (cloudTimer) { clearTimeout(cloudTimer); cloudPush(); }
     if (unsubDoc) { try { unsubDoc(); } catch (_) {} }
     if (unsubAuth) { try { unsubAuth(); } catch (_) {} }
@@ -2140,11 +2253,33 @@ function mountSqlLab(rootEl) {
 }
 
 /* ================= REACT-КОМПОНЕНТ ================= */
+const TOAST_CSS = String.raw`
+@keyframes slxToastIn{from{opacity:0;transform:translateX(70px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes slxToastOut{to{opacity:0;transform:translateX(46px) scale(.95)}}
+@keyframes slxBar{to{transform:scaleX(0)}}
+@keyframes slxPip{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+#slCenterToastHost{position:fixed;top:20px;right:20px;z-index:99999;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+#slCenterToastHost .slx-toast{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;min-width:230px;max-width:min(360px,calc(100vw - 32px));padding:12px 18px 15px 12px;border-radius:16px;font-family:'Montserrat',system-ui,sans-serif;color:#f0f6ff;background:linear-gradient(135deg,rgba(15,25,46,.95),rgba(21,35,64,.95));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 48px rgba(0,0,0,.42),0 0 0 1px rgba(56,189,248,.32);animation:slxToastIn .55s cubic-bezier(.34,1.4,.64,1) both}
+#slCenterToastHost[data-theme="light"] .slx-toast{color:#0c172a;background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(241,247,254,.97));box-shadow:0 18px 40px rgba(12,23,42,.16),0 0 0 1px rgba(2,132,199,.28)}
+#slCenterToastHost .slx-toast.out{animation:slxToastOut .4s cubic-bezier(.5,0,.75,0) forwards}
+#slCenterToastHost .slx-toast-ic{flex-shrink:0;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#10b981;background:rgba(16,185,129,.16);animation:slxPip .6s .15s cubic-bezier(.34,1.56,.64,1) backwards}
+#slCenterToastHost .slx-toast.xp .slx-toast-ic{color:#f59e0b;background:rgba(245,158,11,.18)}
+#slCenterToastHost .slx-toast-ic svg{display:block}
+#slCenterToastHost .slx-toast-body small{display:block;font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;opacity:.6}
+#slCenterToastHost .slx-toast-body b{display:block;font-size:13.5px;font-weight:800;line-height:1.3}
+#slCenterToastHost .slx-toast-bar{position:absolute;left:0;bottom:0;width:100%;height:3px;transform-origin:left;background:linear-gradient(90deg,#10b981,#38bdf8);animation:slxBar 2.1s linear forwards}
+#slCenterToastHost .slx-toast.xp .slx-toast-bar{background:linear-gradient(90deg,#f59e0b,#fb7185)}
+@media(max-width:540px){#slCenterToastHost{top:12px;right:12px;left:12px;align-items:stretch}}
+@media (prefers-reduced-motion:reduce){#slCenterToastHost .slx-toast,#slCenterToastHost .slx-toast-bar{animation-duration:.01ms}}
+`;
 function ensureSqlStyles() {
   if (!document.getElementById('sqllab-fonts')) {
     const link = document.createElement('link'); link.id = 'sqllab-fonts'; link.rel = 'stylesheet';
     link.href = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@500;600;700;800&display=swap';
     document.head.appendChild(link);
+  }
+  if (!document.getElementById('sqllab-toast-css')) {
+    const ts = document.createElement('style'); ts.id = 'sqllab-toast-css'; ts.textContent = TOAST_CSS; document.head.appendChild(ts);
   }
   if (!document.getElementById('sqllab-styles')) {
     const st = document.createElement('style'); st.id = 'sqllab-styles'; st.textContent = scopeCss(SQL_LAB_CSS, '.sqllab-root'); document.head.appendChild(st);
