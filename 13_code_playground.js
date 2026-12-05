@@ -139,6 +139,306 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 
   const VS_STYLES = "\n.vs-studio{box-sizing:border-box;--vs-bg:#110e1f;--vs-bg-deep:#171329;--vs-panel:#1e1934;--vs-card:#272144;--vs-border:rgba(167,139,250,.18);--vs-border-hi:rgba(184,140,255,.45);--vs-text:#f4f1ff;--vs-text-dim:#b4a7d6;--vs-text-dim2:#7e71a6;--vs-accent:#b88cff;--vs-accent2:#6c86f5;--vs-mint:#2dd4bf;--vs-amber:#fbbf24;--vs-rose:#fb7185;--vs-glow:rgba(168,122,255,.15);width:100%;max-width:none;min-width:0;margin:0 auto;color:var(--vs-text);font-family:Montserrat,'Segoe UI',sans-serif;position:relative;isolation:isolate;background:var(--vs-bg);border:1px solid var(--vs-border);border-radius:28px;box-shadow:0 26px 72px rgba(5,4,16,.44);overflow:visible;animation:vs-enter .48s cubic-bezier(.16,1,.3,1) both;color-scheme:dark}\n.vs-studio.theme-light{--vs-bg:#f6f3ff;--vs-bg-deep:#eee8fc;--vs-panel:#ffffff;--vs-card:#f7f3ff;--vs-border:rgba(117,79,209,.16);--vs-border-hi:rgba(117,79,209,.44);--vs-text:#201836;--vs-text-dim:#605482;--vs-text-dim2:#8b7fae;--vs-accent:#754fd1;--vs-accent2:#4f6de0;--vs-mint:#0d9488;--vs-amber:#d97706;--vs-rose:#e11d48;--vs-glow:rgba(117,79,209,.10);box-shadow:0 18px 56px rgba(68,42,126,.10);color-scheme:light}\n.vs-studio *,.vs-studio *::before,.vs-studio *::after{box-sizing:border-box}\n.vs-studio button,.vs-studio input,.vs-studio textarea{font-family:inherit}\n.vs-studio button{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;height:auto;min-height:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;letter-spacing:normal;text-transform:none;background:transparent;color:inherit;cursor:pointer;line-height:1.35;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .18s cubic-bezier(.22,1,.36,1),box-shadow .22s ease}\n.vs-studio button:disabled{opacity:.4;cursor:not-allowed;transform:none!important}\n.vs-studio button:active:not(:disabled){transform:scale(.97)}\n.vs-studio h1,.vs-studio h2,.vs-studio h3,.vs-studio h4,.vs-studio p{margin:0}\n\n/* Custom sleek scrollbars everywhere */\n.vs-studio ::-webkit-scrollbar{width:7px;height:7px}\n.vs-studio ::-webkit-scrollbar-track{background:transparent}\n.vs-studio ::-webkit-scrollbar-thumb{background:var(--vs-border-hi);border-radius:99px}\n.vs-studio ::-webkit-scrollbar-thumb:hover{background:var(--vs-accent)}\n\n/* ===== HERO HEADER WITH SUBTLE GRID + 3D ANIMATED SCENE ===== */\n.vs-studio .vse-hero{position:relative;border-radius:28px 28px 0 0;overflow:hidden;background:radial-gradient(ellipse at 86% 20%,rgba(176,120,255,.26),transparent 54%),radial-gradient(ellipse at 8% 100%,rgba(99,102,241,.2),transparent 54%),var(--vs-panel)}\n.vs-studio .vse-hero::before{content:\"\";position:absolute;inset:0;background-image:linear-gradient(var(--vs-border) 1px,transparent 1px),linear-gradient(90deg,var(--vs-border) 1px,transparent 1px);background-size:44px 44px;opacity:.22;mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 75%);pointer-events:none}\n.vs-studio.theme-light .vse-hero{background:radial-gradient(ellipse at 88% 26%,rgba(167,139,250,.28),transparent 55%),radial-gradient(ellipse at 8% 100%,rgba(129,140,248,.18),transparent 55%),linear-gradient(125deg,#ffffff,#f3eeff)}\n.vs-studio .vse-brand{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:16px 28px;border-bottom:1px solid var(--vs-border);flex-wrap:wrap;backdrop-filter:blur(8px)}\n.vs-studio .vse-brand-logo{position:relative;overflow:hidden;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#c986ec,#7b5ce6 55%,#5b7de8);color:#fff;box-shadow:0 8px 22px rgba(132,90,224,.38)}\n.vs-studio .vse-brand-logo::after{content:\"\";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.32) 50%,transparent 75%);transform:translateX(-120%);animation:vse-shine 4.8s ease-in-out infinite}\n.vs-studio .vse-brand-name{font-size:14.5px;font-weight:800;letter-spacing:1.6px}\n.vs-studio .vse-brand-name b{color:var(--vs-accent)}\n.vs-studio .vse-brand-sep{width:1px;height:18px;background:var(--vs-border)}\n.vs-studio .vse-brand-cap{font-size:12px;color:var(--vs-text-dim);font-weight:600}\n.vs-studio .vse-brand-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n.vs-studio .vse-mode-switch{display:inline-flex;gap:3px;padding:4px;border:1px solid var(--vs-border);border-radius:13px;background:var(--vs-bg-deep)}\n.vs-studio .vse-mode-btn{height:34px;padding:0 14px;border-radius:9px;font-size:12px;font-weight:700;color:var(--vs-text-dim)}\n.vs-studio .vse-mode-btn:hover:not(:disabled){color:var(--vs-text);background:var(--vs-card)}\n.vs-studio .vse-mode-btn.active{color:#fff;background:linear-gradient(125deg,#a974e8,#656be4);box-shadow:0 4px 14px rgba(130,92,226,.38)}\n.vs-studio .vse-lang-btn{height:42px;padding:0 13px;border:1px solid var(--vs-border);border-radius:12px;background:var(--vs-bg-deep);color:var(--vs-text);font-size:11.5px;font-weight:800;letter-spacing:.6px}\n.vs-studio .vse-lang-btn:hover{border-color:var(--vs-accent);color:var(--vs-accent);transform:translateY(-1px)}\n\n/* Hero Split + 3D Scene */\n.vs-studio .vse-hero-body{position:relative;z-index:2;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:28px;padding:28px 34px 32px}\n.vs-studio .vse-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border-radius:99px;border:1px solid var(--vs-border);background:var(--vs-glow);font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--vs-accent)}\n.vs-studio .vse-eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--vs-mint);box-shadow:0 0 12px var(--vs-mint);animation:vs-pulse 2.4s infinite}\n.vs-studio .vse-hero h2{font-size:clamp(30px,3.3vw,46px);font-weight:800;line-height:1.1;letter-spacing:-1.4px;margin:14px 0 12px}\n.vs-studio .vse-hero h2 em{font-style:normal;background:linear-gradient(100deg,#d8a8ff,#818cf8 55%,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}\n.vs-studio.theme-light .vse-hero h2 em{background:linear-gradient(100deg,#7c3aed,#4f46e5 60%,#0d9488);-webkit-background-clip:text;background-clip:text;color:transparent}\n.vs-studio .vse-hero p{font-size:13.5px;line-height:1.72;color:var(--vs-text-dim);max-width:480px}\n\n.vs-studio .vse-scene{position:relative;width:100%;max-width:470px;height:252px;justify-self:end;isolation:isolate;pointer-events:none;user-select:none;animation:vse-sway 14s ease-in-out infinite}\n.vs-studio .vse-halo{position:absolute;inset:-8px;background:radial-gradient(ellipse at 65% 40%,rgba(184,140,255,.34),transparent 62%),radial-gradient(ellipse at 20% 80%,rgba(45,212,191,.22),transparent 55%);filter:blur(14px);animation:vse-halo 9s ease-in-out infinite}\n.vs-studio .vse-orbit{position:absolute;width:234px;height:234px;left:24%;top:6px;border:1px dashed var(--vs-border-hi);border-radius:50%;animation:vse-spin 28s linear infinite}\n.vs-studio .vse-orbit::before,.vs-studio .vse-orbit::after{content:\"\";position:absolute;border-radius:50%}\n.vs-studio .vse-orbit::before{top:-4px;left:50%;width:9px;height:9px;margin-left:-4.5px;background:var(--vs-accent);box-shadow:0 0 16px var(--vs-accent)}\n.vs-studio .vse-orbit::after{bottom:-3.5px;left:50%;width:7px;height:7px;margin-left:-3.5px;background:var(--vs-mint);box-shadow:0 0 14px var(--vs-mint)}\n.vs-studio .vse-browser-win{position:absolute;top:28px;left:16%;width:68%;border:1px solid var(--vs-border-hi);border-radius:17px;overflow:hidden;background:var(--vs-panel);box-shadow:0 20px 42px rgba(0,0,0,.3);transform:rotate(-4deg);animation:vse-float-a 7s ease-in-out infinite}\n.vs-studio .vse-win-bar{display:flex;align-items:center;gap:6px;padding:10px 13px;border-bottom:1px solid var(--vs-border);background:var(--vs-card);font-size:9px;font-weight:800;letter-spacing:1px;color:var(--vs-text-dim)}\n.vs-studio .vse-win-bar i{width:7px;height:7px;border-radius:50%}\n.vs-studio .vse-win-bar i:nth-child(1){background:#fb7185}.vs-studio .vse-win-bar i:nth-child(2){background:#fbbf24}.vs-studio .vse-win-bar i:nth-child(3){background:#2dd4bf}\n.vs-studio .vse-win-bar span{margin-left:auto;color:var(--vs-mint)}\n.vs-studio .vse-win-body{padding:15px;display:flex;flex-direction:column;gap:9px}\n.vs-studio .vse-demo-h{height:12px;width:62%;border-radius:6px;background:linear-gradient(90deg,#c084fc,#6366f1);animation:vse-pulse-bar 4s ease-in-out infinite}\n.vs-studio .vse-demo-p{height:7px;width:88%;border-radius:5px;background:var(--vs-border)}\n.vs-studio .vse-demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:4px}\n.vs-studio .vse-demo-grid b{height:36px;border-radius:10px;background:var(--vs-bg-deep);border:1px solid var(--vs-border);display:grid;place-items:center;font:700 9.5px Consolas,monospace;color:var(--vs-accent)}\n.vs-studio .vse-code-pill{position:absolute;top:0;left:0;width:82%;height:48px;display:flex;align-items:center;gap:11px;padding:10px 14px;border:1px solid var(--vs-border-hi);border-radius:14px;background:var(--vs-bg-deep);box-shadow:0 12px 28px rgba(0,0,0,.28);transform:rotate(2deg);animation:vse-float-b 6s ease-in-out infinite}\n.vs-studio .vse-code-tag{font:800 11px Consolas,monospace;padding:4px 8px;border-radius:7px;background:linear-gradient(120deg,#a974e8,#657ce2);color:#fff}\n.vs-studio .vse-code-lines{position:relative;height:20px;flex:1;overflow:hidden}\n.vs-studio .vse-code-lines code{position:absolute;left:0;top:0;height:20px;width:calc(var(--n,18) * 1ch);overflow:hidden;white-space:pre;border-right:2px solid var(--vs-accent);font:12px/20px Consolas,monospace;color:var(--vs-text);opacity:0;animation:vse-line 12s var(--d,0s) infinite,vse-type 12s var(--d,0s) steps(var(--n,18),end) infinite,vse-caret 1s steps(1) infinite}\n.vs-studio .vse-code-lines code:nth-child(1){--n:21;--d:0s}.vs-studio .vse-code-lines code:nth-child(2){--n:24;--d:4s}.vs-studio .vse-code-lines code:nth-child(3){--n:23;--d:8s}\n.vs-studio .vse-status-card{position:absolute;bottom:8px;right:0;display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid rgba(45,212,191,.45);border-radius:15px;background:var(--vs-panel);box-shadow:0 12px 28px rgba(0,0,0,.24);animation:vse-float-c 5.5s ease-in-out infinite}\n.vs-studio .vse-status-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(45,212,191,.15);color:var(--vs-mint)}\n.vs-studio .vse-status-card small{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.7px;color:var(--vs-text-dim)}\n.vs-studio .vse-status-card b{display:block;font-size:13.5px;color:var(--vs-text)}\n.vs-studio .vse-mini-badge{position:absolute;bottom:18px;left:4%;padding:8px 13px;border-radius:12px;border:1px solid var(--vs-border-hi);background:var(--vs-panel);font:700 11px Consolas,monospace;color:var(--vs-accent);transform:rotate(-6deg);animation:vse-float-a 8s ease-in-out -3s infinite}\n\n/* ===== WORKBAR (Uniform 44px controls, clean search & progress) ===== */\n.vs-studio .vse-workbar{display:flex;align-items:center;gap:12px;padding:15px 28px;border-top:1px solid var(--vs-border);border-bottom:1px solid var(--vs-border);background:var(--vs-bg);position:relative;z-index:60;flex-wrap:wrap}\n.vs-studio .vse-cat-toggle,.vs-studio .vse-prog-btn{height:44px;padding:0 16px;border:1px solid var(--vs-border);border-radius:13px;background:var(--vs-panel);color:var(--vs-text);font-size:12.5px;font-weight:700}\n.vs-studio .vse-cat-toggle:hover,.vs-studio .vse-cat-toggle.active,.vs-studio .vse-prog-btn:hover,.vs-studio .vse-prog-btn.active{border-color:var(--vs-accent);background:var(--vs-glow);box-shadow:0 6px 18px rgba(139,92,246,.16)}\n.vs-studio .vse-gsearch{position:relative;flex:1;min-width:230px;max-width:460px}\n.vs-studio .vse-gsearch input{width:100%;height:44px;padding:0 36px 0 40px;border:1px solid var(--vs-border);border-radius:13px;background:var(--vs-panel);color:var(--vs-text);font-size:13px;font-weight:500;outline:none;transition:border-color .2s,box-shadow .2s}\n.vs-studio .vse-gsearch input:focus{border-color:var(--vs-accent);box-shadow:0 0 0 3px var(--vs-glow)}\n.vs-studio .vse-gsearch-ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--vs-text-dim);pointer-events:none}\n.vs-studio .vse-gsearch-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;color:var(--vs-text-dim)}\n.vs-studio .vse-gsearch-clear:hover{background:var(--vs-card);color:var(--vs-text)}\n.vs-studio .vse-gsearch-drop{position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:360px;overflow-y:auto;padding:6px;background:var(--vs-panel);border:1px solid var(--vs-border-hi);border-radius:15px;box-shadow:0 18px 44px rgba(0,0,0,.38);z-index:200;animation:vs-drop .18s ease}\n.vs-studio .vse-gsearch-item{width:100%;justify-content:space-between;text-align:left;padding:10px 12px;border-radius:10px;font-size:12px;color:var(--vs-text)}\n.vs-studio .vse-gsearch-item:hover{background:var(--vs-glow)}\n.vs-studio .vse-lib-count{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--vs-text-dim);padding:6px 11px;border-radius:99px;background:var(--vs-bg-deep);border:1px solid var(--vs-border);white-space:nowrap}\n\n/* ===== EXPANDABLE PROGRESS PANEL ===== */\n.vs-studio .vse-prog-panel{padding:18px 28px;border-bottom:1px solid var(--vs-border);background:var(--vs-bg-deep);animation:vs-drop .22s ease}\n.vs-studio .vse-prog-card{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;padding:18px 22px;border:1px solid var(--vs-border);border-radius:18px;background:var(--vs-panel)}\n.vs-studio .vse-user-row{display:flex;align-items:center;gap:12px}\n.vs-studio .vse-avatar{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#b578eb,#5f7ce6);color:#fff;font-size:18px;font-weight:800;box-shadow:0 6px 16px rgba(128,90,224,.32)}\n.vs-studio .vse-stats-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;grid-row:span 2}\n.vs-studio .vse-stat-box{padding:12px 10px;border:1px solid var(--vs-border);border-radius:13px;background:var(--vs-bg-deep);text-align:center}\n.vs-studio .vse-stat-box b{display:block;font-size:18px;font-weight:800;color:var(--vs-text)}\n.vs-studio .vse-stat-box span{display:block;font-size:10.5px;color:var(--vs-text-dim);margin-top:3px;font-weight:600}\n.vs-studio .vse-lvl-track{grid-column:1/-1;height:7px;border-radius:999px;background:var(--vs-card);overflow:hidden}\n.vs-studio .vse-lvl-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#b88cff,#2dd4bf);transition:width .55s cubic-bezier(.16,1,.3,1)}\n\n/* ===== EXPANDABLE 215-COMMAND CATALOG + FILTER PILLS ===== */\n.vs-studio .vse-catalog{padding:20px 28px;border-bottom:1px solid var(--vs-border);background:var(--vs-panel);animation:vs-drop .24s ease}\n.vs-studio .vse-ai-magic{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;margin-bottom:14px;border:1px solid var(--vs-border-hi);border-radius:16px;background:radial-gradient(ellipse at 100% 0%,var(--vs-glow),transparent 65%),var(--vs-bg-deep)}\n.vs-studio .vse-ai-magic-title{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--vs-accent);white-space:nowrap}\n.vs-studio .vse-ai-magic input{flex:1;min-width:210px;height:40px;padding:0 14px;border:1px solid var(--vs-border);border-radius:11px;background:var(--vs-panel);color:var(--vs-text);font-size:12.5px;outline:none;transition:border-color .2s,box-shadow .2s}\n.vs-studio .vse-ai-magic input:focus{border-color:var(--vs-accent);box-shadow:0 0 0 3px var(--vs-glow)}\n.vs-studio .vse-cat-filters{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}\n.vs-studio .vse-pill-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}\n.vs-studio .vse-pill{height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--vs-border);background:var(--vs-bg-deep);color:var(--vs-text-dim);font-size:11.5px;font-weight:700}\n.vs-studio .vse-pill:hover{border-color:var(--vs-border-hi);color:var(--vs-text)}\n.vs-studio .vse-pill.active{background:linear-gradient(120deg,#a972e6,#6876e5);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(128,90,224,.3)}\n\n.vs-studio .vse-browser{display:grid;grid-template-columns:268px minmax(0,1fr);border:1px solid var(--vs-border);border-radius:18px;background:var(--vs-bg-deep);overflow:hidden}\n.vs-studio .vse-cats{display:flex;flex-direction:column;gap:5px;max-height:470px;overflow-y:auto;padding:10px;border-right:1px solid var(--vs-border)}\n.vs-studio .vse-cat-btn{width:100%;flex-direction:column;align-items:stretch;gap:6px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid transparent;font-size:11.5px;font-weight:700;color:var(--vs-text-dim)}\n.vs-studio .vse-cat-btn:hover{background:var(--vs-panel);color:var(--vs-text)}\n.vs-studio .vse-cat-btn.active{background:var(--vs-panel);border-color:var(--vs-border-hi);color:var(--vs-text);box-shadow:inset 3.5px 0 0 var(--cat-color)}\n.vs-studio .vse-cat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}\n.vs-studio .vse-cat-btn b{font-size:10px;padding:2px 7px;border-radius:6px;background:var(--vs-bg-deep);color:var(--vs-text-dim);flex-shrink:0}\n.vs-studio .vse-cat-prog{height:3px;width:100%;border-radius:99px;background:var(--vs-card);overflow:hidden}\n.vs-studio .vse-cat-prog i{display:block;height:100%;background:var(--cat-color);border-radius:99px;transition:width .35s ease}\n\n.vs-studio .vse-items-pane{padding:18px;background:var(--vs-panel);display:flex;flex-direction:column;max-height:470px;min-width:0}\n.vs-studio .vse-items-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}\n.vs-studio .vse-items-head h3{font-size:16.5px;font-weight:800;color:var(--vs-text)}\n.vs-studio .vse-items-filter{display:flex;align-items:center;gap:9px;height:40px;padding:0 13px;border:1px solid var(--vs-border);border-radius:11px;background:var(--vs-bg-deep);margin-bottom:13px;color:var(--vs-text-dim);transition:border-color .2s}\n.vs-studio .vse-items-filter:focus-within{border-color:var(--vs-accent)}\n.vs-studio .vse-items-filter input{flex:1;border:0;background:transparent;color:var(--vs-text);font-size:12.5px;outline:none}\n.vs-studio .vse-items-scroll{flex:1;overflow-y:auto;padding-right:5px}\n.vs-studio .vse-items-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}\n.vs-studio .vse-item-btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;gap:8px;padding:13px;border:1px solid var(--vs-border);border-radius:13px;background:var(--vs-bg-deep);color:var(--vs-text);min-height:82px}\n.vs-studio .vse-item-btn:hover{border-color:var(--vs-accent);background:var(--vs-card);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}\n.vs-studio .vse-item-btn.active{border-color:var(--vs-accent);background:var(--vs-glow);box-shadow:inset 3px 0 0 var(--vs-accent)}\n.vs-studio .vse-item-btn.done{border-color:rgba(45,212,191,.5)}\n.vs-studio .vse-item-code{font:700 12px 'Cascadia Code',Consolas,monospace;color:var(--vs-accent);overflow-wrap:anywhere}\n.vs-studio .vse-item-short{font-size:11px;color:var(--vs-text-dim);line-height:1.45}\n.vs-studio .vse-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}\n.vs-studio .vse-dot.easy{background:#2dd4bf}.vs-studio .vse-dot.medium{background:#fbbf24}.vs-studio .vse-dot.hard{background:#fb7185}\n\n/* ===== UNIFORM SLEEK BUTTONS ===== */\n.vs-studio .vs-btn{height:40px;padding:0 15px;border:1px solid var(--vs-border);border-radius:12px;background:var(--vs-panel);color:var(--vs-text);font-size:12px;font-weight:700;white-space:nowrap}\n.vs-studio .vs-btn:hover:not(:disabled){border-color:var(--vs-accent);background:var(--vs-card);transform:translateY(-1px)}\n.vs-studio .vs-btn-sm{height:32px;padding:0 11px;border-radius:9px;font-size:11px}\n.vs-studio .vs-primary{background:linear-gradient(115deg,#a972e6,#6372e5);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(128,90,224,.34)}\n.vs-studio .vs-primary:hover:not(:disabled){background:linear-gradient(115deg,#b582f0,#7280ee);color:#fff;box-shadow:0 8px 24px rgba(128,90,224,.48)}\n\n/* ===== MAIN LESSON WORKBENCH ===== */\n.vs-studio .vse-body{padding:24px 28px 28px}\n.vs-studio .vse-lesson{border:1px solid var(--vs-border);border-radius:22px;background:var(--vs-panel);overflow:hidden;animation:vs-enter .34s cubic-bezier(.16,1,.3,1)}\n.vs-studio .vse-lesson-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 24px;border-bottom:1px solid var(--vs-border);background:linear-gradient(115deg,var(--vs-glow),transparent 55%,rgba(45,212,191,.07))}\n.vs-studio .vse-lesson-id{display:flex;align-items:center;gap:14px}\n.vs-studio .vse-emblem{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font:800 16px Consolas,monospace;color:#fff;background:linear-gradient(135deg,#b578eb,#5f7ce6);box-shadow:0 8px 22px rgba(132,90,224,.35);flex-shrink:0}\n.vs-studio .vse-emblem.lang-html{background:linear-gradient(135deg,#f97316,#ea580c)}\n.vs-studio .vse-emblem.lang-css{background:linear-gradient(135deg,#38bdf8,#6366f1)}\n.vs-studio .vse-emblem.lang-js{background:linear-gradient(135deg,#eab308,#d97706)}\n.vs-studio .vse-lesson-title{font-size:clamp(22px,2.4vw,29px);font-weight:800;letter-spacing:-.8px;color:var(--vs-text);margin-top:4px}\n.vs-studio .vse-lesson-en{font-size:11.5px;color:var(--vs-text-dim);margin-top:2px;font-weight:600}\n.vs-studio .vse-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n.vs-studio .vse-badge{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:9px;font-size:11px;font-weight:800}\n.vs-studio .vse-badge.easy{background:rgba(45,212,191,.15);color:var(--vs-mint)}\n.vs-studio .vse-badge.medium{background:rgba(251,191,36,.15);color:var(--vs-amber)}\n.vs-studio .vse-badge.hard{background:rgba(251,113,133,.15);color:var(--vs-rose)}\n.vs-studio .vse-badge.xp{background:var(--vs-glow);color:var(--vs-accent)}\n.vs-studio .vse-mastery{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--vs-text-dim);padding:0 10px;height:30px;border-radius:9px;background:var(--vs-bg-deep);border:1px solid var(--vs-border)}\n.vs-studio .vse-mastery i{width:20px;height:6px;border-radius:4px;background:var(--vs-border);transition:background .3s}\n.vs-studio .vse-mastery i.on{background:var(--vs-mint);box-shadow:0 0 10px rgba(45,212,191,.5)}\n.vs-studio .vse-nav-mini{display:inline-flex;gap:5px;margin-left:4px}\n\n.vs-studio .vse-split{display:grid;grid-template-columns:minmax(310px,.88fr) minmax(0,1.12fr)}\n.vs-studio .vse-theory-col{padding:22px;background:linear-gradient(160deg,var(--vs-glow),transparent 55%),var(--vs-bg-deep);border-right:1px solid var(--vs-border);display:flex;flex-direction:column;gap:16px;min-width:0}\n.vs-studio .vse-sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px}\n.vs-studio .vse-sec-left{display:flex;align-items:center;gap:10px}\n.vs-studio .vse-sec-ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--vs-glow);color:var(--vs-accent);flex-shrink:0}\n.vs-studio .vse-sec-left b{display:block;font-size:14px;color:var(--vs-text)}\n.vs-studio .vse-sec-left small{display:block;font-size:11px;color:var(--vs-text-dim)}\n.vs-studio .vse-def-box{padding:16px 18px;border:1px solid var(--vs-border);border-radius:15px;background:var(--vs-panel);font-size:13.5px;line-height:1.78;color:var(--vs-text)}\n.vs-studio .vse-syntax-card{border:1px solid var(--vs-border);border-radius:15px;overflow:hidden;background:var(--vs-panel)}\n.vs-studio .vse-syntax-bar{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;border-bottom:1px solid var(--vs-border);background:var(--vs-card);font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--vs-text-dim)}\n.vs-studio .vse-syntax-pre{margin:0;padding:15px;font:12.5px/1.7 'Cascadia Code',Consolas,monospace;overflow:auto;color:var(--vs-text);white-space:pre-wrap}\n.vs-studio .vse-params{display:flex;flex-direction:column;gap:8px}\n.vs-studio .vse-param-row{padding:11px 14px;border:1px solid var(--vs-border);border-radius:12px;background:var(--vs-panel);font-size:12.5px;line-height:1.55;transition:border-color .18s}\n.vs-studio .vse-param-row:hover{border-color:var(--vs-border-hi)}\n.vs-studio .vse-param-row code{display:block;font:700 12px 'Cascadia Code',Consolas,monospace;color:var(--vs-accent);margin-bottom:3px}\n.vs-studio .vse-param-row span{color:var(--vs-text-dim)}\n.vs-studio .vse-remember{padding:14px 16px;border-radius:14px;border:1px solid var(--vs-border-hi);border-left:4px solid var(--vs-accent);background:var(--vs-glow);font-size:12.5px;line-height:1.68;color:var(--vs-text)}\n\n/* Practice Column + Editor + Live Preview + Built-in JS Console */\n.vs-studio .vse-practice-col{padding:22px;background:var(--vs-panel);display:flex;flex-direction:column;gap:14px;min-width:0}\n.vs-studio .vse-task-box{padding:15px 17px;border:1px solid var(--vs-border);border-radius:15px;background:var(--vs-bg-deep);font-size:13.5px;line-height:1.72;color:var(--vs-text)}\n.vs-studio .vse-studio-box{border:1px solid var(--vs-border);border-radius:16px;overflow:hidden;background:var(--vs-bg-deep)}\n.vs-studio .vse-tabs-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border-bottom:1px solid var(--vs-border);background:var(--vs-panel);flex-wrap:wrap}\n.vs-studio .vse-file-tabs{display:inline-flex;gap:4px}\n.vs-studio .vse-file-tab{height:32px;padding:0 12px;border-radius:9px;font-size:11.5px;font-weight:700;color:var(--vs-text-dim)}\n.vs-studio .vse-file-tab:hover{color:var(--vs-text);background:var(--vs-bg-deep)}\n.vs-studio .vse-file-tab.active{background:var(--vs-card);color:var(--vs-text);box-shadow:inset 0 0 0 1px var(--vs-border-hi)}\n.vs-studio .vse-file-dot{width:7px;height:7px;border-radius:3px}\n.vs-studio .vse-ed-grid{display:grid;grid-template-columns:1fr 1fr;min-height:320px}\n.vs-studio .vse-ed-grid.view-code,.vs-studio .vse-ed-grid.view-preview{grid-template-columns:1fr}\n.vs-studio .vse-ed-wrap{position:relative;height:340px;background:var(--vs-bg-deep)}\n.vs-studio .vse-prev-wrap{height:340px;border-left:1px solid var(--vs-border);background:#0f0d1b;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}\n.vs-studio .vse-ed-grid.view-preview .vse-prev-wrap{border-left:0}\n.vs-studio .vse-prev-wrap iframe{width:100%;height:100%;border:0;display:block;background:#fff;transition:width .28s ease}\n.vs-studio .vse-prev-wrap.mobile iframe{width:375px;max-width:100%;border-left:1px solid var(--vs-border);border-right:1px solid var(--vs-border);border-radius:8px}\n.vs-studio .vse-console{border-top:1px solid var(--vs-border);background:#0b0916;padding:8px 12px;font:11.5px/1.6 'Cascadia Code',Consolas,monospace;max-height:110px;overflow-y:auto}\n.vs-studio .vse-console-head{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#8778ad;margin-bottom:4px}\n.vs-studio .vse-console-line{color:#5eead4;padding:1px 0}\n.vs-studio .vse-console-line.err{color:#fb7185}\n.vs-studio .vse-console-line.warn{color:#fbbf24}\n\n.vs-studio .vse-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px}\n.vs-studio .vse-actions .vs-primary{margin-left:auto}\n.vs-studio .vse-hint-box{padding:14px 16px;border-radius:14px;border:1px solid rgba(251,191,36,.42);background:rgba(251,191,36,.08);font-size:12.5px;line-height:1.68;color:var(--vs-text);display:flex;flex-direction:column;gap:7px;animation:vs-drop .2s ease}\n.vs-studio .vse-result{padding:14px 16px;border-radius:14px;font-size:13px;line-height:1.6;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;animation:vs-drop .22s ease}\n.vs-studio .vse-result.ok{background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.45);color:var(--vs-text)}\n.vs-studio .vse-result.bad{background:rgba(251,113,133,.13);border:1px solid rgba(251,113,133,.45);color:var(--vs-text)}\n\n.vs-studio .vse-skel{padding:32px;border:1px solid var(--vs-border);border-radius:22px;background:var(--vs-panel);display:flex;flex-direction:column;gap:14px;min-height:360px}\n.vs-studio .vse-skel-bar{height:16px;border-radius:9px;background:linear-gradient(90deg,var(--vs-card),var(--vs-bg-deep),var(--vs-card));background-size:200% 100%;animation:vse-shimmer 1.4s linear infinite}\n\n.vs-studio .cq-tok-comment{color:#8a99b5;font-style:italic}.vs-studio .cq-tok-string,.vs-studio .cq-tok-entity{color:#e6c48a}.vs-studio .cq-tok-tag{color:#8bc0f0}.vs-studio .cq-tok-attr,.vs-studio .cq-tok-property,.vs-studio .cq-tok-number{color:#8cd8c0}.vs-studio .cq-tok-punct,.vs-studio .cq-tok-operator{color:#b7c3db}.vs-studio .cq-tok-selector{color:#e6a3cb}.vs-studio .cq-tok-keyword{color:#c4a7f5}.vs-studio .cq-tok-func{color:#f0cf88}\n.vs-studio.theme-light .cq-tok-comment{color:#77859a}.vs-studio.theme-light .cq-tok-string,.vs-studio.theme-light .cq-tok-entity{color:#9a5d14}.vs-studio.theme-light .cq-tok-tag{color:#235fb0}.vs-studio.theme-light .cq-tok-attr,.vs-studio.theme-light .cq-tok-property,.vs-studio.theme-light .cq-tok-number{color:#0f766e}.vs-studio.theme-light .cq-tok-selector{color:#a83878}.vs-studio.theme-light .cq-tok-keyword{color:#6d43c4}.vs-studio.theme-light .cq-tok-func{color:#a16207}\n.vs-studio .vs-code-ta{-webkit-text-fill-color:transparent!important;tab-size:2}\n.vs-studio .vs-code-ta::selection{background:rgba(168,122,255,.35)}\n.vs-studio .vse-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:1800;display:flex;align-items:center;gap:9px;padding:12px 18px;border:1px solid var(--vs-border-hi);border-radius:14px;background:var(--vs-panel);color:var(--vs-text);font-size:12.5px;font-weight:700;box-shadow:0 14px 36px rgba(0,0,0,.35);animation:vs-drop .22s ease}\n\n@keyframes vs-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}\n@keyframes vs-drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}\n@keyframes vs-pulse{0%,100%{opacity:.5}50%{opacity:1}}\n@keyframes vse-shine{0%,68%{transform:translateX(-120%)}100%{transform:translateX(120%)}}\n@keyframes vse-shimmer{to{background-position:-200% 0}}\n@keyframes vse-sway{0%,100%{transform:perspective(1000px) rotateY(-4deg) rotateX(2deg)}50%{transform:perspective(1000px) rotateY(4deg) rotateX(-2deg)}}\n@keyframes vse-halo{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}\n@keyframes vse-spin{to{transform:rotate(360deg)}}\n@keyframes vse-float-a{0%,100%{transform:translateY(4px) rotate(-4deg)}50%{transform:translateY(-9px) rotate(-1.5deg)}}\n@keyframes vse-float-b{0%,100%{transform:translateY(3px) rotate(2deg)}50%{transform:translateY(-8px) rotate(-.5deg)}}\n@keyframes vse-float-c{0%,100%{transform:translateY(2px)}50%{transform:translateY(-9px)}}\n@keyframes vse-pulse-bar{0%,100%{opacity:.75;width:58%}50%{opacity:1;width:78%}}\n@keyframes vse-line{0%{opacity:0;transform:translateY(6px)}2%,29%{opacity:1;transform:translateY(0)}33%,100%{opacity:0;transform:translateY(-6px)}}\n@keyframes vse-type{0%,2%{width:0}14%,100%{width:calc(var(--n,18) * 1ch)}}\n@keyframes vse-caret{50%{border-right-color:transparent}}\n\n@media(max-width:1100px){\n  .vs-studio .vse-split{grid-template-columns:1fr}\n  .vs-studio .vse-theory-col{border-right:0;border-bottom:1px solid var(--vs-border)}\n  .vs-studio .vse-items-grid{grid-template-columns:repeat(2,minmax(0,1fr))}\n}\n@media(max-width:820px){\n  .vs-studio .vse-hero-body{grid-template-columns:1fr;padding:22px}\n  .vs-studio .vse-scene{max-width:380px;height:215px;justify-self:center}\n  .vs-studio .vse-browser{grid-template-columns:1fr}\n  .vs-studio .vse-cats{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--vs-border);max-height:none}\n  .vs-studio .vse-cat-btn{width:auto;min-width:170px}\n  .vs-studio .vse-ed-grid{grid-template-columns:1fr}\n  .vs-studio .vse-prev-wrap{border-left:0;border-top:1px solid var(--vs-border);height:260px}\n  .vs-studio .vse-prog-card{grid-template-columns:1fr}\n  .vs-studio .vse-brand,.vs-studio .vse-workbar,.vs-studio .vse-body,.vs-studio .vse-catalog{padding-left:16px;padding-right:16px}\n}\n@media(max-width:540px){\n  .vs-studio .vse-items-grid{grid-template-columns:1fr}\n  .vs-studio .vse-lib-count{display:none}\n  .vs-studio .vse-actions .vs-primary{width:100%;margin-left:0}\n}\n";
 
+  // ===== FX LAYER: динамические анимации и эффекты (дополняет VS_STYLES) =====
+  const VS_FX = (() => {
+    let s = `
+/* ===== ANIMATION FX LAYER ===== */
+@keyframes vsfx-pop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes vsfx-slide{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes vsfx-rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes vsfx-unfold{from{opacity:0;transform:translateY(-12px) scaleY(.94)}to{opacity:1;transform:none}}
+@keyframes vsfx-ripple{from{opacity:.38;transform:scale(0)}to{opacity:0;transform:scale(1)}}
+@keyframes vsfx-flow{to{background-position:300% 0}}
+@keyframes vsfx-stripes{to{background-position:20px 0}}
+@keyframes vsfx-shake{0%,100%{transform:translateX(0)}18%{transform:translateX(-9px)}36%{transform:translateX(8px)}54%{transform:translateX(-6px)}72%{transform:translateX(4px)}}
+@keyframes vsfx-glow-ok{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}50%{box-shadow:0 0 30px 3px rgba(45,212,191,.38)}}
+@keyframes vsfx-glow-hint{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,0)}50%{box-shadow:0 0 24px 1px rgba(251,191,36,.26)}}
+@keyframes vsfx-note{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:-4px 0 22px -4px var(--vs-accent)}}
+@keyframes vsfx-confetti{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.5)}}
+@keyframes vsfx-aurora{0%{transform:translate(-7%,-5%) scale(1)}50%{transform:translate(7%,5%) scale(1.18)}100%{transform:translate(-3%,8%) scale(1.05)}}
+@keyframes vsfx-scan{0%{transform:translateY(-110%)}60%,100%{transform:translateY(290%)}}
+@keyframes vsfx-run{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+@keyframes vsfx-pip{0%{transform:scaleX(.2);opacity:.4}60%{transform:scaleX(1.35)}100%{transform:scaleX(1);opacity:1}}
+@keyframes vsfx-ring{0%{opacity:.6;transform:scale(.92)}100%{opacity:0;transform:scale(1.32)}}
+@keyframes vsfx-btn-glow{0%,100%{box-shadow:0 6px 18px rgba(128,90,224,.34)}50%{box-shadow:0 8px 30px rgba(150,110,255,.62)}}
+@keyframes vsfx-toast{from{opacity:0;transform:translateX(-50%) translateY(26px) scale(.9)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes vsfx-iframe{from{opacity:0;transform:scale(.97);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes vsfx-blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ---- ripple + spotlight ---- */
+.vs-studio .vsfx-ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;transform:scale(0);animation:vsfx-ripple .7s ease-out forwards}
+.vs-studio .vs-primary .vsfx-ripple,.vs-studio .vse-mode-btn.active .vsfx-ripple,.vs-studio .vse-pill.active .vsfx-ripple{background:#fff}
+.vs-studio .vse-item-btn,.vs-studio .vse-cat-btn{position:relative;overflow:hidden}
+.vs-studio .vse-item-btn::before,.vs-studio .vse-cat-btn::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(170px circle at var(--mx,50%) var(--my,50%),var(--vs-glow),transparent 72%)}
+.vs-studio .vse-item-btn:hover::before,.vs-studio .vse-cat-btn:hover::before,.vs-studio .vse-item-btn.active::before{opacity:1}
+.vs-studio .vse-item-btn{animation:vsfx-pop .5s cubic-bezier(.16,1,.3,1) backwards;transition:transform .22s cubic-bezier(.16,1,.3,1),border-color .2s,background .2s,box-shadow .25s}
+.vs-studio .vse-item-btn:hover{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.26),0 0 0 1px var(--vs-accent)}
+.vs-studio .vse-item-btn.active{box-shadow:inset 3px 0 0 var(--vs-accent),0 0 22px -4px var(--vs-accent)}
+.vs-studio .vse-item-btn.done::after{content:"✓";position:absolute;top:8px;right:10px;font-size:11px;font-weight:800;color:var(--vs-mint);animation:vsfx-pip .5s cubic-bezier(.34,1.56,.64,1)}
+.vs-studio .vse-dot{transition:transform .25s,box-shadow .25s}
+.vs-studio .vse-item-btn:hover .vse-dot{transform:scale(1.5);box-shadow:0 0 10px currentColor}
+.vs-studio .vse-dot.easy{box-shadow:0 0 8px rgba(45,212,191,.6)}.vs-studio .vse-dot.medium{box-shadow:0 0 8px rgba(251,191,36,.6)}.vs-studio .vse-dot.hard{box-shadow:0 0 8px rgba(251,113,133,.6)}
+
+/* ---- categories list ---- */
+.vs-studio .vse-cat-btn{animation:vsfx-slide .45s cubic-bezier(.16,1,.3,1) backwards;transition:transform .25s cubic-bezier(.16,1,.3,1),background .2s,border-color .2s,box-shadow .25s,color .2s}
+.vs-studio .vse-cat-btn:hover{transform:translateX(4px)}
+.vs-studio .vse-cat-btn.active{transform:translateX(6px);box-shadow:inset 3.5px 0 0 var(--cat-color),0 8px 22px -8px var(--cat-color)}
+.vs-studio .vse-cat-prog i,.vs-studio .vse-lvl-track i{position:relative;overflow:hidden}
+.vs-studio .vse-cat-prog i::after,.vs-studio .vse-lvl-track i::after{content:"";position:absolute;inset:0;background:linear-gradient(45deg,rgba(255,255,255,.28) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.28) 50%,rgba(255,255,255,.28) 75%,transparent 75%);background-size:20px 20px;animation:vsfx-stripes .9s linear infinite}
+.vs-studio .vse-lvl-track i{box-shadow:0 0 14px rgba(45,212,191,.5)}
+
+/* ---- panels ---- */
+.vs-studio .vse-catalog,.vs-studio .vse-prog-panel{transform-origin:top;animation:vsfx-unfold .4s cubic-bezier(.16,1,.3,1)}
+.vs-studio .vse-stat-box{transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .2s,box-shadow .25s;animation:vsfx-pop .5s cubic-bezier(.16,1,.3,1) backwards}
+.vs-studio .vse-stat-box:hover{transform:translateY(-4px);border-color:var(--vs-accent);box-shadow:0 10px 24px -8px var(--vs-accent)}
+.vs-studio .vse-avatar{animation:vsfx-pop .6s cubic-bezier(.34,1.56,.64,1) backwards}
+.vs-studio .vse-pill{transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s,border-color .2s,box-shadow .2s}
+.vs-studio .vse-pill:hover{transform:translateY(-2px)}
+.vs-studio .vse-pill.active{background-size:200% 100%;animation:vsfx-flow 5s linear infinite}
+.vs-studio .vse-mode-btn{transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .25s,color .2s,box-shadow .25s}
+.vs-studio .vse-mode-btn:hover:not(:disabled){transform:translateY(-1px)}
+
+/* ---- hero aurora ---- */
+.vs-studio .vse-hero::after{content:"";position:absolute;inset:-30%;z-index:1;pointer-events:none;background:radial-gradient(circle at 28% 40%,rgba(168,85,247,.24),transparent 42%),radial-gradient(circle at 72% 62%,rgba(45,212,191,.17),transparent 40%),radial-gradient(circle at 55% 15%,rgba(99,102,241,.18),transparent 38%);filter:blur(34px);animation:vsfx-aurora 16s ease-in-out infinite alternate}
+.vs-studio .vse-hero h2{animation:vsfx-rise .8s cubic-bezier(.16,1,.3,1) backwards}
+.vs-studio .vse-hero p{animation:vsfx-rise .8s .12s cubic-bezier(.16,1,.3,1) backwards}
+.vs-studio .vse-hero h2 em{background-size:250% 100%;animation:vsfx-flow 7s linear infinite}
+.vs-studio .vse-eyebrow{animation:vsfx-pop .7s cubic-bezier(.16,1,.3,1) backwards}
+.vs-studio .vse-brand{animation:vsfx-slide .6s cubic-bezier(.16,1,.3,1) backwards}
+
+/* ---- search ---- */
+.vs-studio .vse-gsearch input{transition:border-color .2s,box-shadow .3s,transform .25s}
+.vs-studio .vse-gsearch:focus-within{transform:translateY(-1px)}
+.vs-studio .vse-gsearch::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;border-radius:2px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--vs-accent),var(--vs-mint),var(--vs-accent),transparent);background-size:300% 100%;transform:scaleX(0);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.vs-studio .vse-gsearch:focus-within::after{transform:scaleX(1);animation:vsfx-flow 3s linear infinite}
+.vs-studio .vse-gsearch:focus-within .vse-gsearch-ic{color:var(--vs-accent);animation:vsfx-blink 1.6s ease-in-out infinite}
+.vs-studio .vse-gsearch-drop{transform-origin:top center;animation:vsfx-unfold .3s cubic-bezier(.16,1,.3,1)}
+.vs-studio .vse-gsearch-item{animation:vsfx-slide .32s cubic-bezier(.16,1,.3,1) backwards;transition:background .18s,transform .22s cubic-bezier(.16,1,.3,1),padding .22s}
+.vs-studio .vse-gsearch-item:hover{transform:translateX(5px);padding-left:16px}
+.vs-studio .vse-items-filter{transition:border-color .2s,box-shadow .3s}
+.vs-studio .vse-items-filter:focus-within{box-shadow:0 0 0 3px var(--vs-glow),0 8px 22px -10px var(--vs-accent)}
+.vs-studio .vse-ai-magic input{transition:border-color .2s,box-shadow .3s}
+
+/* ---- buttons ---- */
+.vs-studio .vs-btn,.vs-studio .vse-cat-toggle,.vs-studio .vse-prog-btn,.vs-studio .vse-lang-btn{position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s,border-color .2s,box-shadow .25s,color .2s}
+.vs-studio .vs-btn::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(90px circle at var(--mx,50%) var(--my,50%),var(--vs-glow),transparent 75%)}
+.vs-studio .vs-btn:hover::before{opacity:1}
+.vs-studio .vs-primary{background-size:200% 100%;animation:vsfx-btn-glow 3.2s ease-in-out infinite;transition:transform .2s cubic-bezier(.34,1.56,.64,1),background-position .5s,box-shadow .25s}
+.vs-studio .vs-primary:hover:not(:disabled){background-size:200% 100%;background-position:100% 0;transform:translateY(-2px) scale(1.03)}
+.vs-studio .vs-btn svg,.vs-studio .vse-cat-toggle svg,.vs-studio .vse-prog-btn svg{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.vs-studio .vs-btn:hover:not(:disabled) svg{transform:scale(1.2) rotate(-6deg)}
+.vs-studio .vse-cat-toggle.active svg:last-child{transform:rotate(180deg)}
+
+/* ---- lesson ---- */
+.vs-studio .vse-emblem{position:relative;animation:vsfx-pop .6s cubic-bezier(.34,1.56,.64,1) backwards}
+.vs-studio .vse-emblem::after{content:"";position:absolute;inset:-5px;border-radius:20px;border:2px solid var(--vs-accent);pointer-events:none;opacity:0;animation:vsfx-ring 2.8s ease-out infinite}
+.vs-studio .vse-lesson-title{animation:vsfx-slide .6s .08s cubic-bezier(.16,1,.3,1) backwards}
+.vs-studio .vse-badge{animation:vsfx-pop .5s cubic-bezier(.34,1.56,.64,1) backwards;transition:transform .2s}
+.vs-studio .vse-badge:hover{transform:translateY(-2px) scale(1.05)}
+.vs-studio .vse-badge:nth-child(2){animation-delay:.08s}.vs-studio .vse-badge:nth-child(3){animation-delay:.16s}.vs-studio .vse-badge:nth-child(4){animation-delay:.24s}
+.vs-studio .vse-mastery i.on{transform-origin:left;animation:vsfx-pip .55s cubic-bezier(.34,1.56,.64,1)}
+.vs-studio .vse-theory-col>*,.vs-studio .vse-practice-col>*{animation:vsfx-rise .6s cubic-bezier(.16,1,.3,1) backwards}
+.vs-studio .vse-def-box,.vs-studio .vse-task-box{transition:border-color .25s,box-shadow .3s,transform .25s}
+.vs-studio .vse-def-box:hover,.vs-studio .vse-task-box:hover{border-color:var(--vs-border-hi);box-shadow:0 10px 28px -12px var(--vs-accent);transform:translateY(-2px)}
+.vs-studio .vse-param-row{animation:vsfx-slide .45s cubic-bezier(.16,1,.3,1) backwards;transition:border-color .2s,transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+.vs-studio .vse-param-row:hover{transform:translateX(5px);box-shadow:-4px 0 0 var(--vs-accent),0 8px 22px -10px var(--vs-accent)}
+.vs-studio .vse-remember{animation:vsfx-rise .6s cubic-bezier(.16,1,.3,1) backwards,vsfx-note 3.6s ease-in-out 1s infinite}
+.vs-studio .vse-syntax-card{position:relative;transition:border-color .25s,box-shadow .3s}
+.vs-studio .vse-syntax-card:hover{border-color:var(--vs-border-hi);box-shadow:0 12px 30px -14px var(--vs-accent)}
+.vs-studio .vse-syntax-card::after{content:"";position:absolute;left:0;right:0;top:0;height:38%;pointer-events:none;background:linear-gradient(180deg,transparent,var(--vs-glow),transparent);animation:vsfx-scan 6s ease-in-out infinite}
+
+/* ---- VS Code-style editor ---- */
+.vs-studio .vse-studio-box{position:relative;counter-reset:vsln var(--ln,1) vscol var(--col,1);box-shadow:0 18px 50px -18px rgba(0,0,0,.45),0 0 0 1px var(--vs-border);transition:box-shadow .35s,border-color .3s}
+.vs-studio .vse-studio-box:focus-within{border-color:var(--vs-accent);box-shadow:0 22px 64px -16px rgba(124,92,230,.5),0 0 0 3px var(--vs-glow)}
+.vs-studio .vse-studio-box::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;z-index:6;pointer-events:none;background:linear-gradient(90deg,#a974e8,#2dd4bf,#6372e5,#a974e8);background-size:300% 100%;animation:vsfx-flow 6s linear infinite}
+.vs-studio .vse-studio-box::after{content:"Ln " counter(vsln) ", Col " counter(vscol) "      Пробелов: 2      UTF-8      LF";display:block;padding:5px 14px;font:600 10.5px 'Cascadia Code',Consolas,monospace;letter-spacing:.2px;color:#fff;background:linear-gradient(90deg,#7c3aed,#5b6cf0 60%,#3b82f6);background-size:200% 100%;animation:vsfx-flow 14s linear infinite}
+.vs-studio .vse-tabs-bar{background:linear-gradient(180deg,var(--vs-card),var(--vs-panel))}
+.vs-studio .vse-file-tab{position:relative;transition:color .2s,background .2s,box-shadow .25s,transform .2s cubic-bezier(.34,1.56,.64,1)}
+.vs-studio .vse-file-tab:hover{transform:translateY(-1px)}
+.vs-studio .vse-file-tab::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--vs-accent),var(--vs-mint));transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.vs-studio .vse-file-tab:hover::after{transform:scaleX(.45)}
+.vs-studio .vse-file-tab.active::after{transform:scaleX(1)}
+.vs-studio .vse-file-tab.active .vse-file-dot{box-shadow:0 0 10px currentColor}
+.vs-studio .vse-ed-wrap{overflow:hidden;transition:box-shadow .3s}
+.vs-studio .vse-ed-wrap::before{content:"";position:absolute;left:0;right:0;z-index:3;pointer-events:none;height:21.45px;top:calc(14px + (var(--ln,1) - 1) * 21.45px - var(--st,0px));background:linear-gradient(90deg,transparent 0,var(--vs-glow) 42px,var(--vs-glow));border-top:1px solid var(--vs-border);border-bottom:1px solid var(--vs-border);opacity:0;transition:opacity .3s}
+.vs-studio .vse-studio-box:focus-within .vse-ed-wrap::before{opacity:1}
+.vs-studio .vse-ed-wrap.vsfx-typing{box-shadow:inset 0 0 0 1px var(--vs-accent),inset 0 0 46px var(--vs-glow)}
+.vs-studio .vs-code-ta{caret-color:var(--vs-accent)!important}
+.vs-studio .vsfx-cur{color:var(--vs-accent)!important;font-weight:700;text-shadow:0 0 10px var(--vs-accent)}
+.vs-studio .vse-prev-wrap::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;z-index:4;pointer-events:none;background:linear-gradient(90deg,transparent,var(--vs-mint),transparent);animation:vsfx-run 3s ease-in-out infinite}
+.vs-studio .vse-prev-wrap::after{content:"● LIVE";position:absolute;top:9px;right:10px;z-index:4;pointer-events:none;padding:3px 8px;border-radius:99px;font:800 9px Consolas,monospace;letter-spacing:.8px;color:#2dd4bf;background:rgba(11,9,22,.72);border:1px solid rgba(45,212,191,.4);animation:vsfx-blink 2.2s ease-in-out infinite}
+.vs-studio .vse-prev-wrap iframe{animation:vsfx-iframe .6s cubic-bezier(.16,1,.3,1) backwards}
+.vs-studio .vse-console-head span::before{content:"●";color:#2dd4bf;margin-right:7px;animation:vsfx-blink 1.8s ease-in-out infinite}
+.vs-studio .vse-console-line{animation:vsfx-slide .3s ease backwards}
+.vs-studio .vse-console-line.err{border-left:2px solid #fb7185;padding-left:8px;background:linear-gradient(90deg,rgba(251,113,133,.1),transparent)}
+
+/* ---- results, hints, toast ---- */
+.vs-studio .vse-result{position:relative}
+.vs-studio .vse-result.ok{animation:vs-drop .25s ease,vsfx-glow-ok 2.4s ease-in-out .3s 2}
+.vs-studio .vse-result.bad{animation:vsfx-shake .55s ease}
+.vs-studio .vse-hint-box{animation:vsfx-rise .45s cubic-bezier(.16,1,.3,1) backwards,vsfx-glow-hint 3s ease-in-out .5s infinite}
+.vs-studio .vse-hint-box>div{animation:vsfx-slide .4s cubic-bezier(.16,1,.3,1) backwards}
+.vs-studio .vse-hint-box>div:nth-child(2){animation-delay:.1s}.vs-studio .vse-hint-box>div:nth-child(3){animation-delay:.2s}.vs-studio .vse-hint-box>div:nth-child(4){animation-delay:.3s}
+.vs-studio .vsfx-confetti{position:absolute;width:7px;height:11px;border-radius:2px;pointer-events:none;z-index:20;animation:vsfx-confetti 1.1s cubic-bezier(.2,.8,.3,1) forwards}
+.vs-studio .vse-toast{animation:vsfx-toast .5s cubic-bezier(.34,1.56,.64,1)}
+
+@media (prefers-reduced-motion:reduce){
+  .vs-studio *,.vs-studio *::before,.vs-studio *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+`;
+    for (let i = 1; i <= 24; i++) {
+      s += `.vs-studio .vse-items-grid>.vse-item-btn:nth-child(${i}){animation-delay:${i * 30}ms}\n`;
+      s += `.vs-studio .vse-cats>.vse-cat-btn:nth-child(${i}){animation-delay:${i * 38}ms}\n`;
+    }
+    for (let i = 1; i <= 12; i++) {
+      s += `.vs-studio .vse-theory-col>*:nth-child(${i}),.vs-studio .vse-practice-col>*:nth-child(${i}){animation-delay:${i * 70}ms}\n`;
+      s += `.vs-studio .vse-params>.vse-param-row:nth-child(${i}){animation-delay:${i * 60}ms}\n`;
+      s += `.vs-studio .vse-gsearch-drop>.vse-gsearch-item:nth-child(${i}){animation-delay:${i * 28}ms}\n`;
+      s += `.vs-studio .vse-stats-3>.vse-stat-box:nth-child(${i}){animation-delay:${i * 80}ms}\n`;
+    }
+    return s;
+  })();
+
+  // JS-эффекты: ripple, подсветка/наклон карточек, текущая строка редактора, конфетти за успех
+  function installStudioFx() {
+    if (typeof document === 'undefined') return undefined;
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const RIPPLE = '.vs-btn,.vse-pill,.vse-mode-btn,.vse-cat-toggle,.vse-prog-btn,.vse-file-tab,.vse-item-btn,.vse-cat-btn,.vse-lang-btn,.vse-gsearch-item';
+    const HOVER = '.vse-item-btn,.vse-cat-btn,.vs-btn';
+    const own = el => !!(el && el.closest && el.closest('.vs-studio'));
+
+    const onDown = e => {
+      if (reduce || !e.target || !e.target.closest) return;
+      const b = e.target.closest(RIPPLE);
+      if (!b || !own(b) || b.disabled) return;
+      const r = b.getBoundingClientRect();
+      const d = Math.max(r.width, r.height) * 2;
+      const s = document.createElement('span');
+      s.className = 'vsfx-ripple';
+      s.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+      if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
+      b.style.overflow = 'hidden';
+      b.appendChild(s);
+      setTimeout(() => { if (s.parentNode) s.parentNode.removeChild(s); }, 720);
+    };
+
+    const onMove = e => {
+      if (!e.target || !e.target.closest) return;
+      const c = e.target.closest(HOVER);
+      if (!c || !own(c)) return;
+      const r = c.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      c.style.setProperty('--mx', x + 'px');
+      c.style.setProperty('--my', y + 'px');
+      if (!reduce && c.classList.contains('vse-item-btn')) {
+        c.style.setProperty('--rx', ((y / r.height - 0.5) * -8).toFixed(2) + 'deg');
+        c.style.setProperty('--ry', ((x / r.width - 0.5) * 8).toFixed(2) + 'deg');
+      }
+    };
+    const onOut = e => {
+      if (!e.target || !e.target.closest) return;
+      const c = e.target.closest('.vse-item-btn');
+      if (c && !c.contains(e.relatedTarget)) {
+        c.style.setProperty('--rx', '0deg');
+        c.style.setProperty('--ry', '0deg');
+      }
+    };
+
+    const syncEditor = ta => {
+      if (!ta || !ta.classList || !ta.classList.contains('vs-code-ta')) return;
+      const wrap = ta.closest('.vse-ed-wrap');
+      if (!wrap) return;
+      const box = ta.closest('.vse-studio-box');
+      const pos = ta.selectionStart || 0;
+      const before = ta.value.slice(0, pos);
+      const ln = before.split('\n').length;
+      const col = pos - before.lastIndexOf('\n');
+      wrap.style.setProperty('--ln', String(ln));
+      wrap.style.setProperty('--st', ta.scrollTop + 'px');
+      if (box) {
+        box.style.setProperty('--ln', String(ln));
+        box.style.setProperty('--col', String(col));
+      }
+      const gut = ta.parentElement && ta.parentElement.previousElementSibling;
+      if (gut) {
+        const old = gut.querySelectorAll('.vsfx-cur');
+        for (let i = 0; i < old.length; i++) old[i].classList.remove('vsfx-cur');
+        const n = gut.children[ln - 1];
+        if (n) n.classList.add('vsfx-cur');
+      }
+    };
+    const onEdit = e => syncEditor(e.target);
+    const onInput = e => {
+      syncEditor(e.target);
+      const wrap = e.target.closest && e.target.closest('.vse-ed-wrap');
+      if (!wrap || reduce) return;
+      wrap.classList.add('vsfx-typing');
+      clearTimeout(wrap._vsfxT);
+      wrap._vsfxT = setTimeout(() => wrap.classList.remove('vsfx-typing'), 380);
+    };
+    const onScroll = e => { if (e.target && e.target.classList && e.target.classList.contains('vs-code-ta')) syncEditor(e.target); };
+
+    const burst = el => {
+      if (reduce || el.getAttribute('data-vsfx-burst')) return;
+      el.setAttribute('data-vsfx-burst', '1');
+      const colors = ['#2dd4bf', '#a78bfa', '#fbbf24', '#fb7185', '#60a5fa'];
+      for (let i = 0; i < 28; i++) {
+        const p = document.createElement('i');
+        p.className = 'vsfx-confetti';
+        const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 130;
+        p.style.cssText = 'left:50%;top:50%;background:' + colors[i % colors.length] +
+          ';--dx:' + (Math.cos(a) * d).toFixed(0) + 'px;--dy:' + (Math.sin(a) * d - 30).toFixed(0) +
+          'px;--rot:' + (Math.random() * 720 - 360).toFixed(0) + 'deg;animation-delay:' + (Math.random() * 0.12).toFixed(2) + 's';
+        el.appendChild(p);
+        setTimeout(() => { if (p.parentNode) p.parentNode.removeChild(p); }, 1400);
+      }
+    };
+    const check = el => {
+      if (!el || !el.classList || !el.classList.contains('vse-result')) return;
+      if (el.classList.contains('ok')) burst(el); else el.removeAttribute('data-vsfx-burst');
+    };
+
+    const opts = true;
+    document.addEventListener('pointerdown', onDown, opts);
+    document.addEventListener('pointermove', onMove, opts);
+    document.addEventListener('pointerout', onOut, opts);
+    document.addEventListener('keyup', onEdit, opts);
+    document.addEventListener('click', onEdit, opts);
+    document.addEventListener('focusin', onEdit, opts);
+    document.addEventListener('input', onInput, opts);
+    document.addEventListener('scroll', onScroll, opts);
+
+    let mo = null;
+    const root = document.querySelector('.vs-studio');
+    if (root && typeof MutationObserver !== 'undefined') {
+      mo = new MutationObserver(muts => {
+        for (let i = 0; i < muts.length; i++) {
+          const m = muts[i];
+          if (m.type === 'attributes') { check(m.target); continue; }
+          for (let j = 0; j < m.addedNodes.length; j++) {
+            const n = m.addedNodes[j];
+            if (n.nodeType !== 1) continue;
+            if (n.classList.contains('vse-result')) check(n);
+            else if (n.querySelector) check(n.querySelector('.vse-result'));
+          }
+        }
+      });
+      mo.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    }
+
+    return () => {
+      document.removeEventListener('pointerdown', onDown, opts);
+      document.removeEventListener('pointermove', onMove, opts);
+      document.removeEventListener('pointerout', onOut, opts);
+      document.removeEventListener('keyup', onEdit, opts);
+      document.removeEventListener('click', onEdit, opts);
+      document.removeEventListener('focusin', onEdit, opts);
+      document.removeEventListener('input', onInput, opts);
+      document.removeEventListener('scroll', onScroll, opts);
+      if (mo) mo.disconnect();
+    };
+  }
+
   function detectTheme() {
     const roots = [document.documentElement, document.body].filter(Boolean);
     if (roots.some(el => el.classList.contains('dark') || el.classList.contains('theme-dark') || el.dataset.theme === 'dark')) return 'dark';
@@ -158,6 +458,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 
   const CodePlayground = ({ theme: themeProp }) => {
     const theme = useStudioTheme(themeProp);
+    useEffect(() => installStudioFx(), []);
     const categories = Object.keys(WEB_DATABASE);
     const [lang, setLang] = useState('ru');
     const ui = (ru, en, uz) => lang === 'en' ? en : lang === 'uz' ? uz : ru;
@@ -572,7 +873,7 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
     };
 
     return React.createElement("section", { className: `vs-studio theme-${theme}`, "aria-label": "VS School Encyclopedia" },
-      React.createElement("style", null, VS_STYLES),
+      React.createElement("style", null, VS_STYLES + VS_FX),
 
       /* HERO HEADER */
       React.createElement("header", { className: "vse-hero" },
