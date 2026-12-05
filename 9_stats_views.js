@@ -37,6 +37,10 @@
     label: 'SQL',
     icon: 'sql'
   }, {
+    id: 'code',
+    label: 'VS School',
+    icon: 'code'
+  }, {
     id: 'typing',
     label: 'Печать',
     icon: 'typing'
@@ -54,6 +58,7 @@
     tests: <><rect x="5" y="3" width="14" height="18" rx="3" /><path d="M9 8h6M9 12h6M9 16h3" /></>,
     excel: <><path d="M5 20V12M12 20V4M19 20V8" /><path d="M3 20h18" /></>,
     sql: <><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" /></>,
+    code: <><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 22" /></>,
     typing: <><rect x="2" y="5" width="20" height="14" rx="3" /><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M8 15h8" /></>,
     bolt: <path d="m13 2-9 12h7l-1 8 10-12h-8z" />,
     cup: <><path d="M8 3h8v6a4 4 0 0 1-8 0ZM8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 13v7M8 21h8" /></>,
@@ -576,7 +581,7 @@ window.reportLmsError?.(__lmsCaughtError, {"section":"stats","source":"9_stats_v
         }}><Icon name="trash" size={15} /></button> : <span />}</div>) : <Empty title={query || filter !== 'all' ? 'Ничего не найдено' : 'Пока нет попыток'} text={query || filter !== 'all' ? 'Измени поиск или фильтр результатов.' : 'Результаты пройденных тестов появятся здесь.'} icon="tests" />}{pages > 1 && <div className="usp-pagination"><span className="usp-caption">{current + 1} / {pages}</span><div><button type="button" className="usp-btn" disabled={current === 0} onClick={() => setPage(current - 1)}>Назад</button><button type="button" className="usp-btn" disabled={current === pages - 1} onClick={() => setPage(current + 1)}>Далее</button></div></div>}</div>;
   }
   function boardMetric(user, type) {
-    return type === 'tests' ? testSummary(user.testHistory).average : type === 'excel' ? num(user.excelProgress?.xp) : type === 'sql' ? num(user.sqlProgress?.xp) : type === 'typing' ? num(user.typingProgress?.maxWpm) : num(user.hotkeyProgress?.totalScore);
+    return type === 'tests' ? testSummary(user.testHistory).average : type === 'excel' ? num(user.excelProgress?.xp) : type === 'sql' ? num(user.sqlProgress?.xp) : type === 'code' ? num(user.codeProgress?.xp) : type === 'typing' ? num(user.typingProgress?.maxWpm) : num(user.hotkeyProgress?.totalScore);
   }
   function userName(user) {
     return str(user.nickname || user.displayName) || str(user.email).split('@')[0] || 'Ученик';
@@ -641,6 +646,7 @@ window.reportLmsError?.(e, {"section":"stats","source":"9_stats_views.js","line"
     const unit = {
       excel: 'XP',
       sql: 'XP',
+      code: 'XP',
       typing: 'WPM',
       hotkeys: 'очков',
       tests: '% · средний балл'
@@ -656,7 +662,7 @@ window.reportLmsError?.(e, {"section":"stats","source":"9_stats_views.js","line"
       }}>{initials(user)}</span><div><div className="usp-lb-name">{userName(user)}{user.id === uid && <span className="usp-badge">ВЫ</span>}</div><div className="usp-caption">{user.role === 'admin' ? 'Преподаватель' : 'Ученик'}</div></div><div className="usp-lb-value"><AnimatedNumber value={value} /><small>{unit}</small></div></div>;
     return <div className="usp-card" style={{
       marginTop: 0
-    }}><div className="usp-section-head"><div><h3>Вместе двигаться интереснее</h3><p className="usp-caption">Топ-50 · одинаковый результат — одинаковое место</p></div></div><div className="usp-lb-top"><Tabs value={category} onChange={setCategory} tabs={TABS.slice(0, 5).map(({
+    }}><div className="usp-section-head"><div><h3>Вместе двигаться интереснее</h3><p className="usp-caption">Топ-50 · одинаковый результат — одинаковое место</p></div></div><div className="usp-lb-top"><Tabs value={category} onChange={setCategory} tabs={TABS.filter(t => t.id !== 'leaderboard').map(({
           id,
           label
         }) => ({
@@ -752,6 +758,7 @@ window.reportLmsError?.(e, {"section":"stats","source":"9_stats_views.js","line"
   }) {
     const excel = userData?.excelProgress || {},
       sql = userData?.sqlProgress || {},
+      code = userData?.codeProgress || {},
       typing = userData?.typingProgress || {},
       hot = userData?.hotkeyProgress || {};
     const content = {
@@ -824,6 +831,41 @@ window.reportLmsError?.(e, {"section":"stats","source":"9_stats_views.js","line"
           value: Array.isArray(sql.customLessons) ? sql.customLessons.length : 0,
           note: 'Создано с ИИ-учителем',
           icon: 'sql'
+        }]
+      },
+      code: {
+        icon: 'code',
+        title: 'От первого тега — до Full-Stack',
+        text: 'Освоенные команды HTML5, CSS3, JavaScript и опыт XP в VS School.',
+        count: Array.isArray(code.completed) ? code.completed.length : 0,
+        countLabel: 'Освоено команд',
+        hint: 'Выбери любую команду из каталога 215 тем или сгенерируй персональный урок через Магию ИИ.',
+        value: Math.min(num(code.totalCommands, 215), Array.isArray(code.completed) ? code.completed.length : 0),
+        max: num(code.totalCommands, 215),
+        display: Math.min(100, Math.round(((Array.isArray(code.completed) ? code.completed.length : 0) / Math.max(1, num(code.totalCommands, 215))) * 100)),
+        unit: '% базы VS School',
+        ringNote: `Освоено команд: ${Array.isArray(code.completed) ? code.completed.length : 0} из ${num(code.totalCommands, 215)} · Уровень ${1 + Math.floor(num(code.xp) / 500)}.`,
+        metrics: [{
+          label: 'Освоено команд',
+          value: Array.isArray(code.completed) ? code.completed.length : 0,
+          note: 'HTML5, CSS3, JS и DOM',
+          icon: 'check'
+        }, {
+          label: 'Опыт VS School',
+          value: num(code.xp),
+          unit: 'XP',
+          note: 'Накоплено в тренажёре кода',
+          icon: 'spark'
+        }, {
+          label: 'Уровень',
+          value: 1 + Math.floor(num(code.xp) / 500),
+          note: 'Каждые 500 XP — новый уровень',
+          icon: 'cup'
+        }, {
+          label: 'Серия решений',
+          value: num(code.streak),
+          note: 'Успешных проверок подряд',
+          icon: 'code'
         }]
       },
       typing: {

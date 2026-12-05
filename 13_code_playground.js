@@ -971,6 +971,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
     const [consoleLogs, setConsoleLogs] = useState([]);
 
     const [hintLvl, setHintLvl] = useState(0);
+    const [hintsEnabled, setHintsEnabled] = useState(true);
     const [checkRes, setCheckRes] = useState(null);
     const [isChecking, setIsChecking] = useState(false);
     const [masteryCount, setMasteryCount] = useState(0);
@@ -1036,12 +1037,16 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
       cloudReadyRef.current = false;
       if (!activeUid || !window.db) {
         setProgress({ xp: 0, completed: [], streak: 0 });
+        setHintsEnabled(true);
         cloudReadyRef.current = true;
         return;
       }
       const ref = window.db.collection('users').doc(activeUid);
       const apply = d => {
         if (d?.nickname) setUserInfo(prev => ({ ...prev, name: d.nickname }));
+        const allowHints = d?.codeHintsEnabled !== false;
+        setHintsEnabled(allowHints);
+        if (!allowHints) setHintLvl(0);
         const cp = d?.codeProgress || {};
         setProgress({
           xp: Math.max(0, Number(cp.xp) || 0),
@@ -1732,7 +1737,7 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
                   )
                 ),
 
-                hintLvl > 0 && React.createElement("div", { className: "vse-hint-box" },
+                hintsEnabled && hintLvl > 0 && React.createElement("div", { className: "vse-hint-box" },
                   (lesson.hints?.[lang] || lesson.hints?.ru || []).slice(0, hintLvl).map((h, i) => React.createElement("div", { key: i },
                     React.createElement("strong", null, `${ui('Подсказка', 'Hint', 'Ёрдам')} ${i + 1}: `), h
                   )),
@@ -1757,7 +1762,7 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
                 React.createElement("div", { className: "vse-actions" },
                   React.createElement("button", { type: "button", className: "vs-btn", onClick: () => loadLessonFor(activeItem, true) },
                     React.createElement(SIcon, { name: "refresh", size: 14 }), ui('Другая задача', 'New task', 'Бошқа вазифа')),
-                  React.createElement("button", { type: "button", className: "vs-btn", disabled: hintLvl >= 3, onClick: () => setHintLvl(h => Math.min(3, h + 1)) },
+                  hintsEnabled && React.createElement("button", { type: "button", className: "vs-btn", disabled: hintLvl >= 3, onClick: () => setHintLvl(h => Math.min(3, h + 1)) },
                     React.createElement(SIcon, { name: "bulb", size: 14 }), `${ui('Подсказка', 'Hint', 'Ёрдам')} ${hintLvl > 0 ? `(${hintLvl}/3)` : ''}`),
                   React.createElement("button", { type: "button", className: "vs-btn vs-primary", disabled: isChecking, onClick: checkPractice },
                     React.createElement(SIcon, { name: "check", size: 15 }), isChecking ? ui('Проверяем…', 'Checking…', 'Текширилмоқда…') : ui('Проверить решение', 'Check solution', 'Текшириш'))
@@ -1821,7 +1826,7 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
                     React.createElement("div", { className: "vsx-keys" },
                       React.createElement("span", null, React.createElement("kbd", null, "Ctrl"), "+", React.createElement("kbd", null, "Enter"), ui('запуск', 'run', 'ишга тушириш')),
                       React.createElement("span", null, React.createElement("kbd", null, "Tab"), ui('отступ', 'indent', 'чекиниш')),
-                      React.createElement("span", null, React.createElement("kbd", null, "💡"), ui('3 подсказки', '3 hints', '3 та ёрдам'))
+                      hintsEnabled && React.createElement("span", null, React.createElement("kbd", null, React.createElement(SIcon, { name: "bulb", size: 11 })), ui('3 подсказки', '3 hints', '3 та ёрдам'))
                     ),
                     React.createElement("div", { className: "vsx-master" },
                       React.createElement("span", null, ui('Освоение', 'Mastery', 'Ўзлаштириш')),

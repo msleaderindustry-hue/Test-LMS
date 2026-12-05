@@ -431,6 +431,10 @@ function _extends() {
     id: 'sql',
     label: 'SQL Lab',
     icon: 'code'
+  }, {
+    id: 'code',
+    label: 'VS School',
+    icon: 'code'
   }];
   const KEY_LABELS = {
     level: 'Уровень',
@@ -663,6 +667,7 @@ function _extends() {
     const activity = await loadActivity(user);
     const excel = user.excelProgress || {},
       sql = user.sqlProgress || {},
+      code = user.codeProgress || {},
       typing = user.typingProgress || {},
       hotkeys = user.hotkeyProgress || {};
     const avg = average(user);
@@ -681,10 +686,10 @@ function _extends() {
       rows: [['Параметр', 'Значение'], ['Ученик', nameOf(user)], ['UID', user.id || user.uid || ''], ['Email', str(user.email)], ['Роль', user.role === 'admin' ? 'Администратор' : 'Студент'], ['Статус', user.isBanned ? 'Заблокирован' : 'Активен'], ['Регистрация', registered ? cellValue(registered) : 'Нет данных'], ['Последний вход', lastLogin ? cellValue(lastLogin) : 'Нет данных'], ['Последний запуск платформы', lastVisit ? cellValue(lastVisit) : 'Нет данных'], ['Последняя активность', lastSeen ? cellValue(lastSeen) : 'Нет данных'], ['Выгружено', new Date().toLocaleString('ru-RU')], ['Разделы отчёта', names.join(', ')]]
     }, {
       name: 'Доступы',
-      rows: [['Настройка', 'Значение'], ...AVAILABLE_MODULES.map(module => [`Модуль · ${module.label}`, modulesOf(user).includes(module.id) ? 'Открыт' : 'Закрыт']), ['Подсказки Excel', user.excelHintsEnabled !== false ? 'Включены' : 'Отключены'], ['Подсказки горячих клавиш', user.hotkeyHintsEnabled !== false ? 'Включены' : 'Отключены'], ['Контакты чата', mode === 'all' ? 'Все пользователи' : mode === 'teachers' ? 'Только преподаватели' : 'Только выбранные'], ['Разрешённые контакты', mode === 'selected' ? allowedNames.join(', ') || 'Никто' : 'Определяются режимом']]
+      rows: [['Настройка', 'Значение'], ...AVAILABLE_MODULES.map(module => [`Модуль · ${module.label}`, modulesOf(user).includes(module.id) ? 'Открыт' : 'Закрыт']), ['Подсказки Excel', user.excelHintsEnabled !== false ? 'Включены' : 'Отключены'], ['Подсказки горячих клавиш', user.hotkeyHintsEnabled !== false ? 'Включены' : 'Отключены'], ['Подсказки VS School', user.codeHintsEnabled !== false ? 'Включены' : 'Отключены'], ['Контакты чата', mode === 'all' ? 'Все пользователи' : mode === 'teachers' ? 'Только преподаватели' : 'Только выбранные'], ['Разрешённые контакты', mode === 'selected' ? allowedNames.join(', ') || 'Никто' : 'Определяются режимом']]
     }, {
       name: 'Сводка статистики',
-      rows: [['Показатель', 'Значение'], ['Тесты · попыток', array(user.testHistory).length], ['Тесты · средний результат', avg === null ? 'Нет данных' : `${avg}%`], ['Тесты · назначено', testsOf(user).length], ['Excel · уровень', number(excel.level, 1)], ['Excel · XP', number(excel.xp)], ['Excel · пройдено', Array.isArray(excel.completedLessons) ? excel.completedLessons.length : number(excel.completedLessons)], ['Excel · серия', number(excel.streak)], ['SQL · пройдено уроков', Array.isArray(sql.solved) ? sql.solved.length : 0], ['SQL · XP', number(sql.xp)], ['SQL · лучший экзамен', `${number(sql.bestExam)}%`], ['Печать · лучшая скорость WPM', number(typing.maxWpm)], ['Печать · лучшее комбо', number(typing.maxCombo)], ['Печать · тренировок', number(typing.testsCompleted)], ['Горячие клавиши · очков', number(hotkeys.totalScore)], ['Горячие клавиши · лучший результат', number(hotkeys.maxScore)], ['Горячие клавиши · сессий', number(hotkeys.sessionsPlayed)], ['Событий активности в отчёте', activity.length]]
+      rows: [['Показатель', 'Значение'], ['Тесты · попыток', array(user.testHistory).length], ['Тесты · средний результат', avg === null ? 'Нет данных' : `${avg}%`], ['Тесты · назначено', testsOf(user).length], ['Excel · уровень', number(excel.level, 1)], ['Excel · XP', number(excel.xp)], ['Excel · пройдено', Array.isArray(excel.completedLessons) ? excel.completedLessons.length : number(excel.completedLessons)], ['Excel · серия', number(excel.streak)], ['SQL · пройдено уроков', Array.isArray(sql.solved) ? sql.solved.length : 0], ['SQL · XP', number(sql.xp)], ['SQL · лучший экзамен', `${number(sql.bestExam)}%`], ['VS School · освоено команд', Array.isArray(code.completed) ? code.completed.length : 0], ['VS School · XP', number(code.xp)], ['VS School · серия', number(code.streak)], ['Печать · лучшая скорость WPM', number(typing.maxWpm)], ['Печать · лучшее комбо', number(typing.maxCombo)], ['Печать · тренировок', number(typing.testsCompleted)], ['Горячие клавиши · очков', number(hotkeys.totalScore)], ['Горячие клавиши · лучший результат', number(hotkeys.maxScore)], ['Горячие клавиши · сессий', number(hotkeys.sessionsPlayed)], ['Событий активности в отчёте', activity.length]]
     }, activitySheet(activity)];
     if (chosen.includes('tests')) sheets.push(tableSheet('Тесты · история', user.testHistory), tableSheet('Тесты · назначенные', testsOf(user).map(t => ({
       id: String(t.id),
@@ -695,6 +700,7 @@ function _extends() {
     if (chosen.includes('typing')) sheets.push(...objectSheets('Печать', user.typingProgress));
     if (chosen.includes('excel')) sheets.push(...objectSheets('Excel', user.excelProgress));
     if (chosen.includes('sql')) sheets.push(...objectSheets('SQL Lab', user.sqlProgress));
+    if (chosen.includes('code')) sheets.push(...objectSheets('VS School', user.codeProgress));
     const url = URL.createObjectURL(buildXlsx(sheets)),
       link = document.createElement('a');
     const who = nameOf(user).split('@')[0].replace(/[^\p{L}\p{N}_-]+/gu, '_').slice(0, 40) || 'user';
@@ -1491,6 +1497,7 @@ function _extends() {
     }
     if ('hotkeyHintsEnabled' in patch) out.push(`Подсказки горячих клавиш: ${patch.hotkeyHintsEnabled ? 'включены' : 'выключены'}`);
     if ('excelHintsEnabled' in patch) out.push(`Подсказки Excel: ${patch.excelHintsEnabled ? 'включены' : 'выключены'}`);
+    if ('codeHintsEnabled' in patch) out.push(`Подсказки VS School: ${patch.codeHintsEnabled ? 'включены' : 'выключены'}`);
     if ('assignedTests' in patch) {
       const old = testsOf(current),
         next = array(patch.assignedTests);
@@ -1504,7 +1511,7 @@ function _extends() {
       selected: 'выбранные'
     }[patch.chatContactMode] || 'изменены'}`);
     if ('chatAllowedUsers' in patch) out.push(`Выбранных контактов: ${array(patch.chatAllowedUsers).length}`);
-    [['testHistory', 'Тесты'], ['excelProgress', 'Excel'], ['sqlProgress', 'SQL Lab'], ['typingProgress', 'Печать'], ['hotkeyProgress', 'Хоткеи']].forEach(([key, label]) => {
+    [['testHistory', 'Тесты'], ['excelProgress', 'Excel'], ['sqlProgress', 'SQL Lab'], ['codeProgress', 'VS School'], ['typingProgress', 'Печать'], ['hotkeyProgress', 'Хоткеи']].forEach(([key, label]) => {
       if (key in patch) out.push(`${label}: статистика сброшена`);
     });
     return out.slice(0, 20);
@@ -1519,6 +1526,7 @@ function _extends() {
     onModule,
     onHints,
     onHotkeyHints,
+    onCodeHints,
     onImport,
     onRemove,
     onExport,
@@ -1536,12 +1544,14 @@ function _extends() {
       hotkeys: `${number((user.hotkeyProgress || {}).sessionsPlayed)} сессий`,
       typing: `${number((user.typingProgress || {}).testsCompleted)} тренировок`,
       excel: `${number((user.excelProgress || {}).level, 1)} уровень · ${number((user.excelProgress || {}).xp)} XP`,
-      sql: `${array((user.sqlProgress || {}).solved).length} уроков · ${number((user.sqlProgress || {}).xp)} XP · экзамен ${number((user.sqlProgress || {}).bestExam)}%`
+      sql: `${array((user.sqlProgress || {}).solved).length} уроков · ${number((user.sqlProgress || {}).xp)} XP · экзамен ${number((user.sqlProgress || {}).bestExam)}%`,
+      code: `${array((user.codeProgress || {}).completed).length} команд · ${number((user.codeProgress || {}).xp)} XP`
     };
     const tests = testsOf(user),
       avg = average(user);
     const excel = user.excelProgress || {},
       sql = user.sqlProgress || {},
+      code = user.codeProgress || {},
       typing = user.typingProgress || {},
       hotkeys = user.hotkeyProgress || {};
     const contactMode = chatModeOf(user),
@@ -1681,6 +1691,24 @@ function _extends() {
     }, "\u041F\u043E\u0434\u0441\u043A\u0430\u0437\u043A\u0438 \u0433\u043E\u0440\u044F\u0447\u0438\u0445 \u043A\u043B\u0430\u0432\u0438\u0448", /*#__PURE__*/React.createElement("small", null, user.hotkeyHintsEnabled !== false ? 'Кнопка подсказки доступна ученику' : 'Кнопка скрыта во время тренировки')), /*#__PURE__*/React.createElement("span", {
       className: "adm-switch",
       "aria-hidden": "true"
+    }))), /*#__PURE__*/React.createElement("div", {
+      className: "adm-setting"
+    }, /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      role: "switch",
+      "aria-label": "Подсказки VS School",
+      "aria-checked": user.codeHintsEnabled !== false,
+      disabled: busy,
+      className: `adm-module ${user.codeHintsEnabled !== false ? 'on' : ''}`,
+      onClick: () => onCodeHints(user.codeHintsEnabled === false)
+    }, /*#__PURE__*/React.createElement(AdminIcon, {
+      name: "code",
+      size: 19
+    }), /*#__PURE__*/React.createElement("span", {
+      className: "adm-module-name"
+    }, "Подсказки VS School", /*#__PURE__*/React.createElement("small", null, user.codeHintsEnabled !== false ? 'Кнопка «Подсказка» доступна в тренажёре кода' : 'Режим проверки — подсказки в VS School отключены')), /*#__PURE__*/React.createElement("span", {
+      className: "adm-switch",
+      "aria-hidden": "true"
     }))), user.isBanned && /*#__PURE__*/React.createElement("div", {
       className: "adm-note"
     }, /*#__PURE__*/React.createElement(AdminIcon, {
@@ -1732,6 +1760,13 @@ function _extends() {
       name: "code",
       size: 16
     }), "SQL Lab"), /*#__PURE__*/React.createElement("strong", null, array(sql.solved).length, /*#__PURE__*/React.createElement("small", null, "уроков")), /*#__PURE__*/React.createElement("p", null, number(sql.xp), " XP · ИИ-уроков: ", array(sql.customLessons).length), /*#__PURE__*/React.createElement("p", null, "Лучший экзамен: ", number(sql.bestExam), "%")), /*#__PURE__*/React.createElement("div", {
+      className: "adm-stat"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "adm-stat-title"
+    }, /*#__PURE__*/React.createElement(AdminIcon, {
+      name: "code",
+      size: 16
+    }), "VS School"), /*#__PURE__*/React.createElement("strong", null, array(code.completed).length, /*#__PURE__*/React.createElement("small", null, "команд")), /*#__PURE__*/React.createElement("p", null, number(code.xp), " XP · Уровень: ", 1 + Math.floor(number(code.xp) / 500)), /*#__PURE__*/React.createElement("p", null, "Серия: ", number(code.streak))), /*#__PURE__*/React.createElement("div", {
       className: "adm-stat"
     }, /*#__PURE__*/React.createElement("div", {
       className: "adm-stat-title"
@@ -1800,7 +1835,7 @@ function _extends() {
       size: 18
     }), /*#__PURE__*/React.createElement("span", {
       className: "adm-module-name"
-    }, "\u0412\u0441\u0435 \u0440\u0430\u0437\u0434\u0435\u043B\u044B", /*#__PURE__*/React.createElement("small", null, "\u0422\u0435\u0441\u0442\u044B, \u0445\u043E\u0442\u043A\u0435\u0438, \u043F\u0435\u0447\u0430\u0442\u044C, Excel \u0438 SQL Lab")), /*#__PURE__*/React.createElement("span", {
+    }, "\u0412\u0441\u0435 \u0440\u0430\u0437\u0434\u0435\u043B\u044B", /*#__PURE__*/React.createElement("small", null, "Тесты, хоткеи, печать, Excel, SQL Lab и VS School")), /*#__PURE__*/React.createElement("span", {
       className: "adm-check"
     }, /*#__PURE__*/React.createElement(AdminIcon, {
       name: "check",
@@ -3982,6 +4017,14 @@ function _extends() {
             resetAt: Date.now(),
             updatedAt: Date.now()
           };
+          if (job.parts.includes('code')) patch.codeProgress = {
+            xp: 0,
+            completed: [],
+            streak: 0,
+            totalCommands: 215,
+            resetAt: Date.now(),
+            updatedAt: Date.now()
+          };
           if (job.parts.includes('typing')) patch.typingProgress = {
             maxWpm: 0,
             maxCombo: 0,
@@ -4255,6 +4298,9 @@ function _extends() {
       onHotkeyHints: enabled => quick(() => ({
         hotkeyHintsEnabled: enabled
       }), 'Настройка подсказок сохранена'),
+      onCodeHints: enabled => quick(() => ({
+        codeHintsEnabled: enabled
+      }), 'Настройка подсказок VS School сохранена'),
       onChatMode: mode => quick(() => ({
         chatContactMode: mode
       }), 'Настройки чата сохранены'),
