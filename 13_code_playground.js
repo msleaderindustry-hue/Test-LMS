@@ -9,7 +9,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 
   const WEB_DATABASE = {"HTML · Текст и заголовки": [["<h1>–<h6>", "html", "easy", "Заголовки 6 уровней"], ["<p>", "html", "easy", "Абзац текста"], ["<span>", "html", "easy", "Строчный контейнер"], ["<strong>", "html", "easy", "Важный жирный текст"], ["<em>", "html", "easy", "Логический курсив"], ["<mark>", "html", "easy", "Выделение маркером"], ["<small>", "html", "easy", "Мелкий примечательный текст"], ["<blockquote>", "html", "easy", "Блочная цитата"], ["<q>", "html", "easy", "Строчная цитата"], ["<code>", "html", "easy", "Фрагмент кода"], ["<pre>", "html", "easy", "Предформатированный текст"], ["<br>", "html", "easy", "Перенос строки"], ["<hr>", "html", "easy", "Горизонтальный разделитель"], ["<abbr>", "html", "medium", "Аббревиатура с title"], ["<time>", "html", "medium", "Машиночитаемая дата/время"], ["<sup>", "html", "easy", "Верхний индекс (степень)"], ["<sub>", "html", "easy", "Нижний индекс (формула)"], ["<del> / <ins>", "html", "medium", "Удалённый и добавленный текст"]], "HTML · Списки, ссылки и медиа": [["<ul>", "html", "easy", "Маркированный список"], ["<ol>", "html", "easy", "Нумерованный список"], ["<li>", "html", "easy", "Пункт списка"], ["<dl> / <dt> / <dd>", "html", "medium", "Список определений"], ["<a>", "html", "easy", "Гиперссылка и якорь"], ["<img>", "html", "easy", "Изображение (src, alt)"], ["<picture>", "html", "medium", "Адаптивные изображения"], ["<figure>", "html", "easy", "Контейнер иллюстрации"], ["<figcaption>", "html", "easy", "Подпись к figure"], ["<svg>", "html", "medium", "Векторная графика"], ["<audio>", "html", "medium", "Аудиоплеер HTML5"], ["<video>", "html", "medium", "Видеоплеер HTML5"], ["<source>", "html", "medium", "Источник медиафайла"], ["<iframe>", "html", "medium", "Встроенный фрейм"], ["<canvas>", "html", "hard", "Холст для 2D/3D графики"], ["<map> / <area>", "html", "hard", "Карта кликабельных областей"], ["<embed>", "html", "medium", "Встраивание внешнего контента"]], "HTML · Таблицы и формы": [["<table>", "html", "easy", "Таблица данных"], ["<thead>", "html", "easy", "Шапка таблицы"], ["<tbody>", "html", "easy", "Основное тело таблицы"], ["<tfoot>", "html", "medium", "Итоговая строка таблицы"], ["<tr>", "html", "easy", "Строка таблицы"], ["<th>", "html", "easy", "Ячейка-заголовок"], ["<td>", "html", "easy", "Ячейка данных"], ["<caption>", "html", "easy", "Название таблицы"], ["<form>", "html", "easy", "Форма отправки данных"], ["<label>", "html", "easy", "Подпись к полю формы"], ["<input>", "html", "easy", "Поле ввода (text/email/...)"], ["<textarea>", "html", "easy", "Многострочное текстовое поле"], ["<select>", "html", "easy", "Выпадающий список"], ["<option>", "html", "easy", "Пункт выпадающего списка"], ["<optgroup>", "html", "medium", "Группа пунктов в select"], ["<button>", "html", "easy", "Интерактивная кнопка"], ["<fieldset>", "html", "medium", "Группа полей формы"], ["<legend>", "html", "medium", "Заголовок fieldset"], ["<datalist>", "html", "medium", "Автодополнение для input"], ["<progress>", "html", "medium", "Индикатор выполнения"], ["<meter>", "html", "medium", "Шкала измерения значения"]], "HTML · Семантика и атрибуты": [["<header>", "html", "easy", "Шапка сайта или секции"], ["<nav>", "html", "easy", "Навигационное меню"], ["<main>", "html", "easy", "Главный контент страницы"], ["<section>", "html", "easy", "Тематический раздел"], ["<article>", "html", "easy", "Независимая карточка/статья"], ["<aside>", "html", "easy", "Боковая панель"], ["<footer>", "html", "easy", "Подвал страницы"], ["<div>", "html", "easy", "Универсальный блочный контейнер"], ["<details>", "html", "easy", "Раскрывающийся спойлер"], ["<summary>", "html", "easy", "Заголовок спойлера details"], ["<dialog>", "html", "medium", "Нативное модальное окно"], ["<template>", "html", "hard", "HTML-шаблон для JS"], ["class / id", "html", "easy", "Идентификация для CSS и JS"], ["data-*", "html", "medium", "Пользовательские атрибуты"], ["aria-label", "html", "medium", "Доступность для скринридеров"], ["<meta>", "html", "medium", "Метаданные и viewport"]], "CSS · Текст, шрифты и цвета": [["color", "css", "easy", "Цвет текста"], ["background", "css", "easy", "Фон элемента (цвет/градиент)"], ["background-color", "css", "easy", "Сплошной цвет фона"], ["background-image", "css", "medium", "Фоновая картинка или градиент"], ["background-size", "css", "medium", "Масштаб фона (cover/contain)"], ["linear-gradient()", "css", "medium", "Линейный градиент"], ["radial-gradient()", "css", "medium", "Радиальный градиент"], ["font-family", "css", "easy", "Семейство шрифтов"], ["font-size", "css", "easy", "Размер шрифта"], ["font-weight", "css", "easy", "Жирность начертания (100–900)"], ["font-style", "css", "easy", "Курсив / обычный стиль"], ["line-height", "css", "easy", "Межстрочный интервал"], ["letter-spacing", "css", "easy", "Межбуквенный интервал"], ["text-align", "css", "easy", "Выравнивание текста"], ["text-decoration", "css", "easy", "Подчёркивание и линии текста"], ["text-transform", "css", "easy", "Регистр букв (uppercase)"], ["text-overflow", "css", "medium", "Многоточие при обрезке"], ["opacity", "css", "easy", "Прозрачность элемента (0..1)"]], "CSS · Блочная модель и позиция": [["width / height", "css", "easy", "Ширина и высота блока"], ["min-width / max-width", "css", "easy", "Ограничения ширины"], ["padding", "css", "easy", "Внутренний отступ"], ["margin", "css", "easy", "Внешний отступ"], ["border", "css", "easy", "Рамка вокруг блока"], ["border-radius", "css", "easy", "Скругление углов"], ["outline", "css", "medium", "Внешняя обводка фокуса"], ["box-sizing", "css", "easy", "Расчёт ширины (border-box)"], ["display", "css", "easy", "Тип отображения блока"], ["position: relative", "css", "medium", "Относительное позиционирование"], ["position: absolute", "css", "medium", "Абсолютное позиционирование"], ["position: fixed", "css", "medium", "Фиксация к окну браузера"], ["position: sticky", "css", "medium", "Липкий блок при скролле"], ["top / right / bottom / left", "css", "medium", "Координаты смещения"], ["z-index", "css", "medium", "Порядок наложения слоёв"], ["overflow", "css", "easy", "Поведение переполнения (hidden/auto)"], ["aspect-ratio", "css", "medium", "Соотношение сторон блока"], ["object-fit", "css", "medium", "Вписывание фото (cover/contain)"]], "CSS · Flexbox и Grid": [["display: flex", "css", "easy", "Включение Flexbox-контейнера"], ["flex-direction", "css", "easy", "Направление оси (row/column)"], ["flex-wrap", "css", "easy", "Перенос элементов на строки"], ["justify-content", "css", "easy", "Выравнивание по главной оси"], ["align-items", "css", "easy", "Выравнивание по поперечной оси"], ["align-self", "css", "medium", "Личное выравнивание элемента"], ["flex", "css", "medium", "Сокращение grow / shrink / basis"], ["flex-grow", "css", "medium", "Растяжение свободного места"], ["order", "css", "medium", "Порядок элемента без правки HTML"], ["gap", "css", "easy", "Отступ между элементами сетки"], ["display: grid", "css", "medium", "Включение CSS Grid-сетки"], ["grid-template-columns", "css", "medium", "Колонки сетки (fr, repeat)"], ["grid-template-rows", "css", "medium", "Строки сетки"], ["grid-column", "css", "medium", "Объединение колонок (span)"], ["grid-row", "css", "medium", "Объединение строк"], ["grid-template-areas", "css", "hard", "Именованные зоны макета"], ["place-items", "css", "easy", "Центрирование в Grid одной строкой"], ["repeat() / minmax()", "css", "hard", "Автоадаптивные колонки Grid"]], "CSS · Эффекты, анимации и адаптив": [["box-shadow", "css", "easy", "Тень вокруг блока"], ["text-shadow", "css", "easy", "Тень текста"], ["filter", "css", "medium", "Фильтры (blur, brightness)"], ["backdrop-filter", "css", "medium", "Размытие фона (стекло)"], ["transform", "css", "medium", "Сдвиг, поворот, масштаб"], ["transition", "css", "easy", "Плавный переход стилей"], ["@keyframes", "css", "medium", "Ключевые кадры анимации"], ["animation", "css", "medium", "Запуск анимации keyframes"], [":hover", "css", "easy", "Стиль при наведении курсора"], [":focus", "css", "easy", "Стиль активного фокуса"], [":active", "css", "easy", "Стиль в момент нажатия"], [":nth-child()", "css", "medium", "Выбор элемента по номеру"], ["::before / ::after", "css", "medium", "Псевдоэлементы контента"], [":root / var()", "css", "medium", "CSS-переменные палитры"], ["@media", "css", "medium", "Медиазапросы для адаптива"], ["clamp()", "css", "hard", "Плавный адаптивный размер"], ["calc()", "css", "medium", "Математика внутри CSS"], ["cursor", "css", "easy", "Вид курсора (pointer)"]], "JS · Основы, условия и функции": [["const", "js", "easy", "Константа (неизменяемая ссылка)"], ["let", "js", "easy", "Изменяемая переменная"], ["typeof", "js", "easy", "Определение типа значения"], ["Шаблонные строки", "js", "easy", "Подстановка `${...}` в ``"], ["if / else", "js", "easy", "Условное ветвление"], ["Тернарный ? :", "js", "easy", "Короткое условие в строку"], ["switch / case", "js", "medium", "Выбор по точному совпадению"], ["&& / || / !", "js", "easy", "Логические И, ИЛИ, НЕ"], ["=== / !==", "js", "easy", "Строгое сравнение с типом"], ["?? (Nullish)", "js", "medium", "Значение по умолчанию для null"], ["?. (Optional Chaining)", "js", "medium", "Безопасный доступ к полям"], ["try / catch", "js", "medium", "Перехват и обработка ошибок"], ["throw new Error", "js", "medium", "Генерация собственной ошибки"], ["function", "js", "easy", "Объявление функции и return"], ["=> (Стрелочная)", "js", "easy", "Краткий синтаксис функции ES6"], ["Параметры по умолчанию", "js", "easy", "Значения аргументов по умолчанию"], ["...spread / ...rest", "js", "medium", "Распаковка и сбор аргументов"], ["Деструктуризация", "js", "medium", "Быстрое извлечение из {} и []"]], "JS · Циклы, массивы и объекты": [["for", "js", "easy", "Классический цикл со счётчиком"], ["for...of", "js", "easy", "Перебор значений массива"], ["for...in", "js", "medium", "Перебор ключей объекта"], ["while", "js", "easy", "Цикл с проверкой условия"], ["Array.push / pop", "js", "easy", "Добавить/удалить с конца"], ["Array.shift / unshift", "js", "easy", "Удалить/добавить в начало"], ["Array.splice()", "js", "medium", "Удаление/вставка по индексу"], ["Array.slice()", "js", "easy", "Копирование части массива"], ["Array.forEach()", "js", "easy", "Проход по каждому элементу"], ["Array.map()", "js", "medium", "Преобразование массива"], ["Array.filter()", "js", "medium", "Фильтрация по условию"], ["Array.reduce()", "js", "hard", "Свёртка массива в одно значение"], ["Array.find()", "js", "medium", "Поиск первого совпадения"], ["Array.some / every", "js", "medium", "Проверка хотя бы одного / всех"], ["Array.sort()", "js", "medium", "Сортировка массива"], ["Array.includes()", "js", "easy", "Проверка наличия элемента"], ["Object.keys / values / entries", "js", "medium", "Получение ключей и пар объекта"], ["Set / Map", "js", "hard", "Уникальные коллекции и словари"]], "JS · Строки, числа, даты и таймеры": [["String.trim()", "js", "easy", "Удаление пробелов по краям"], ["String.split()", "js", "easy", "Разбиение строки в массив"], ["Array.join()", "js", "easy", "Склейка массива в строку"], ["String.replace / replaceAll", "js", "easy", "Замена подстроки"], ["String.toUpperCase / Lower", "js", "easy", "Смена регистра символов"], ["String.includes / startsWith", "js", "easy", "Поиск подстроки в тексте"], ["String.slice()", "js", "easy", "Вырезание фрагмента строки"], ["Number / parseInt / parseFloat", "js", "easy", "Преобразование строки в число"], ["Number.toFixed()", "js", "easy", "Округление до N знаков"], ["Math.round / floor / ceil", "js", "easy", "Округление чисел"], ["Math.random()", "js", "easy", "Случайное число 0..1"], ["Math.max / min / abs", "js", "easy", "Максимум, минимум и модуль"], ["new Date()", "js", "medium", "Работа с датой и временем"], ["Date.now()", "js", "easy", "Текущее время в миллисекундах"], ["setTimeout()", "js", "medium", "Отложенный запуск функции"], ["setInterval()", "js", "medium", "Повторяющийся таймер"], ["JSON.stringify / parse", "js", "medium", "Упаковка и чтение JSON"]], "JS · DOM, события и Full-Stack API": [["document.getElementById()", "js", "easy", "Поиск элемента по id"], ["document.querySelector()", "js", "easy", "Поиск первого элемента по CSS"], ["document.querySelectorAll()", "js", "medium", "Поиск всех элементов по CSS"], ["element.textContent", "js", "easy", "Безопасная замена текста"], ["element.innerHTML", "js", "medium", "Вставка HTML-разметки"], ["element.style", "js", "easy", "Изменение inline-стилей"], ["element.classList", "js", "easy", "add / remove / toggle классов"], ["element.setAttribute()", "js", "medium", "Установка HTML-атрибута"], ["element.dataset", "js", "medium", "Чтение data-* атрибутов"], ["document.createElement()", "js", "medium", "Создание нового DOM-узла"], ["appendChild / remove", "js", "medium", "Вставка и удаление из DOM"], ["addEventListener()", "js", "easy", "Подписка на события UI"], ["e.preventDefault()", "js", "medium", "Отмена перезагрузки формы"], ["e.target.closest()", "js", "hard", "Делегирование событий"], ["new Promise()", "js", "hard", "Асинхронное обещание"], ["async / await", "js", "hard", "Современная асинхронность"], ["fetch() GET / POST", "js", "hard", "HTTP-запросы к Backend API"], ["localStorage", "js", "medium", "Локальное хранилище браузера"]]};
   const CATEGORY_META = {"HTML · Текст и заголовки": {"lang": "html", "color": "#f97316"}, "HTML · Списки, ссылки и медиа": {"lang": "html", "color": "#fb923c"}, "HTML · Таблицы и формы": {"lang": "html", "color": "#ea580c"}, "HTML · Семантика и атрибуты": {"lang": "html", "color": "#f59e0b"}, "CSS · Текст, шрифты и цвета": {"lang": "css", "color": "#38bdf8"}, "CSS · Блочная модель и позиция": {"lang": "css", "color": "#0ea5e9"}, "CSS · Flexbox и Grid": {"lang": "css", "color": "#6366f1"}, "CSS · Эффекты, анимации и адаптив": {"lang": "css", "color": "#8b5cf6"}, "JS · Основы, условия и функции": {"lang": "js", "color": "#eab308"}, "JS · Циклы, массивы и объекты": {"lang": "js", "color": "#d97706"}, "JS · Строки, числа, даты и таймеры": {"lang": "js", "color": "#10b981"}, "JS · DOM, события и Full-Stack API": {"lang": "js", "color": "#c084fc"}};
-  const SEED_LESSONS = {"<h1>–<h6>": {"name": "<h1>–<h6>", "enName": "HTML Heading Elements (Levels 1 to 6)", "lang": "html", "difficulty": "easy", "xp": 60, "def": {"ru": "Парные блочные теги <h1>–<h6> создают смысловую иерархию заголовков на веб-странице. Тег <h1> обозначает самую главную тему документа и по стандарту используется один раз на странице. Теги <h2> задают названия крупных разделов, а <h3>–<h6> — вложенные подзаголовки. Поисковые системы и программы чтения с экрана опираются именно на эту структуру, поэтому уровень заголовка нельзя выбирать только ради размера шрифта — размер всегда настраивается в CSS.", "en": "Heading elements <h1> through <h6> define six levels of section headings. <h1> is the primary page title (used once per page), <h2> defines major sections, and <h3>–<h6> create nested subheadings. Search engines and screen readers rely on this hierarchy, so never choose heading levels purely for visual size—use CSS font-size instead.", "uz": "<h1>–<h6> жуфт теглари саҳифадаги сарлавҳалар иерархиясини яратади. <h1> энг асосий сарлавҳа бўлиб, саҳифада бир марта ишлатилади. <h2> бўлимлар номини, <h3>–<h6> эса ички сарлавҳаларни белгилайди. Шрифт ўлчамини ҳар доим CSS орқали бошқаринг."}, "syntax": "<h1>Главный заголовок сайта</h1>\n<h2>Название раздела</h2>\n<h3>Заголовок карточки</h3>", "params": [["<h1>...</h1>", "Главный заголовок всей страницы (уровень 1 — самый важный)"], ["<h2>...</h2>", "Заголовки крупных логических разделов и секций (уровень 2)"], ["<h3>–<h6>", "Вложенные подзаголовки внутри разделов и карточек"]], "remember": {"ru": "У каждого заголовка обязательна закрывающая пара (</h1>), а <h1> на странице должен быть один. Не перескакивай через уровни (например, с <h1> сразу на <h4>).", "en": "Every heading tag requires a closing tag (</h1>), and keep a single <h1> per page without skipping levels.", "uz": "Ҳар бир сарлавҳа теги ёпилиши шарт (</h1>), саҳифада битта <h1> бўлиши керак."}, "taskDesc": {"ru": "Создай структуру мини-статьи во вкладке HTML: добавь главный заголовок <h1> с темой «Мой путь в Full-Stack», ниже подзаголовок раздела <h2> «План обучения» и подзаголовок <h3> «Первый шаг».", "en": "Build a mini-article outline in HTML: add an <h1> main heading, an <h2> section heading, and an <h3> subheading.", "uz": "HTML бўлимида мини-мақола тузинг: асосий <h1> сарлавҳа, <h2> бўлим сарлавҳаси ва <h3> кичик сарлавҳа қўшинг."}, "hints": {"ru": ["Тебе понадобятся три парных тега: <h1>, <h2> и <h3>.", "Каждый тег открывается <h1...> и обязательно закрывается со слешем </h1>.", "<h1>Мой путь в Full-Stack</h1>\n<h2>План обучения</h2>\n<h3>Первый шаг</h3>"], "en": ["You need three paired tags: <h1>, <h2>, and <h3>.", "Close every tag with a slash, e.g. </h1>.", "<h1>My Full-Stack Path</h1>\n<h2>Study Plan</h2>\n<h3>First Step</h3>"], "uz": ["Сизга учта жуфт тег керак: <h1>, <h2> ва <h3>.", "Ҳар бир тегни слеш билан ёпинг: </h1>.", "<h1>Full-Stack йўлим</h1>\n<h2>Ўқув режаси</h2>\n<h3>Биринчи қадам</h3>"]}, "starter": {"html": "<!-- Добавь <h1>, <h2> и <h3> ниже -->\n", "css": "body { font-family: 'Segoe UI', sans-serif; padding: 26px; background: #141122; color: #f5f0ff; }\nh1 { color: #c4a0ff; margin: 0 0 12px; font-size: 26px; }\nh2 { color: #7dd3fc; margin: 16px 0 8px; font-size: 19px; }\nh3 { color: #5eead4; margin: 12px 0 6px; font-size: 15px; }", "js": ""}, "solution": {"html": "<h1>Мой путь в Full-Stack</h1>\n<h2>План обучения</h2>\n<h3>Первый шаг: HTML5</h3>"}, "checks": [["html", "<h1\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</h1>", "Добавь непустой главный заголовок <h1>...</h1>."], ["html", "<h2\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</h2>", "Добавь подзаголовок раздела <h2>...</h2>."], ["html", "<h3\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</h3>", "Добавь подзаголовок <h3>...</h3>."]]}, "display: flex": {"name": "display: flex", "enName": "CSS Flexbox Layout Container", "lang": "css", "difficulty": "easy", "xp": 60, "def": {"ru": "Свойство display: flex превращает элемент в гибкий флекс-контейнер, а всех его прямых потомков — во флекс-элементы. По умолчанию элементы выстраиваются в одну горизонтальную строку и автоматически распределяют пространство. В связке с justify-content, align-items и gap Flexbox позволяет за пару строк идеально выровнять меню, карточки или отцентрировать любой блок по центру экрана.", "en": "Setting display: flex turns an element into a flex container and its direct children into flex items laid out along a flexible axis. Combined with justify-content, align-items, and gap, Flexbox effortlessly aligns navbars, cards, and centered layouts.", "uz": "display: flex хусусияти элементни мослашувчан флекс-контейнерга айлантиради. justify-content, align-items ва gap билан биргаликда карточкалар ва менюларни текислаш жуда осон бўлади."}, "syntax": ".row {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 16px;\n}", "params": [["flex-direction", "Направление оси: row (строка) или column (столбец)"], ["justify-content", "Выравнивание вдоль главной оси: flex-start | center | space-between"], ["align-items", "Выравнивание по поперечной оси: stretch | center | flex-start"], ["gap", "Чистый отступ между элементами (например, 12px или 16px)"]], "remember": {"ru": "display: flex всегда пишется РОДИТЕЛЮ, а не дочерним карточкам. Чтобы карточки переносились на новую строку на телефоне, добавь flex-wrap: wrap.", "en": "Always apply display: flex to the parent container, not to child items. Add flex-wrap: wrap for multi-line wrapping.", "uz": "display: flex ҳар доим ОНА контейнергa ёзилади. Янги қаторга ўтиш учун flex-wrap: wrap қўшинг."}, "taskDesc": {"ru": "Во вкладке CSS преврати контейнер .deck во флекс-контейнер: добавь display: flex, выровняй карточки по центру (justify-content: center и align-items: center) и задай расстояние gap: 16px.", "en": "In CSS, make .deck a flex container centered on both axes with a 16px gap.", "uz": "CSS да .deck контейнерини флекс қилинг, марказга текисланг ва gap: 16px қўшинг."}, "hints": {"ru": ["Добавь в .deck свойство display: flex;.", "Для центрирования напиши justify-content: center; и align-items: center;.", ".deck { min-height: 220px; display: flex; justify-content: center; align-items: center; gap: 16px; }"], "en": ["Add display: flex; inside .deck.", "Use justify-content: center; and align-items: center;.", "Add gap: 16px; to space the boxes."], "uz": [".deck ичига display: flex; ёзинг.", "justify-content: center; ва align-items: center; қўшинг.", "gap: 16px; орқали оралиқ беринг."]}, "starter": {"html": "<div class=\"deck\">\n  <div class=\"card\">HTML</div>\n  <div class=\"card\">CSS</div>\n  <div class=\"card\">JS</div>\n</div>", "css": "body { margin: 0; background: #141122; font-family: 'Segoe UI', sans-serif; }\n.deck {\n  min-height: 240px;\n  /* Напиши здесь display: flex, центрирование и gap */\n}\n.card {\n  width: 78px; height: 78px; border-radius: 16px;\n  background: linear-gradient(135deg, #a855f7, #6366f1);\n  color: #fff; font-weight: 800; display: grid; place-items: center;\n}", "js": ""}, "solution": {"css": "body { margin: 0; background: #141122; font-family: 'Segoe UI', sans-serif; }\n.deck {\n  min-height: 240px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 16px;\n}\n.card {\n  width: 78px; height: 78px; border-radius: 16px;\n  background: linear-gradient(135deg, #a855f7, #6366f1);\n  color: #fff; font-weight: 800; display: grid; place-items: center;\n}"}, "checks": [["css", "display\\s*:\\s*flex", "Добавь display: flex в правило .deck."], ["css", "justify-content\\s*:\\s*center", "Добавь justify-content: center."], ["css", "gap\\s*:", "Задай промежуток между карточками через gap."]]}, "addEventListener()": {"name": "addEventListener()", "enName": "EventTarget.addEventListener()", "lang": "js", "difficulty": "easy", "xp": 60, "def": {"ru": "Метод addEventListener() подписывает элемент страницы на конкретное событие — клик, ввод текста, нажатие клавиши или отправку формы. Когда событие происходит, браузер запускает переданную функцию-обработчик. В отличие от onclick, на один элемент можно повесить сколько угодно независимых обработчиков, не перезатирая предыдущие.", "en": "addEventListener() attaches an event handler to an element for events like click, input, keydown, or submit without overwriting other listeners.", "uz": "addEventListener() методи элементни click, input ёки keydown каби ҳодисаларга обуна қилади ва бир элементга бир нечта обработчик қўшиш имконини беради."}, "syntax": "const btn = document.querySelector('#btn');\nbtn.addEventListener('click', () => {\n  console.log('Кнопка нажата!');\n});", "params": [["type (строка)", "Имя события БЕЗ приставки on: 'click', 'input', 'keydown', 'submit'"], ["listener (функция)", "Функция-обработчик, которая выполнится при событии"], ["options (объект)", "Необязательные опции, например { once: true } — сработать один раз"]], "remember": {"ru": "Имя события пишется без «on» ('click', а не 'onclick'). Передавай саму функцию, а не её вызов со скобками.", "en": "Omit 'on' from event names ('click', not 'onclick') and pass a function reference rather than invoking it immediately.", "uz": "Ҳодиса номини «on» сиз ёзинг ('click') ва функцияни қавсларсиз узатинг."}, "taskDesc": {"ru": "Во вкладке JS повесь обработчик 'click' на кнопку #tapBtn через addEventListener(), который меняет текст элемента #msg на «Готово!» и выводит в консоль 'Клик засчитан'.", "en": "In JS, attach a 'click' listener to #tapBtn that updates #msg textContent and logs a message.", "uz": "JS да #tapBtn тугмасига addEventListener('click', ...) қўшинг ва #msg матнини янгиланг."}, "hints": {"ru": ["Используй btn.addEventListener('click', () => { ... });", "Внутри измени msg.textContent = 'Готово!' и вызови console.log('Клик засчитан').", "btn.addEventListener('click', () => {\n  msg.textContent = 'Готово!';\n  console.log('Клик засчитан');\n});"], "en": ["Call btn.addEventListener('click', () => { ... });", "Set msg.textContent = 'Done!' and call console.log().", "btn.addEventListener('click', () => { msg.textContent = 'Done!'; console.log('Clicked'); });"], "uz": ["btn.addEventListener('click', () => { ... }); ёзинг.", "msg.textContent = 'Тайёр!'; ва console.log() чақиринг.", "btn.addEventListener('click', () => { msg.textContent = 'Тайёр!'; console.log('OK'); });"]}, "starter": {"html": "<div class=\"box\">\n  <button id=\"tapBtn\">Нажми меня</button>\n  <p id=\"msg\">Ожидание клика...</p>\n</div>", "css": "body { font-family: 'Segoe UI', sans-serif; padding: 26px; background: #141122; color: #f5f0ff; }\nbutton { padding: 11px 20px; border: 0; border-radius: 12px; background: linear-gradient(120deg,#a855f7,#6366f1); color: #fff; font-weight: 700; cursor: pointer; }\np { margin-top: 14px; color: #c4b5fd; font-weight: 600; }", "js": "const btn = document.querySelector('#tapBtn');\nconst msg = document.querySelector('#msg');\n\n// Добавь addEventListener ниже\n"}, "solution": {"js": "const btn = document.querySelector('#tapBtn');\nconst msg = document.querySelector('#msg');\n\nbtn.addEventListener('click', () => {\n  msg.textContent = 'Готово!';\n  console.log('Клик засчитан');\n});"}, "checks": [["js", "addEventListener\\s*\\(\\s*['\"]click['\"]", "Вызови addEventListener('click', ...) на кнопке."], ["js", "textContent|innerText", "Измени текст элемента msg через textContent."]]}, "fetch() GET / POST": {"name": "fetch() GET / POST", "enName": "Fetch API — HTTP Requests", "lang": "js", "difficulty": "hard", "xp": 150, "def": {"ru": "Функция fetch() — современный стандарт браузера для отправки HTTP-запросов к серверу и получения данных без перезагрузки страницы. Она возвращает Promise, который разрешается в объект Response. Поскольку тело ответа приходит потоком, данные разбираются вторым шагом через await response.json(). Для POST-запросов передают объект настроек с method, headers и body: JSON.stringify(...).", "en": "fetch() sends asynchronous HTTP requests and returns a Promise resolving to a Response object. Parse JSON with await response.json() and always check response.ok.", "uz": "fetch() серверга HTTP-сўров юборади ва Promise қайтаради. Жавобни await response.json() орқали ўқийсиз ва response.ok ни текширасиз."}, "syntax": "const res = await fetch('/api/users');\nif (!res.ok) throw new Error('HTTP ' + res.status);\nconst data = await res.json();", "params": [["url", "Адрес API-эндпоинта или ресурса"], ["options.method", "HTTP-метод: 'GET' (по умолчанию), 'POST', 'PUT', 'DELETE'"], ["options.headers", "Заголовки запроса, например { 'Content-Type': 'application/json' }"], ["options.body", "Тело POST/PUT запроса в виде строки JSON.stringify(payload)"]], "remember": {"ru": "fetch() не выбрасывает ошибку при статусах 404 или 500 — он падает в catch только при обрыве сети. Всегда проверяй if (!res.ok) вручную!", "en": "fetch() only rejects on network failure, not HTTP 404/500. Always check if (!res.ok).", "uz": "fetch() 404 ёки 500 хатоларида catch га тушмайди — доимо if (!res.ok) ни текширинг."}, "taskDesc": {"ru": "Напиши во вкладке JS асинхронную функцию loadData(url), которая делает запрос через await fetch(url), проверяет res.ok, разбирает JSON через await res.json() и возвращает данные.", "en": "Write an async function loadData(url) that fetches url, checks res.ok, parses await res.json(), and returns it.", "uz": "JS да async function loadData(url) ёзинг: await fetch(url), res.ok текшируви ва await res.json()."}, "hints": {"ru": ["Объяви async function loadData(url) { ... }.", "Внутри: const res = await fetch(url); if (!res.ok) throw new Error(res.status);", "return await res.json();"], "en": ["Declare async function loadData(url) { ... }.", "Use const res = await fetch(url); and check if (!res.ok).", "Return await res.json();"], "uz": ["async function loadData(url) { ... } эълон қилинг.", "const res = await fetch(url); ва if (!res.ok) ёзинг.", "return await res.json();"]}, "starter": {"html": "<p id=\"out\">Напиши async-функцию loadData(url) во вкладке JS</p>", "css": "body { font-family: 'Segoe UI', sans-serif; padding: 24px; background: #141122; color: #c4b5fd; }", "js": "// Напиши async function loadData(url)\n"}, "solution": {"js": "async function loadData(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error('HTTP ' + res.status);\n  return await res.json();\n}\nconsole.log('loadData готова к работе');"}, "checks": [["js", "async\\s+function\\s+loadData", "Объяви async function loadData(url)."], ["js", "await\\s+fetch\\s*\\(", "Выполни запрос через await fetch(url)."], ["js", "res\\.json\\s*\\(|response\\.json\\s*\\(", "Преобразуй ответ через .json()."]]}};
+  const SEED_LESSONS = {"<h1>–<h6>": {"name": "<h1>–<h6>", "enName": "HTML Heading Elements (Levels 1 to 6)", "lang": "html", "difficulty": "easy", "xp": 60, "def": {"ru": "Парные теги <h1>–<h6> создают заголовки на веб-странице — от самого главного (<h1>) до самых мелких (<h6>). Тег <h1> обозначает главную тему всей страницы и используется один раз. Тег <h2> задаёт название крупного раздела, а <h3> — подраздела внутри него. Браузер сам отображает <h1> самым крупным, а <h3> поменьше.", "en": "Paired tags <h1> through <h6> create page headings from the main title (<h1>) down to smaller subheadings (<h6>). Use <h1> once for the main topic, <h2> for major sections, and <h3> for subsections.", "uz": "<h1>–<h6> жуфт теглари веб-саҳифада сарлавҳалар яратади. <h1> энг асосий сарлавҳа бўлиб, саҳифада бир марта ишлатилади. <h2> бўлимлар номини, <h3> эса ички сарлавҳаларни белгилайди."}, "syntax": "<h1>Моя первая страница</h1>\n<h2>О себе</h2>\n<h3>Мои интересы</h3>", "params": [["<h1>...</h1>", "Главный заголовок всей страницы (уровень 1 — самый крупный и важный)"], ["<h2>...</h2>", "Заголовок крупного раздела (уровень 2)"], ["<h3>–<h6>", "Вложенные подзаголовки внутри разделов"]], "remember": {"ru": "У каждого заголовка обязательна закрывающая пара со слешем (</h1>). Не перескакивай через уровни: после <h1> идёт <h2>, затем <h3>.", "en": "Every heading tag needs a closing tag (</h1>), and keep heading levels in order: <h1>, then <h2>, then <h3>.", "uz": "Ҳар бир сарлавҳа теги ёпилиши шарт (</h1>), даражаларни тартиб билан ишлатинг."}, "taskDesc": {"ru": "Создай структуру мини-статьи во вкладке HTML: добавь главный заголовок <h1> «Мой путь в IT», ниже заголовок раздела <h2> «План обучения» и подзаголовок <h3> «Шаг 1: HTML».", "en": "Create a mini-article outline in HTML: add an <h1> main heading, an <h2> section heading, and an <h3> subheading.", "uz": "HTML бўлимида мини-мақола тузинг: асосий <h1> сарлавҳа, <h2> бўлим сарлавҳаси ва <h3> кичик сарлавҳа қўшинг."}, "hints": {"ru": ["Тебе понадобятся три парных тега: <h1>, <h2> и <h3>.", "Каждый тег открывается <h1...> и обязательно закрывается со слешем </h1>.", "<h1>Мой путь в IT</h1>\n<h2>План обучения</h2>\n<h3>Шаг 1: HTML</h3>"], "en": ["You need three paired tags: <h1>, <h2>, and <h3>.", "Close every tag with a slash, e.g. </h1>.", "<h1>My IT Path</h1>\n<h2>Study Plan</h2>\n<h3>Step 1: HTML</h3>"], "uz": ["Сизга учта жуфт тег керак: <h1>, <h2> ва <h3>.", "Ҳар бир тегни слеш билан ёпинг: </h1>.", "<h1>IT йўлим</h1>\n<h2>Ўқув режаси</h2>\n<h3>1-қадам: HTML</h3>"]}, "starter": {"html": "<!-- Напиши <h1>, <h2> и <h3> ниже -->\n", "css": "", "js": ""}, "solution": {"html": "<h1>Мой путь в IT</h1>\n<h2>План обучения</h2>\n<h3>Шаг 1: HTML</h3>"}, "checks": [["html", "<h1\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</h1>", "Добавь непустой главный заголовок <h1>...</h1>."], ["html", "<h2\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</h2>", "Добавь заголовок раздела <h2>...</h2>."], ["html", "<h3\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</h3>", "Добавь подзаголовок <h3>...</h3>."]]}, "<p>": {"name": "<p>", "enName": "HTML Paragraph Element", "lang": "html", "difficulty": "easy", "xp": 60, "def": {"ru": "Парный тег <p> (от английского paragraph — абзац) создаёт отдельный абзац текста. Браузер автоматически ставит каждый новый <p> с новой строки и добавляет аккуратный отступ сверху и снизу, чтобы текст было удобно читать.", "en": "The paired <p> tag defines a text paragraph. Browsers automatically start each <p> on a new line with clean vertical spacing.", "uz": "<p> жуфт теги матн абзацини яратади. Браузер ҳар бир <p> ни янги қатордан бошлайди ва орасига бўш жой қўшади."}, "syntax": "<h1>О себе</h1>\n<p>Привет! Я начинаю изучать веб-разработку.</p>\n<p>Сегодня я осваиваю абзацы в HTML.</p>", "params": [["<p>", "Открывающий тег начала абзаца"], ["</p>", "Закрывающий тег конца абзаца"]], "remember": {"ru": "Каждый отдельный абзац оборачивай в свою пару <p>...</p>. Не ставь заголовки <h1> внутрь <p>.", "en": "Wrap each separate paragraph in its own <p>...</p> pair. Never nest headings inside <p>.", "uz": "Ҳар бир абзацни алоҳида <p>...</p> ичига олинг."}, "taskDesc": {"ru": "Добавь заголовок <h1> «О себе» и напиши под ним два разных абзаца с помощью тега <p>: расскажи в первом, как тебя зовут, а во втором — чему хочешь научиться.", "en": "Add an <h1> heading and two separate <p> paragraphs below it.", "uz": "<h1> сарлавҳаси ва унинг остида иккита алоҳида <p> абзац ёзинг."}, "hints": {"ru": ["Сначала напиши заголовок <h1>О себе</h1>.", "Ниже добавь два парных тега <p>...</p> с текстом внутри.", "<h1>О себе</h1>\n<p>Меня зовут Артём.</p>\n<p>Я хочу научиться делать сайты.</p>"], "en": ["Start with <h1>About Me</h1>.", "Add two <p>...</p> tags below it.", "<h1>About Me</h1>\n<p>My name is Alex.</p>\n<p>I want to build websites.</p>"], "uz": ["Аввал <h1>Ўзим ҳақимда</h1> ёзинг.", "Пастига иккита <p>...</p> қўшинг.", "<h1>Ўзим ҳақимда</h1>\n<p>Менинг исмим Али.</p>\n<p>Мен сайт яратишни ўрганмоқчиман.</p>"]}, "starter": {"html": "<!-- Напиши заголовок <h1> и два абзаца <p> -->\n", "css": "", "js": ""}, "solution": {"html": "<h1>О себе</h1>\n<p>Привет! Я изучаю HTML шаг за шагом.</p>\n<p>Моя цель — создать свой первый сайт.</p>"}, "checks": [["html", "<h1\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</h1>", "Добавь заголовок <h1>...</h1>."], ["html", "(<p\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</p>[\\s\\S]*?){2}", "Добавь минимум два непустых абзаца <p>...</p>."]]}, "<strong>": {"name": "<strong>", "enName": "Strong Importance Text Element", "lang": "html", "difficulty": "easy", "xp": 60, "def": {"ru": "Парный тег <strong> выделяет самые важные слова внутри текста. Браузер автоматически показывает такой текст жирным шрифтом. Тег <strong> обычно пишется прямо внутри абзаца <p> вокруг ключевого слова или фразы.", "en": "The <strong> tag marks important words inside text and renders them in bold. It is placed inline inside paragraphs like <p>.", "uz": "<strong> теги матн ичидаги муҳим сўзларни қалин (жирный) қилиб ажратиб кўрсатади."}, "syntax": "<p>Главное правило: <strong>практикуйся каждый день</strong>!</p>", "params": [["<strong>...</strong>", "Выделяет важную часть фразы жирным начертанием"]], "remember": {"ru": "Тег <strong> вкладывается внутрь <p>, но закрывается строго раньше, чем </p>: <p>Текст <strong>важно</strong>.</p>.", "en": "Always close </strong> before closing the surrounding </p>.", "uz": "<strong> тегини </p> дан олдин ёпинг."}, "taskDesc": {"ru": "Напиши абзац <p> с коротким советом для новичков и выдели в нём самое важное слово или фразу тегом <strong>.", "en": "Write a <p> paragraph with a tip and highlight the key word using <strong>.", "uz": "<p> абзацида маслаҳат ёзинг ва муҳим сўзни <strong> билан ажратинг."}, "hints": {"ru": ["Создай абзац <p>...</p>.", "Внутри него оберни важное слово в <strong>...</strong>.", "<p>Чтобы освоить HTML, нужно <strong>писать код руками</strong>.</p>"], "en": ["Create a <p>...</p> paragraph.", "Wrap the key phrase in <strong>...</strong>.", "<p>To learn HTML, <strong>practice every day</strong>.</p>"], "uz": ["<p>...</p> абзац яратинг.", "Муҳим сўзни <strong>...</strong> ичига олинг.", "<p>HTML ўрганиш учун <strong>ҳар куни машқ қилинг</strong>.</p>"]}, "starter": {"html": "<h1>Совет дня</h1>\n<!-- Добавь абзац <p> с важным словом в <strong> -->\n", "css": "", "js": ""}, "solution": {"html": "<h1>Совет дня</h1>\n<p>Чтобы быстро выучить HTML, нужно <strong>писать код каждый день</strong>.</p>"}, "checks": [["html", "<p\\b[^>]*>[\\s\\S]*?<strong\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</strong>[\\s\\S]*?</p>", "Добавь абзац <p>, внутри которого есть непустой тег <strong>...</strong>."]]}, "<a>": {"name": "<a>", "enName": "HTML Anchor (Hyperlink) Element", "lang": "html", "difficulty": "easy", "xp": 60, "def": {"ru": "Парный тег <a> (anchor — якорь) создаёт кликабельную ссылку на другой сайт или страницу. Адрес, куда ведёт ссылка, указывается в атрибуте href внутри открывающего тега, а видимый текст ссылки пишется между <a> и </a>.", "en": "The <a> tag creates a clickable hyperlink. Put the destination URL in the href attribute and the visible label between <a> and </a>.", "uz": "<a> теги босиладиган ҳавола (ссылка) яратади. Манзил href атрибутига ёзилади, кўринадиган матн эса <a> ва </a> орасида бўлади."}, "syntax": "<a href=\"https://google.com\">Открыть Google</a>\n<p>Перейти на <a href=\"https://wikipedia.org\">Википедию</a></p>", "params": [["href=\"...\"", "Обязательный атрибут — адрес страницы, на которую ведёт ссылка"], ["Текст ссылки", "Слова между <a> и </a>, на которые нажимает пользователь"]], "remember": {"ru": "Адрес внешнего сайта всегда начинается с https://, а значение атрибута href обязательно берётся в кавычки.", "en": "External URLs should start with https:// and be wrapped in quotes inside href=\"...\".", "uz": "Ташқи сайт манзили https:// билан бошланади ва қўштирноқ ичида ёзилади."}, "taskDesc": {"ru": "Создай заголовок <h2> «Полезные сайты» и добавь ниже ссылку <a> с атрибутом href=\"https://wikipedia.org\" и текстом «Открыть Википедию».", "en": "Add an <h2> heading and an <a> link with href=\"https://wikipedia.org\" and visible link text.", "uz": "<h2> сарлавҳаси ва href=\"https://wikipedia.org\" атрибутига эга <a> ҳаволасини яратинг."}, "hints": {"ru": ["Тег ссылки пишется так: <a href=\"адрес\">Текст</a>.", "Укажи href=\"https://wikipedia.org\" внутри открывающего тега <a>.", "<h2>Полезные сайты</h2>\n<a href=\"https://wikipedia.org\">Открыть Википедию</a>"], "en": ["Write a link as <a href=\"url\">Text</a>.", "Use href=\"https://wikipedia.org\".", "<h2>Useful Sites</h2>\n<a href=\"https://wikipedia.org\">Open Wikipedia</a>"], "uz": ["Ҳавола <a href=\"манзил\">Матн</a> кўринишида ёзилади.", "href=\"https://wikipedia.org\" қўшинг.", "<h2>Фойдали сайтлар</h2>\n<a href=\"https://wikipedia.org\">Википедияни очиш</a>"]}, "starter": {"html": "<!-- Добавь заголовок <h2> и ссылку <a> ниже -->\n", "css": "", "js": ""}, "solution": {"html": "<h2>Полезные сайты</h2>\n<a href=\"https://wikipedia.org\">Открыть Википедию</a>"}, "checks": [["html", "<h2\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</h2>", "Добавь заголовок <h2>...</h2>."], ["html", "<a\\b[^>]*href\\s*=\\s*['\"]https?://[^'\"]+['\"][^>]*>[\\s\\S]*?\\S[\\s\\S]*?</a>", "Добавь ссылку <a href=\"https://...\">Текст</a>."]]}, "<img>": {"name": "<img>", "enName": "HTML Image Element", "lang": "html", "difficulty": "easy", "xp": 60, "def": {"ru": "Одиночный тег <img> вставляет картинку на страницу. Закрывающий тег </img> ему НЕ нужен. У картинки два главных атрибута: src — адрес изображения, и alt — короткое описание картинки (оно показывается, если картинка не загрузилась).", "en": "The self-contained <img> tag embeds an image on the page. It needs no closing tag and uses two key attributes: src (image URL) and alt (description).", "uz": "<img> теги саҳифага расм жойлайди. У ёпилувчи тег талаб қилмайди. Иккита асосий атрибути бор: src (расм манзили) ва alt (тавсиф)."}, "syntax": "<img src=\"https://picsum.photos/320/180\" alt=\"Красивый пейзаж\">", "params": [["src=\"...\"", "Ссылка (путь) к файлу изображения"], ["alt=\"...\"", "Текстовое описание картинки для доступности и на случай ошибки загрузки"]], "remember": {"ru": "Тег <img> — одиночный, писать </img> не нужно. Всегда добавляй понятный атрибут alt.", "en": "<img> is a void tag—never write </img>, and always include a descriptive alt attribute.", "uz": "<img> якка тег — </img> ёзилмайди. Доим alt атрибутини қўшинг."}, "taskDesc": {"ru": "Добавь заголовок <h2> «Моя галерея» и вставь картинку через тег <img> с атрибутом src=\"https://picsum.photos/320/180\" и описанием в alt (например, alt=\"Случайное фото\").", "en": "Add an <h2> heading and an <img> tag with src=\"https://picsum.photos/320/180\" and a non-empty alt attribute.", "uz": "<h2> сарлавҳаси ва src ҳамда alt атрибутларига эга <img> тегини қўшинг."}, "hints": {"ru": ["Тег <img> пишется без закрывающей пары.", "Укажи два атрибута: src=\"https://picsum.photos/320/180\" и alt=\"Описание\".", "<h2>Моя галерея</h2>\n<img src=\"https://picsum.photos/320/180\" alt=\"Случайное фото\">"], "en": ["<img> does not need a closing tag.", "Include both src=\"https://picsum.photos/320/180\" and alt=\"Photo\".", "<h2>My Gallery</h2>\n<img src=\"https://picsum.photos/320/180\" alt=\"Random photo\">"], "uz": ["<img> ёпилувчи тегсиз ёзилади.", "src ва alt атрибутларини қўшинг.", "<h2>Галереям</h2>\n<img src=\"https://picsum.photos/320/180\" alt=\"Тасодифий расм\">"]}, "starter": {"html": "<!-- Добавь <h2> и картинку <img> с src и alt -->\n", "css": "", "js": ""}, "solution": {"html": "<h2>Моя галерея</h2>\n<img src=\"https://picsum.photos/320/180\" alt=\"Случайное фото\">"}, "checks": [["html", "<img\\b[^>]*src\\s*=\\s*['\"][^'\"]+['\"][^>]*>", "Добавь тег <img> с атрибутом src=\"...\"."], ["html", "<img\\b[^>]*alt\\s*=\\s*['\"][^'\"]+['\"][^>]*>", "Добавь непустой атрибут alt=\"...\" у тега <img>."]]}, "<ul>": {"name": "<ul>", "enName": "Unordered (Bulleted) List", "lang": "html", "difficulty": "easy", "xp": 60, "def": {"ru": "Парный тег <ul> (unordered list) создаёт маркированный список с точками. Сам <ul> — это обёртка для всего списка, а каждый отдельный пункт внутри него записывается в теге <li>.", "en": "The <ul> tag creates a bulleted (unordered) list container. Individual items inside <ul> are wrapped in <li> tags.", "uz": "<ul> теги нуқтали рўйхат (контейнер) яратади. Унинг ичидаги ҳар бир банд <li> теги билан ёзилади."}, "syntax": "<ul>\n  <li>Яблоки</li>\n  <li>Бананы</li>\n  <li>Апельсины</li>\n</ul>", "params": [["<ul>...</ul>", "Контейнер всего маркированного списка"], ["<li>...</li>", "Отдельный пункт списка внутри <ul>"]], "remember": {"ru": "Внутри <ul> должны находиться именно теги <li>, а не просто голый текст.", "en": "Place <li> elements directly inside <ul> rather than raw text.", "uz": "<ul> ичида фақат <li> элементлари бўлиши керак."}, "taskDesc": {"ru": "Создай маркированный список <ul> из трёх своих любимых фильмов, игр или хобби (каждый пункт оберни в <li>).", "en": "Create an unordered list <ul> with three <li> items.", "uz": "Учта <li> банддан иборат <ul> рўйхат тузинг."}, "hints": {"ru": ["Открой список тегом <ul> и закрой тегом </ul>.", "Внутри добавь три строки <li>...</li>.", "<ul>\n  <li>Шахматы</li>\n  <li>Программирование</li>\n  <li>Музыка</li>\n</ul>"], "en": ["Wrap your items in <ul>...</ul>.", "Add three <li>...</li> elements inside.", "<ul>\n  <li>Chess</li>\n  <li>Coding</li>\n  <li>Music</li>\n</ul>"], "uz": ["<ul>...</ul> очинг.", "Ичига учта <li>...</li> ёзинг.", "<ul>\n  <li>Шахмат</li>\n  <li>Дастурлаш</li>\n  <li>Мусиқа</li>\n</ul>"]}, "starter": {"html": "<h2>Мои интересы</h2>\n<!-- Создай список <ul> с тремя пунктами <li> -->\n", "css": "", "js": ""}, "solution": {"html": "<h2>Мои интересы</h2>\n<ul>\n  <li>Программирование</li>\n  <li>Шахматы</li>\n  <li>Чтение</li>\n</ul>"}, "checks": [["html", "<ul\\b[^>]*>[\\s\\S]*?</ul>", "Добавь контейнер списка <ul>...</ul>."], ["html", "(<li\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</li>[\\s\\S]*?){3}", "Добавь минимум три пункта <li>...</li> внутри списка."]]}, "<li>": {"name": "<li>", "enName": "List Item Element", "lang": "html", "difficulty": "easy", "xp": 60, "def": {"ru": "Парный тег <li> (list item) обозначает один пункт списка. Он работает внутри <ul> (маркированный список) или <ol> (нумерованный список 1, 2, 3). Внутри <li> можно писать не только текст, но и ссылки <a> или <strong>.", "en": "The <li> tag represents a single item inside a <ul> (bulleted) or <ol> (numbered) list. It can contain plain text, <strong>, or <a> links.", "uz": "<li> теги рўйхатнинг битта бандини билдиради. У <ul> ёки <ol> ичида ишлатилади."}, "syntax": "<ol>\n  <li>Изучить <strong>HTML</strong></li>\n  <li>Перейти к CSS</li>\n  <li>Освоить JavaScript</li>\n</ol>", "params": [["<li>...</li>", "Один пункт списка"], ["<ol>...</ol>", "Нумерованный список (1, 2, 3), внутри которого тоже живут <li>"]], "remember": {"ru": "Тег <li> всегда должен лежать внутри <ul> или <ol> — сам по себе его не используют.", "en": "Always nest <li> inside <ul> or <ol>.", "uz": "<li> ҳар доим <ul> ёки <ol> ичида ёзилади."}, "taskDesc": {"ru": "Сделай нумерованный список <ol> из трёх шагов твоего дня: в каждый пункт <li> добавь текст, а в одном из пунктов выдели главное слово тегом <strong>.", "en": "Create a numbered <ol> list with three <li> items and highlight one word with <strong>.", "uz": "Учта <li> бандли <ol> рақамланган рўйхат тузинг ва битта сўзни <strong> билан ажратинг."}, "hints": {"ru": ["Для нумерованного списка используй <ol>...</ol>.", "Внутри напиши три тега <li>...</li> и в одном добавь <strong>...</strong>.", "<ol>\n  <li>Проснуться вовремя</li>\n  <li>Решить <strong>задачу по HTML</strong></li>\n  <li>Погулять вечером</li>\n</ol>"], "en": ["Use <ol>...</ol> for a numbered list.", "Add three <li> items and one <strong> tag.", "<ol>\n  <li>Wake up</li>\n  <li>Practice <strong>HTML</strong></li>\n  <li>Rest</li>\n</ol>"], "uz": ["Рақамли рўйхат учун <ol>...</ol> ёзинг.", "Учта <li> ва битта <strong> қўшинг.", "<ol>\n  <li>Уйғониш</li>\n  <li><strong>HTML</strong> машқ қилиш</li>\n  <li>Дам олиш</li>\n</ol>"]}, "starter": {"html": "<h2>План на день</h2>\n<!-- Создай нумерованный список <ol> с тремя <li> -->\n", "css": "", "js": ""}, "solution": {"html": "<h2>План на день</h2>\n<ol>\n  <li>Повторить теги HTML</li>\n  <li>Выполнить <strong>практику</strong></li>\n  <li>Отдохнуть</li>\n</ol>"}, "checks": [["html", "<ol\\b[^>]*>[\\s\\S]*?</ol>", "Создай нумерованный список <ol>...</ol>."], ["html", "(<li\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</li>[\\s\\S]*?){3}", "Добавь три пункта <li>...</li>."], ["html", "<strong\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</strong>", "Выдели важное слово тегом <strong>...</strong>."]]}, "<div>": {"name": "<div>", "enName": "HTML Division (Block Container)", "lang": "html", "difficulty": "easy", "xp": 60, "def": {"ru": "Парный тег <div> (division — блок/раздел) — это универсальная коробка-контейнер, которая объединяет несколько тегов в одну смысловую группу: например, карточку товара или блок профиля. Сам по себе <div> ничего не рисует, но помогает аккуратно сгруппировать элементы на странице.", "en": "The <div> tag is a generic block container used to group related elements together—like a profile block or product card.", "uz": "<div> теги бир нечта элементларни битта блокка бирлаштирадиган универсал контейнер."}, "syntax": "<div>\n  <h2>Карточка ученика</h2>\n  <p>Этап: Основы HTML</p>\n</div>", "params": [["<div>...</div>", "Блочный контейнер, объединяющий вложенные теги в одну группу"]], "remember": {"ru": "Каждый <div> начинается с новой строки. Следи, чтобы у каждого <div> была закрывающая пара </div>.", "en": "Every <div> starts on a new line. Always match every opening <div> with </div>.", "uz": "Ҳар бир <div> учун </div> ёпилишини текширинг."}, "taskDesc": {"ru": "Создай контейнер <div>, а внутри него собери мини-карточку: заголовок <h2> с названием твоего любимого предмета, абзац <p> с коротким описанием и ссылку <a>.", "en": "Create a <div> container holding an <h2> heading, a <p> description, and an <a> link.", "uz": "<div> контейнери ичида <h2> сарлавҳа, <p> тавсиф ва <a> ҳавола жойланг."}, "hints": {"ru": ["Открой <div> и закрой </div>.", "Внутри напиши <h2>, <p> и <a href=\"https://...\">.", "<div>\n  <h2>Информатика</h2>\n  <p>Изучаю создание сайтов.</p>\n  <a href=\"https://developer.mozilla.org\">Справочник</a>\n</div>"], "en": ["Wrap everything inside <div>...</div>.", "Place <h2>, <p>, and <a href=\"https://...\"> inside.", "<div>\n  <h2>Web Dev</h2>\n  <p>Learning HTML step by step.</p>\n  <a href=\"https://developer.mozilla.org\">Docs</a>\n</div>"], "uz": ["Ҳаммасини <div>...</div> ичига олинг.", "Ичига <h2>, <p> ва <a> ёзинг.", "<div>\n  <h2>Информатика</h2>\n  <p>Сайт яратишни ўрганяпман.</p>\n  <a href=\"https://developer.mozilla.org\">Қўлланма</a>\n</div>"]}, "starter": {"html": "<!-- Собери мини-карточку внутри <div> -->\n", "css": "", "js": ""}, "solution": {"html": "<div>\n  <h2>Веб-разработка</h2>\n  <p>Учусь создавать страницы на чистом HTML.</p>\n  <a href=\"https://developer.mozilla.org\">Открыть справочник</a>\n</div>"}, "checks": [["html", "<div\\b[^>]*>[\\s\\S]*?</div>", "Создай контейнер <div>...</div>."], ["html", "<div\\b[^>]*>[\\s\\S]*?<h2\\b[^>]*>[\\s\\S]*?</h2>[\\s\\S]*?</div>", "Помести заголовок <h2> внутрь <div>."], ["html", "<div\\b[^>]*>[\\s\\S]*?<p\\b[^>]*>[\\s\\S]*?</p>[\\s\\S]*?</div>", "Помести абзац <p> внутрь <div>."], ["html", "<div\\b[^>]*>[\\s\\S]*?<a\\b[^>]*href\\s*=[\\s\\S]*?</a>[\\s\\S]*?</div>", "Помести ссылку <a href=\"...\"> внутрь <div>."]]}, "<button>": {"name": "<button>", "enName": "HTML Button Element", "lang": "html", "difficulty": "easy", "xp": 60, "def": {"ru": "Парный тег <button> создаёт настоящую кнопку на странице, на которую можно нажать. Текст кнопки пишется прямо между <button> и </button>. Позже, на этапе CSS, ты научишься красиво её раскрашивать, а на этапе JavaScript — оживлять её нажатие!", "en": "The <button> tag creates a clickable button with text inside <button>...</button>. Later in CSS and JS you will style and program its actions.", "uz": "<button> теги босиладиган тугма яратади. Тугма матни <button> ва </button> орасига ёзилади."}, "syntax": "<div>\n  <h2>Готов продолжить?</h2>\n  <button>Начать урок</button>\n</div>", "params": [["<button>...</button>", "Кнопка с видимым текстом внутри"], ["type=\"button\"", "Необязательный атрибут обычной кнопки"]], "remember": {"ru": "Для переходов на другие страницы используй <a>, а для действий на странице — <button>.", "en": "Use <a> for navigating to URLs and <button> for actions.", "uz": "Бошқа саҳифага ўтиш учун <a>, амал бажариш учун <button> ишлатинг."}, "taskDesc": {"ru": "Финальное задание Этапа 1 (HTML)! Создай блок <div> с заголовком <h1> «Я освоил HTML!», коротким абзацем <p> и кнопкой <button> «Перейти к CSS».", "en": "Stage 1 HTML Finale! Build a <div> containing an <h1>, a <p>, and a <button>.", "uz": "1-босқич якуни! <div> ичида <h1>, <p> ва <button> тугмасини яратинг."}, "hints": {"ru": ["Создай <div>...</div> и помести внутрь <h1>, <p> и <button>.", "Текст кнопки пишется между <button> и </button>.", "<div>\n  <h1>Я освоил HTML!</h1>\n  <p>Теперь я готов изучать стили CSS.</p>\n  <button>Перейти к CSS</button>\n</div>"], "en": ["Create a <div> containing <h1>, <p>, and <button>.", "Put the label between <button> and </button>.", "<div>\n  <h1>I mastered HTML!</h1>\n  <p>Ready for CSS styling.</p>\n  <button>Go to CSS</button>\n</div>"], "uz": ["<div> ичига <h1>, <p> ва <button> ёзинг.", "Тугма матнини <button>...</button> ичига қўшинг.", "<div>\n  <h1>HTML ни ўзлаштирдим!</h1>\n  <p>Энди CSS га тайёрман.</p>\n  <button>CSS га ўтиш</button>\n</div>"]}, "starter": {"html": "<!-- Собери финальную карточку HTML: <div>, <h1>, <p> и <button> -->\n", "css": "", "js": ""}, "solution": {"html": "<div>\n  <h1>Я освоил HTML!</h1>\n  <p>Теперь я умею создавать структуру страницы и готов к CSS.</p>\n  <button>Перейти к CSS</button>\n</div>"}, "checks": [["html", "<div\\b[^>]*>[\\s\\S]*?</div>", "Оберни карточку в <div>...</div>."], ["html", "<h1\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</h1>", "Добавь заголовок <h1>...</h1>."], ["html", "<p\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</p>", "Добавь абзац <p>...</p>."], ["html", "<button\\b[^>]*>[\\s\\S]*?\\S[\\s\\S]*?</button>", "Добавь кнопку <button>...</button>."]]}, "color": {"name": "color", "enName": "CSS Text Color Property", "lang": "css", "difficulty": "easy", "xp": 60, "def": {"ru": "Добро пожаловать в CSS! CSS отвечает за внешний вид HTML-страницы. Свойство color задаёт цвет текста у выбранного тега. Сначала ты пишешь имя HTML-тега (например, h1 или p), затем фигурные скобки { }, а внутри — color: цвет;.", "en": "Welcome to CSS! CSS controls how HTML looks. The color property sets the text color of a selected HTML tag inside curly braces { }.", "uz": "CSS га хуш келибсиз! color хусусияти танланган HTML тегидаги матн рангини ўзгартиради."}, "syntax": "h1 {\n  color: #c084fc;\n}\np {\n  color: #7dd3fc;\n}", "params": [["h1 { ... }", "Селектор тега — выбирает все заголовки <h1> на странице"], ["color: ...", "Свойство цвета текста (например: orange, #7dd3fc, gold)"]], "remember": {"ru": "После каждого CSS-свойства ставь точку с запятой (;). На этом шаге классы ещё не нужны — просто обращайся к тегам h1 и p по имени!", "en": "End every CSS declaration with a semicolon (;). Use plain tag selectors like h1 and p.", "uz": "Ҳар бир CSS қатори охирига нуқтали вергул (;) қўйинг."}, "taskDesc": {"ru": "Во вкладке CSS покрась заголовок h1 в цвет gold (или #fbbf24), а абзац p — в цвет #7dd3fc.", "en": "In the CSS tab, set the color of h1 and p tags.", "uz": "CSS бўлимида h1 ва p тегларига color беринг."}, "hints": {"ru": ["Напиши правило для h1 { color: gold; }.", "Ниже добавь правило для p { color: #7dd3fc; }.", "h1 {\n  color: gold;\n}\np {\n  color: #7dd3fc;\n}"], "en": ["Add h1 { color: gold; }.", "Add p { color: #7dd3fc; }.", "h1 { color: gold; }\np { color: #7dd3fc; }"], "uz": ["h1 { color: gold; } ёзинг.", "p { color: #7dd3fc; } қўшинг.", "h1 { color: gold; }\np { color: #7dd3fc; }"]}, "starter": {"html": "<h1>Привет, CSS!</h1>\n<p>Теперь я умею управлять цветом текста.</p>", "css": "body {\n  font-family: 'Segoe UI', sans-serif;\n  padding: 24px;\n  background: #141122;\n  color: #f5f0ff;\n}\n/* Задай color для h1 и p ниже */\n", "js": ""}, "solution": {"css": "body {\n  font-family: 'Segoe UI', sans-serif;\n  padding: 24px;\n  background: #141122;\n  color: #f5f0ff;\n}\nh1 {\n  color: gold;\n}\np {\n  color: #7dd3fc;\n}"}, "checks": [["css", "h1\\s*\\{[^}]*color\\s*:", "Задай свойство color для h1."], ["css", "p\\s*\\{[^}]*color\\s*:", "Задай свойство color для p."]]}, "class / id": {"name": "class / id", "enName": "HTML class & id Attributes for CSS", "lang": "css", "difficulty": "easy", "xp": 60, "def": {"ru": "Атрибут class позволяет дать HTML-элементу имя-метку, чтобы оформить именно его в CSS, не затрагивая остальные такие же теги. В HTML пишут <p class=\"accent\">, а в CSS к классу обращаются через точку: .accent { ... }. Один класс можно использовать на многих элементах.", "en": "The class attribute labels HTML elements so you can style specific ones in CSS using a dot selector (.accent { ... }).", "uz": "class атрибути HTML элементга ном беради, CSS да эса унга нуқта (.accent) орқали мурожаат қилинади."}, "syntax": "<!-- HTML -->\n<p class=\"accent\">Выделенный абзац</p>\n\n/* CSS */\n.accent {\n  color: #fbbf24;\n}", "params": [["class=\"имя\"", "Пишется внутри открывающего HTML-тега"], [".имя { ... }", "Точка перед именем в CSS выбирает все элементы с этим классом"]], "remember": {"ru": "В HTML точка НЕ ставится (class=\"card\"), а в CSS точка обязательна (.card { ... }).", "en": "Never put a dot in HTML (class=\"card\"), always put a dot in CSS (.card).", "uz": "HTML да нуқта қўйилмайди, CSS да эса .card деб нуқта билан ёзилади."}, "taskDesc": {"ru": "Во вкладке CSS оформи уже добавленный класс .highlight: задай ему цвет текста color: #fbbf24 и внутренний отступ padding: 12px.", "en": "In CSS, style the .highlight class with a text color and padding.", "uz": "CSS да .highlight классига color ва padding беринг."}, "hints": {"ru": ["Обратись к классу через точку: .highlight { ... }.", "Внутри добавь color: #fbbf24; и padding: 12px;.", ".highlight {\n  color: #fbbf24;\n  padding: 12px;\n}"], "en": ["Target the class with .highlight { ... }.", "Add color and padding inside.", ".highlight {\n  color: #fbbf24;\n  padding: 12px;\n}"], "uz": [".highlight { ... } ёзинг.", "Ичига color ва padding қўшинг.", ".highlight {\n  color: #fbbf24;\n  padding: 12px;\n}"]}, "starter": {"html": "<h2>Знакомство с классами</h2>\n<p>Это обычный абзац.</p>\n<p class=\"highlight\">А этот абзац отмечен классом highlight!</p>", "css": "body { font-family: 'Segoe UI', sans-serif; padding: 24px; background: #141122; color: #f5f0ff; }\n/* Оформи .highlight ниже */\n", "js": ""}, "solution": {"css": "body { font-family: 'Segoe UI', sans-serif; padding: 24px; background: #141122; color: #f5f0ff; }\n.highlight {\n  color: #fbbf24;\n  padding: 12px;\n}"}, "checks": [["css", "\\.highlight\\s*\\{[^}]*color\\s*:", "Задай color для класса .highlight."], ["css", "\\.highlight\\s*\\{[^}]*padding\\s*:", "Задай padding для класса .highlight."]]}, "display: flex": {"name": "display: flex", "enName": "CSS Flexbox Layout Container", "lang": "css", "difficulty": "easy", "xp": 60, "def": {"ru": "Свойство display: flex превращает элемент в гибкий флекс-контейнер, а всех его прямых потомков — во флекс-элементы. По умолчанию элементы выстраиваются в одну горизонтальную строку и автоматически распределяют пространство. В связке с justify-content, align-items и gap Flexbox позволяет за пару строк идеально выровнять меню, карточки или отцентрировать любой блок по центру экрана.", "en": "Setting display: flex turns an element into a flex container and its direct children into flex items laid out along a flexible axis. Combined with justify-content, align-items, and gap, Flexbox effortlessly aligns navbars, cards, and centered layouts.", "uz": "display: flex хусусияти элементни мослашувчан флекс-контейнерга айлантиради. justify-content, align-items ва gap билан биргаликда карточкалар ва менюларни текислаш жуда осон бўлади."}, "syntax": ".row {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 16px;\n}", "params": [["flex-direction", "Направление оси: row (строка) или column (столбец)"], ["justify-content", "Выравнивание вдоль главной оси: flex-start | center | space-between"], ["align-items", "Выравнивание по поперечной оси: stretch | center | flex-start"], ["gap", "Чистый отступ между элементами (например, 12px или 16px)"]], "remember": {"ru": "display: flex всегда пишется РОДИТЕЛЮ, а не дочерним карточкам. Чтобы карточки переносились на новую строку на телефоне, добавь flex-wrap: wrap.", "en": "Always apply display: flex to the parent container, not to child items. Add flex-wrap: wrap for multi-line wrapping.", "uz": "display: flex ҳар доим ОНА контейнергa ёзилади. Янги қаторга ўтиш учун flex-wrap: wrap қўшинг."}, "taskDesc": {"ru": "Во вкладке CSS преврати контейнер .deck во флекс-контейнер: добавь display: flex, выровняй карточки по центру (justify-content: center и align-items: center) и задай расстояние gap: 16px.", "en": "In CSS, make .deck a flex container centered on both axes with a 16px gap.", "uz": "CSS да .deck контейнерини флекс қилинг, марказга текисланг ва gap: 16px қўшинг."}, "hints": {"ru": ["Добавь в .deck свойство display: flex;.", "Для центрирования напиши justify-content: center; и align-items: center;.", ".deck { min-height: 220px; display: flex; justify-content: center; align-items: center; gap: 16px; }"], "en": ["Add display: flex; inside .deck.", "Use justify-content: center; and align-items: center;.", "Add gap: 16px; to space the boxes."], "uz": [".deck ичига display: flex; ёзинг.", "justify-content: center; ва align-items: center; қўшинг.", "gap: 16px; орқали оралиқ беринг."]}, "starter": {"html": "<div class=\"deck\">\n  <div class=\"card\">HTML</div>\n  <div class=\"card\">CSS</div>\n  <div class=\"card\">JS</div>\n</div>", "css": "body { margin: 0; background: #141122; font-family: 'Segoe UI', sans-serif; }\n.deck {\n  min-height: 240px;\n  /* Напиши здесь display: flex, центрирование и gap */\n}\n.card {\n  width: 78px; height: 78px; border-radius: 16px;\n  background: linear-gradient(135deg, #a855f7, #6366f1);\n  color: #fff; font-weight: 800; display: grid; place-items: center;\n}", "js": ""}, "solution": {"css": "body { margin: 0; background: #141122; font-family: 'Segoe UI', sans-serif; }\n.deck {\n  min-height: 240px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 16px;\n}\n.card {\n  width: 78px; height: 78px; border-radius: 16px;\n  background: linear-gradient(135deg, #a855f7, #6366f1);\n  color: #fff; font-weight: 800; display: grid; place-items: center;\n}"}, "checks": [["css", "display\\s*:\\s*flex", "Добавь display: flex в правило .deck."], ["css", "justify-content\\s*:\\s*center", "Добавь justify-content: center."], ["css", "gap\\s*:", "Задай промежуток между карточками через gap."]]}, "addEventListener()": {"name": "addEventListener()", "enName": "EventTarget.addEventListener()", "lang": "js", "difficulty": "easy", "xp": 60, "def": {"ru": "Метод addEventListener() подписывает элемент страницы на конкретное событие — клик, ввод текста, нажатие клавиши или отправку формы. Когда событие происходит, браузер запускает переданную функцию-обработчик. В отличие от onclick, на один элемент можно повесить сколько угодно независимых обработчиков, не перезатирая предыдущие.", "en": "addEventListener() attaches an event handler to an element for events like click, input, keydown, or submit without overwriting other listeners.", "uz": "addEventListener() методи элементни click, input ёки keydown каби ҳодисаларга обуна қилади ва бир элементга бир нечта обработчик қўшиш имконини беради."}, "syntax": "const btn = document.querySelector('#btn');\nbtn.addEventListener('click', () => {\n  console.log('Кнопка нажата!');\n});", "params": [["type (строка)", "Имя события БЕЗ приставки on: 'click', 'input', 'keydown', 'submit'"], ["listener (функция)", "Функция-обработчик, которая выполнится при событии"], ["options (объект)", "Необязательные опции, например { once: true } — сработать один раз"]], "remember": {"ru": "Имя события пишется без «on» ('click', а не 'onclick'). Передавай саму функцию, а не её вызов со скобками.", "en": "Omit 'on' from event names ('click', not 'onclick') and pass a function reference rather than invoking it immediately.", "uz": "Ҳодиса номини «on» сиз ёзинг ('click') ва функцияни қавсларсиз узатинг."}, "taskDesc": {"ru": "Во вкладке JS повесь обработчик 'click' на кнопку #tapBtn через addEventListener(), который меняет текст элемента #msg на «Готово!» и выводит в консоль 'Клик засчитан'.", "en": "In JS, attach a 'click' listener to #tapBtn that updates #msg textContent and logs a message.", "uz": "JS да #tapBtn тугмасига addEventListener('click', ...) қўшинг ва #msg матнини янгиланг."}, "hints": {"ru": ["Используй btn.addEventListener('click', () => { ... });", "Внутри измени msg.textContent = 'Готово!' и вызови console.log('Клик засчитан').", "btn.addEventListener('click', () => {\n  msg.textContent = 'Готово!';\n  console.log('Клик засчитан');\n});"], "en": ["Call btn.addEventListener('click', () => { ... });", "Set msg.textContent = 'Done!' and call console.log().", "btn.addEventListener('click', () => { msg.textContent = 'Done!'; console.log('Clicked'); });"], "uz": ["btn.addEventListener('click', () => { ... }); ёзинг.", "msg.textContent = 'Тайёр!'; ва console.log() чақиринг.", "btn.addEventListener('click', () => { msg.textContent = 'Тайёр!'; console.log('OK'); });"]}, "starter": {"html": "<div class=\"box\">\n  <button id=\"tapBtn\">Нажми меня</button>\n  <p id=\"msg\">Ожидание клика...</p>\n</div>", "css": "body { font-family: 'Segoe UI', sans-serif; padding: 26px; background: #141122; color: #f5f0ff; }\nbutton { padding: 11px 20px; border: 0; border-radius: 12px; background: linear-gradient(120deg,#a855f7,#6366f1); color: #fff; font-weight: 700; cursor: pointer; }\np { margin-top: 14px; color: #c4b5fd; font-weight: 600; }", "js": "const btn = document.querySelector('#tapBtn');\nconst msg = document.querySelector('#msg');\n\n// Добавь addEventListener ниже\n"}, "solution": {"js": "const btn = document.querySelector('#tapBtn');\nconst msg = document.querySelector('#msg');\n\nbtn.addEventListener('click', () => {\n  msg.textContent = 'Готово!';\n  console.log('Клик засчитан');\n});"}, "checks": [["js", "addEventListener\\s*\\(\\s*['\"]click['\"]", "Вызови addEventListener('click', ...) на кнопке."], ["js", "textContent|innerText", "Измени текст элемента msg через textContent."]]}, "fetch() GET / POST": {"name": "fetch() GET / POST", "enName": "Fetch API — HTTP Requests", "lang": "js", "difficulty": "hard", "xp": 150, "def": {"ru": "Функция fetch() — современный стандарт браузера для отправки HTTP-запросов к серверу и получения данных без перезагрузки страницы. Она возвращает Promise, который разрешается в объект Response. Поскольку тело ответа приходит потоком, данные разбираются вторым шагом через await response.json(). Для POST-запросов передают объект настроек с method, headers и body: JSON.stringify(...).", "en": "fetch() sends asynchronous HTTP requests and returns a Promise resolving to a Response object. Parse JSON with await response.json() and always check response.ok.", "uz": "fetch() серверга HTTP-сўров юборади ва Promise қайтаради. Жавобни await response.json() орқали ўқийсиз ва response.ok ни текширасиз."}, "syntax": "const res = await fetch('/api/users');\nif (!res.ok) throw new Error('HTTP ' + res.status);\nconst data = await res.json();", "params": [["url", "Адрес API-эндпоинта или ресурса"], ["options.method", "HTTP-метод: 'GET' (по умолчанию), 'POST', 'PUT', 'DELETE'"], ["options.headers", "Заголовки запроса, например { 'Content-Type': 'application/json' }"], ["options.body", "Тело POST/PUT запроса в виде строки JSON.stringify(payload)"]], "remember": {"ru": "fetch() не выбрасывает ошибку при статусах 404 или 500 — он падает в catch только при обрыве сети. Всегда проверяй if (!res.ok) вручную!", "en": "fetch() only rejects on network failure, not HTTP 404/500. Always check if (!res.ok).", "uz": "fetch() 404 ёки 500 хатоларида catch га тушмайди — доимо if (!res.ok) ни текширинг."}, "taskDesc": {"ru": "Напиши во вкладке JS асинхронную функцию loadData(url), которая делает запрос через await fetch(url), проверяет res.ok, разбирает JSON через await res.json() и возвращает данные.", "en": "Write an async function loadData(url) that fetches url, checks res.ok, parses await res.json(), and returns it.", "uz": "JS да async function loadData(url) ёзинг: await fetch(url), res.ok текшируви ва await res.json()."}, "hints": {"ru": ["Объяви async function loadData(url) { ... }.", "Внутри: const res = await fetch(url); if (!res.ok) throw new Error(res.status);", "return await res.json();"], "en": ["Declare async function loadData(url) { ... }.", "Use const res = await fetch(url); and check if (!res.ok).", "Return await res.json();"], "uz": ["async function loadData(url) { ... } эълон қилинг.", "const res = await fetch(url); ва if (!res.ok) ёзинг.", "return await res.json();"]}, "starter": {"html": "<p id=\"out\">Напиши async-функцию loadData(url) во вкладке JS</p>", "css": "body { font-family: 'Segoe UI', sans-serif; padding: 24px; background: #141122; color: #c4b5fd; }", "js": "// Напиши async function loadData(url)\n"}, "solution": {"js": "async function loadData(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error('HTTP ' + res.status);\n  return await res.json();\n}\nconsole.log('loadData готова к работе');"}, "checks": [["js", "async\\s+function\\s+loadData", "Объяви async function loadData(url)."], ["js", "await\\s+fetch\\s*\\(", "Выполни запрос через await fetch(url)."], ["js", "res\\.json\\s*\\(|response\\.json\\s*\\(", "Преобразуй ответ через .json()."]]}};
 
   const ALL_ITEMS = [];
   const ITEM_MAP = {};
@@ -30,6 +30,214 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
   };
   const PAIR_MAP = { '(': ')', '{': '}', '[': ']', '"': '"', "'": "'" };
   const CLOSERS = [')', '}', ']', '"', "'"];
+
+  const PROGRESS_STORAGE_KEY = 'vs_school_progress_v1';
+
+  const LEARNING_STAGES = [
+    {
+      id: 'html',
+      num: 1,
+      lang: 'html',
+      title: { ru: 'Этап 1 · HTML', en: 'Stage 1 · HTML', uz: '1-босқич · HTML' },
+      subtitle: { ru: 'Базовые теги без CSS и JS', en: 'Core HTML tags only', uz: 'CSS ва JS сиз HTML асослари' },
+      accent: '#fb923c',
+      topics: ['<h1>–<h6>', '<p>', '<strong>', '<a>', '<img>', '<ul>', '<li>', '<div>', '<button>']
+    },
+    {
+      id: 'css',
+      num: 2,
+      lang: 'css',
+      title: { ru: 'Этап 2 · CSS', en: 'Stage 2 · CSS', uz: '2-босқич · CSS' },
+      subtitle: { ru: 'Цвета, отступы, классы и Flexbox', en: 'Colors, spacing, classes & Flexbox', uz: 'Ранглар, масофалар, класслар ва Flexbox' },
+      accent: '#38bdf8',
+      topics: ['color', 'background-color', 'font-size', 'padding', 'margin', 'border', 'class / id', 'display: flex']
+    },
+    {
+      id: 'js',
+      num: 3,
+      lang: 'js',
+      title: { ru: 'Этап 3 · JavaScript', en: 'Stage 3 · JavaScript', uz: '3-босқич · JavaScript' },
+      subtitle: { ru: 'Переменные, логика, DOM и события', en: 'Variables, logic, DOM & events', uz: 'Ўзгарувчилар, мантиқ, DOM ва ҳодисалар' },
+      accent: '#fbbf24',
+      topics: ['const', 'let', 'if / else', 'function', 'document.querySelector()', 'element.textContent', 'addEventListener()']
+    }
+  ];
+
+  const CORE_TOPIC_ORDER = LEARNING_STAGES.flatMap(s => s.topics);
+  const HTML_REQUIRES_CSS = new Set(['class / id']);
+  const HTML_REQUIRES_JS = new Set(['data-*', '<template>', '<canvas>']);
+
+  function getRequiredStageForItem(item) {
+    if (!item) return 'html';
+    if (item.lang === 'js' || HTML_REQUIRES_JS.has(item.name)) return 'js';
+    if (item.lang === 'css' || HTML_REQUIRES_CSS.has(item.name)) return 'css';
+    return 'html';
+  }
+
+  function computeStageState(completedList) {
+    const doneSet = new Set(Array.isArray(completedList) ? completedList : []);
+    const stages = LEARNING_STAGES.map(st => {
+      const doneCount = st.topics.filter(t => doneSet.has(t)).length;
+      const total = st.topics.length;
+      return { ...st, doneCount, total, completed: doneCount >= total };
+    });
+    const htmlDone = stages[0].completed;
+    const cssDone = htmlDone && stages[1].completed;
+    const jsDone = cssDone && stages[2].completed;
+
+    const unlockedLangs = ['html'];
+    if (htmlDone) unlockedLangs.push('css');
+    if (cssDone) unlockedLangs.push('js');
+
+    const currentStage = !htmlDone ? 'html' : (!cssDone ? 'css' : 'js');
+    const activeStageObj = stages.find(s => s.id === currentStage) || stages[0];
+    const nextCoreName = CORE_TOPIC_ORDER.find(t => !doneSet.has(t)) || CORE_TOPIC_ORDER[CORE_TOPIC_ORDER.length - 1];
+    const nextCoreItem = ITEM_MAP[nextCoreName.toLowerCase()] || ALL_ITEMS[0];
+
+    function isStageUnlocked(stageId) {
+      if (stageId === 'html') return true;
+      if (stageId === 'css') return htmlDone;
+      if (stageId === 'js') return cssDone;
+      return false;
+    }
+
+    function getItemLockReason(item, uiFn) {
+      if (!item) return null;
+      const t = uiFn || ((ru) => ru);
+      const reqStage = getRequiredStageForItem(item);
+      if (reqStage === 'css' && !htmlDone) {
+        return t(
+          `Сначала освой Этап 1 (HTML: ${stages[0].doneCount}/${stages[0].total}), чтобы открыть CSS и классы.`,
+          `Finish Stage 1 (HTML: ${stages[0].doneCount}/${stages[0].total}) first to unlock CSS & classes.`,
+          `CSS ва классларни очиш учун аввал 1-босқични (HTML: ${stages[0].doneCount}/${stages[0].total}) тугатинг.`
+        );
+      }
+      if (reqStage === 'js' && !cssDone) {
+        return t(
+          `Сначала освой Этап 1 (HTML) и Этап 2 (CSS: ${stages[1].doneCount}/${stages[1].total}), чтобы открыть JavaScript.`,
+          `Complete Stage 1 (HTML) and Stage 2 (CSS: ${stages[1].doneCount}/${stages[1].total}) to unlock JavaScript.`,
+          `JavaScript ни очиш учун аввал HTML ва CSS (${stages[1].doneCount}/${stages[1].total}) босқичларини тугатинг.`
+        );
+      }
+
+      const stObj = stages.find(s => s.id === reqStage);
+      if (stObj) {
+        const coreIdx = stObj.topics.indexOf(item.name);
+        if (coreIdx > 0) {
+          const prevTopic = stObj.topics[coreIdx - 1];
+          if (!doneSet.has(prevTopic)) {
+            return t(
+              `Сначала освой предыдущую тему этапа: «${prevTopic}».`,
+              `Master the previous topic first: "${prevTopic}".`,
+              `Аввал олдинги мавзуни ўзлаштиринг: «${prevTopic}».`
+            );
+          }
+        } else if (coreIdx === -1 && !stObj.completed) {
+          const nextInStage = stObj.topics.find(name => !doneSet.has(name));
+          return t(
+            `Сначала пройди базовый путь этапа (${stObj.doneCount}/${stObj.total}). Следующий шаг: «${nextInStage}».`,
+            `Finish the stage core path first (${stObj.doneCount}/${stObj.total}). Next: "${nextInStage}".`,
+            `Аввал босқич асосини тугатинг (${stObj.doneCount}/${stObj.total}). Кейинги қадам: «${nextInStage}».`
+          );
+        }
+      }
+      return null;
+    }
+
+    function isItemUnlocked(item) {
+      return !getItemLockReason(item);
+    }
+
+    return {
+      stages,
+      currentStage,
+      activeStageObj,
+      unlockedLangs,
+      htmlDone,
+      cssDone,
+      jsDone,
+      nextCoreItem,
+      doneSet,
+      isStageUnlocked,
+      isItemUnlocked,
+      getItemLockReason
+    };
+  }
+
+  function stripUnfamiliarHtml(htmlStr, allowCss, allowJs) {
+    let s = String(htmlStr || '');
+    if (!allowJs) {
+      s = s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+      s = s.replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+    }
+    if (!allowCss) {
+      s = s.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
+      s = s.replace(/\s+(?:class|style)\s*=\s*("[^"]*"|'[^']*')/gi, '');
+    }
+    return s;
+  }
+
+  function sanitizeLessonForStage(rawLesson, stageState) {
+    if (!rawLesson) return rawLesson;
+    const allowCss = stageState.unlockedLangs.includes('css');
+    const allowJs = stageState.unlockedLangs.includes('js');
+    const allowClasses = allowCss && (stageState.doneSet.has('class / id') || rawLesson.name === 'class / id' || stageState.cssDone);
+
+    const starter = rawLesson.starter || { html: '', css: '', js: '' };
+    const cleanStarter = {
+      html: stripUnfamiliarHtml(starter.html, allowClasses, allowJs),
+      css: allowCss ? String(starter.css || '') : '',
+      js: allowJs ? String(starter.js || '') : ''
+    };
+
+    const sol = rawLesson.solution ? { ...rawLesson.solution } : undefined;
+    if (sol) {
+      if (typeof sol.html === 'string') sol.html = stripUnfamiliarHtml(sol.html, allowClasses, allowJs);
+      if (!allowCss) delete sol.css;
+      if (!allowJs) delete sol.js;
+    }
+
+    let safeLang = LANGS.includes(rawLesson.lang) ? rawLesson.lang : 'html';
+    if (!stageState.unlockedLangs.includes(safeLang)) safeLang = stageState.currentStage;
+
+    const cleanSyntax = safeLang === 'html' && !allowCss
+      ? stripUnfamiliarHtml(rawLesson.syntax || '', false, false)
+      : String(rawLesson.syntax || '');
+
+    return {
+      ...rawLesson,
+      lang: safeLang,
+      syntax: cleanSyntax,
+      starter: cleanStarter,
+      solution: sol
+    };
+  }
+
+  function loadLocalProgress() {
+    try {
+      const raw = window.localStorage?.getItem(PROGRESS_STORAGE_KEY);
+      if (!raw) return { xp: 0, completed: [], streak: 0 };
+      const parsed = JSON.parse(raw);
+      return {
+        xp: Math.max(0, Number(parsed.xp) || 0),
+        completed: Array.isArray(parsed.completed) ? parsed.completed : [],
+        streak: Math.max(0, Number(parsed.streak) || 0)
+      };
+    } catch (e) {
+      return { xp: 0, completed: [], streak: 0 };
+    }
+  }
+
+  function saveLocalProgress(next) {
+    try {
+      window.localStorage?.setItem(PROGRESS_STORAGE_KEY, JSON.stringify({
+        xp: next.xp || 0,
+        completed: Array.isArray(next.completed) ? next.completed : [],
+        streak: next.streak || 0
+      }));
+    } catch (e) {}
+  }
+
 
   const DEFAULT_CODE = {
     html: "<main class=\"page\">\n  <span class=\"tag\"><i></i> МОЯ ПЕРВАЯ ИДЕЯ В ИНТЕРНЕТЕ</span>\n  <h1>Большие идеи.<br><em>Первая строка кода.</em></h1>\n  <p class=\"intro\">Здесь начинается мой путь в веб-разработке.\nМеняй текст, добавляй цвета и создавай своё.</p>\n  <button onclick=\"createMagic()\">Добавить немного магии <span>↗</span></button>\n  <p id=\"message\" aria-live=\"polite\">Нажми на кнопку — и посмотри, что произойдёт.</p>\n  <section class=\"cards\">\n    <article><b>01 / HTML</b><h2>Придай форму</h2><p>Заголовки, тексты и смысл.</p></article>\n    <article><b>02 / CSS</b><h2>Добавь характер</h2><p>Цвет, движение и настроение.</p></article>\n    <article><b>03 / JS</b><h2>Оживи идею</h2><p>Действия, события и открытия.</p></article>\n  </section>\n  <footer>СОЗДАНО МНОЙ · VS SCHOOL</footer>\n</main>",
@@ -65,8 +273,11 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
     return out;
   }
 
+  const DEFAULT_HTML_PREVIEW_CSS = `body{font-family:'Segoe UI',system-ui,sans-serif;padding:24px;margin:0;background:#141122;color:#f5f0ff;line-height:1.6}h1{color:#d8b4fe;margin:0 0 10px;font-size:26px}h2{color:#7dd3fc;margin:14px 0 8px;font-size:20px}h3{color:#5eead4;margin:12px 0 6px;font-size:16px}p{margin:0 0 12px;color:#e2d9f3}strong{color:#fde68a}a{color:#7dd3fc}img{max-width:100%;border-radius:10px;display:block;margin:10px 0}ul,ol{padding-left:22px;margin:8px 0 12px}li{margin:4px 0}div{padding:12px 14px;border-radius:10px;border:1px solid rgba(196,161,255,.22);background:rgba(255,255,255,.04);margin:10px 0}button{padding:9px 18px;border-radius:10px;border:0;background:linear-gradient(120deg,#9470f6,#6168df);color:#fff;font-weight:700;cursor:pointer;margin-top:6px}`;
+
   function siteDocument(code, bridge = false) {
-    const css = JSON.stringify(code.css || '').replace(/</g, '\\u003c');
+    const effectiveCss = (code.css && code.css.trim()) ? code.css : DEFAULT_HTML_PREVIEW_CSS;
+    const css = JSON.stringify(effectiveCss).replace(/</g, '\\u003c');
     const js = JSON.stringify(code.js || '').replace(/</g, '\\u003c');
     const catcher = bridge ? `(function(){const s=(k,a)=>{try{parent.postMessage({__vsStudioLog:true,kind:k,text:a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' ')},'*')}catch(e){}};const oL=console.log,oW=console.warn,oE=console.error;console.log=(...a)=>{s('log',a);oL&&oL.apply(console,a)};console.warn=(...a)=>{s('warn',a);oW&&oW.apply(console,a)};console.error=(...a)=>{s('err',a);oE&&oE.apply(console,a)};window.addEventListener('error',e=>s('err',[e.message]));window.addEventListener('unhandledrejection',e=>s('err',[String(e.reason?.message||e.reason)]));})();` : '';
     return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VS School</title><script>${catcher}const style=document.createElement('style');style.textContent=${css};document.head.appendChild(style);<\/script></head><body>${code.html || ''}<script>try{const script=document.createElement('script');script.textContent=${js};document.body.appendChild(script);}catch(e){console.error(e.message)}<\/script></body></html>`;
@@ -97,7 +308,8 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
     x: 'M18 6 6 18M6 6l12 12',
     eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
     trash: 'M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14',
-    alert: 'm21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3ZM12 9v4m0 4h.01'
+    alert: 'm21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3ZM12 9v4m0 4h.01',
+    lock: 'M7 11V7a5 5 0 0 1 10 0v4M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z'
   };
   const SIcon = ({ name, size = 16, style, className }) => React.createElement("svg", {
     width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor",
@@ -933,6 +1145,33 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
     return prop === 'light' || prop === 'dark' ? prop : theme;
   }
 
+
+  const VS_STAGE_CSS = `
+.vs-studio .vse-roadmap{display:flex;flex-direction:column;gap:12px;padding:14px 16px;margin-bottom:16px;border-radius:16px;background:var(--vs-panel);border:1px solid var(--vs-border)}
+.vs-studio .vse-rm-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.vs-studio .vse-rm-stages{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vs-studio .vse-rm-stage{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;border:1px solid var(--vs-border);background:var(--vs-card);color:var(--vs-text);font-size:12px;font-weight:700;cursor:pointer;transition:all .2s}
+.vs-studio .vse-rm-stage.active{border-color:var(--st-c,#b88cff);box-shadow:0 0 0 1px var(--st-c,#b88cff) inset;background:rgba(184,140,255,.1)}
+.vs-studio .vse-rm-stage.done{border-color:rgba(45,212,191,.45)}
+.vs-studio .vse-rm-stage.locked{opacity:.55;cursor:not-allowed}
+.vs-studio .vse-rm-dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:rgba(255,255,255,.08);color:var(--st-c,#b88cff)}
+.vs-studio .vse-rm-stage.done .vse-rm-dot{background:rgba(45,212,191,.2);color:#2dd4bf}
+.vs-studio .vse-rm-meta{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.vs-studio .vse-rm-meta small{font-size:10px;font-weight:600;color:var(--vs-text-dim)}
+.vs-studio .vse-rm-steps{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-bottom:2px}
+.vs-studio .vse-rm-step{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:9px;border:1px solid var(--vs-border);background:var(--vs-bg-deep);color:var(--vs-text-dim);font-family:Consolas,monospace;font-size:11.5px;font-weight:700;white-space:nowrap;cursor:pointer;transition:all .18s}
+.vs-studio .vse-rm-step:hover:not(.locked){border-color:var(--vs-accent);color:var(--vs-text)}
+.vs-studio .vse-rm-step.active{border-color:var(--vs-accent);background:rgba(184,140,255,.18);color:var(--vs-text)}
+.vs-studio .vse-rm-step.done{border-color:rgba(45,212,191,.4);color:#5eead4}
+.vs-studio .vse-rm-step.locked{opacity:.42;cursor:not-allowed}
+.vs-studio .vse-item-btn.locked,.vs-studio .vse-cat-btn.locked,.vs-studio .vse-gsearch-item.locked{opacity:.48;cursor:not-allowed}
+.vs-studio .vse-theory-ready-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(184,140,255,.1);border:1px solid rgba(184,140,255,.32);margin-top:4px;flex-wrap:wrap}
+.vs-studio .vse-theory-ready-bar span{font-size:12.5px;color:var(--vs-text);font-weight:600}
+.vs-studio .vse-practice-lock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px 18px;border-radius:14px;background:var(--vs-card);border:1px dashed rgba(184,140,255,.4);text-align:center}
+.vs-studio .vse-practice-lock p{margin:0;font-size:13px;color:var(--vs-text-dim);max-width:360px;line-height:1.5}
+.vs-studio .vse-stage-pill-info{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(251,146,60,.14);color:#fb923c;border:1px solid rgba(251,146,60,.3)}
+`;
+
   const CodePlayground = ({ theme: themeProp }) => {
     const theme = useStudioTheme(themeProp);
     useEffect(() => installStudioFx(), []);
@@ -1002,7 +1241,9 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 
     const [activeUid, setActiveUid] = useState(() => window.auth?.currentUser?.uid || null);
     const [userInfo, setUserInfo] = useState({ email: window.auth?.currentUser?.email || '', name: window.auth?.currentUser?.displayName || '' });
-    const [progress, setProgress] = useState({ xp: 0, completed: [], streak: 0 });
+    const [progress, setProgress] = useState(() => loadLocalProgress());
+    const stageState = useMemo(() => computeStageState(progress.completed), [progress.completed]);
+    const [practiceUnlocked, setPracticeUnlocked] = useState(false);
     const cloudReadyRef = useRef(false);
 
     const taRefs = useRef({}), preRefs = useRef({}), gutterRefs = useRef({}), iframeRef = useRef(null);
@@ -1036,7 +1277,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
     useEffect(() => {
       cloudReadyRef.current = false;
       if (!activeUid || !window.db) {
-        setProgress({ xp: 0, completed: [], streak: 0 });
+        setProgress(loadLocalProgress());
         setHintsEnabled(true);
         cloudReadyRef.current = true;
         return;
@@ -1062,6 +1303,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
     }, [activeUid]);
 
     function saveCloud(next) {
+      saveLocalProgress(next);
       const u = window.auth?.currentUser;
       if (!u || !window.db || !cloudReadyRef.current || u.uid !== activeUid) return;
       window.db.collection('users').doc(u.uid).set({
@@ -1103,7 +1345,15 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
       setQuest(q => ({ ...q, ranCode: JSON.stringify(codeRef.current) }));
     }
 
-    async function loadLessonFor(item, forceNew = false) {
+    async function loadLessonFor(item, forceNew = false, bypassLock = false) {
+      if (!item) return;
+      if (!bypassLock) {
+        const lockMsg = stageState.getItemLockReason(item, ui);
+        if (lockMsg) {
+          showToast('🔒 ' + lockMsg);
+          return;
+        }
+      }
       setMode('learn');
       setCatalogOpen(false);
       setGlobalOpen(false);
@@ -1111,14 +1361,16 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
       if (item.category && WEB_DATABASE[item.category]) setSelectedCat(item.category);
       setHintLvl(0);
       setCheckRes(null);
-      setQuest({ read: false, ranCode: '' });
+      const alreadyDone = progress.completed.includes(item.name);
+      setPracticeUnlocked(alreadyDone);
+      setQuest({ read: alreadyDone, ranCode: '' });
       setGenError('');
       if (!forceNew) setMasteryCount(0);
 
       if (!forceNew && lessonCacheRef.current[item.name]) {
-        const cached = lessonCacheRef.current[item.name];
+        const cached = sanitizeLessonForStage(lessonCacheRef.current[item.name], stageState);
         setLesson(cached);
-        applyCode(cached.starter, cached.lang || item.lang || 'html');
+        applyCode(cached.starter, cached.lang || 'html');
         return;
       }
 
@@ -1129,36 +1381,62 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
       setIsGenerating(true);
       setLesson(null);
 
-      const prompt = `Ты — ведущий преподаватель Full-Stack веб-разработки в VS School (Ultimate LMS).
-Ученик выбрал тему из энциклопедии: ${JSON.stringify(item.name)} (язык: ${item.lang || 'html/css/js'}, категория: ${item.category || 'Веб-разработка'}).
-Создай ПОЛНОЦЕННЫЙ, ПОДРОБНЫЙ урок-конспект (чтобы ученик мог записать определение и правила в тетрадь) и практическую задачу для редактора HTML/CSS/JS.
+      const allowCss = stageState.unlockedLangs.includes('css');
+      const allowJs = stageState.unlockedLangs.includes('js');
+      const allowClasses = allowCss && (stageState.doneSet.has('class / id') || item.name === 'class / id' || stageState.cssDone);
+      const masteredList = progress.completed.length ? progress.completed.join(', ') : 'пока нет (ученик только начинает)';
+      const strictRules = !allowCss
+        ? `СТРОГИЕ ПРАВИЛА ЭТАПА 1 (ТОЛЬКО HTML):
+- Ученик изучает ТОЛЬКО чистый HTML. Он ЕЩЁ НЕ ИЗУЧАЛ CSS и JavaScript!
+- КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО использовать CSS-классы, атрибут class="...", атрибут style="...", тег <style>, тег <script>, JavaScript и любые CSS-свойства в starter, solution, syntax, taskDesc и hints.
+- Поля "starter.css" и "starter.js" ОБЯЗАНЫ быть пустыми строками "".
+- Задание должно тренировать ИСКЛЮЧИТЕЛЬНО HTML-теги, используя только текущую тему и уже изученные HTML-теги.`
+        : !allowJs
+        ? `СТРОГИЕ ПРАВИЛА ЭТАПА 2 (HTML + CSS, БЕЗ JAVASCRIPT):
+- Ученик освоил базовый HTML и сейчас изучает CSS. Он ЕЩЁ НЕ ИЗУЧАЛ JavaScript!
+- КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО использовать JavaScript, <script>, onclick и любые JS-обработчики. Поле "starter.js" ОБЯЗАНО быть "".
+${!allowClasses ? '- Ученик ещё НЕ изучал атрибут class! Используй в HTML и CSS ТОЛЬКО селекторы по тегам (h1, p, div, button) БЕЗ атрибута class="..."!' : '- Можно использовать базовые классы class="..." и простые CSS-правила.'}`
+        : `ПРАВИЛА ЭТАПА 3 (HTML + CSS + JAVASCRIPT):
+- Ученик освоил HTML и CSS и изучает JavaScript. Не добавляй сложные фреймворки или непояснённый синтаксис — опирайся на уже изученные темы.`;
+
+      const prompt = `Ты — терпеливый преподаватель поэтапного обучения программированию в VS School (Ultimate LMS).
+Текущий этап ученика: ${stageState.activeStageObj.title.ru}.
+Уже изученные темы ученика: ${masteredList}.
+Новая тема урока: ${JSON.stringify(item.name)} (язык: ${item.lang || 'html'}, категория: ${item.category || 'Основы'}).
+
+${strictRules}
+
+Принцип обучения:
+1. Сначала объясни новую тему максимально простым языком (что это и зачем нужно).
+2. Покажи 2–3 чистых примера ТОЛЬКО с уже изученными конструкциями.
+3. Дай посильное практическое задание строго по этой теме.
+
 Верни ТОЛЬКО чистый валидный JSON без markdown-обёрток:
 {
   "name": "${item.name.replace(/"/g, '\\"')}",
   "enName": "Полное английское название и смысл",
-  "lang": "${item.lang || 'html'}",
-  "difficulty": "${item.diff || 'medium'}",
-  "xp": ${XP_BY_DIFF[item.diff] || 100},
+  "lang": "${allowCss ? (item.lang || 'html') : 'html'}",
+  "difficulty": "${item.diff || 'easy'}",
+  "xp": ${XP_BY_DIFF[item.diff] || 60},
   "def": {
-    "ru": "Подробное определение для тетради (4–6 предложений): что это, как работает в браузере, где применяется в реальных сайтах.",
-    "en": "Detailed textbook definition (4-5 sentences).",
-    "uz": "Дафтарга ёзиш учун батафсил таъриф (4-5 гап)."
+    "ru": "Простое и понятное объяснение (3–5 предложений): что это, зачем нужно и как работает.",
+    "en": "Simple beginner-friendly explanation (3-4 sentences).",
+    "uz": "Содда ва тушунарли тушунтириш (3-4 гап)."
   },
-  "syntax": "2–3 чистых примера синтаксиса (строки через \\n)",
+  "syntax": "2–3 чистых примера синтаксиса БЕЗ незнакомых конструкций (строки через \\n)",
   "params": [
-    ["элемент / атрибут / параметр 1", "подробное объяснение"],
-    ["элемент / атрибут / параметр 2", "подробное объяснение"],
-    ["элемент / атрибут / параметр 3", "подробное объяснение"]
+    ["элемент / атрибут 1", "простое объяснение"],
+    ["элемент / атрибут 2", "простое объяснение"]
   ],
   "remember": {
-    "ru": "Важное правило в тетрадь и главная ошибка новичков.",
+    "ru": "Главное правило и частая ошибка новичков.",
     "en": "Key rule to remember.",
-    "uz": "Дафтарга ёзиш керак бўлган муҳим қоида."
+    "uz": "Муҳим қоида."
   },
   "taskDesc": {
-    "ru": "Чёткое практическое задание (2–3 предложения) во вкладке ${(item.lang || 'html').toUpperCase()}.",
-    "en": "Clear practical coding task.",
-    "uz": "Амалий вазифа."
+    "ru": "Чёткое практическое задание (2–3 предложения) строго по изученным темам во вкладке ${(allowCss ? (item.lang || 'html') : 'html').toUpperCase()}.",
+    "en": "Clear practical coding task using only learned concepts.",
+    "uz": "Ўрганилган мавзулар бўйича амалий вазифа."
   },
   "hints": {
     "ru": ["Подсказка 1", "Подсказка 2", "Подсказка 3 (почти готовый шаблон)"],
@@ -1166,14 +1444,12 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
     "uz": ["Ёрдам 1", "Ёрдам 2", "Ёрдам 3"]
   },
   "starter": {
-    "html": "Стартовый HTML (без решения)",
-    "css": "Стартовый CSS (тёмный фон #141122, светлый текст #f5f0ff, фиолетовый акцент #b88cff)",
-    "js": "Стартовый JS"
+    "html": "Стартовый HTML (без решения и без запрещённых атрибутов)",
+    "css": "${allowCss ? 'Простой стартовый CSS' : ''}",
+    "js": "${allowJs ? 'Стартовый JS' : ''}"
   },
   "solution": {
-    "html": "Эталонный HTML (если lang=html)",
-    "css": "Эталонный CSS (если lang=css)",
-    "js": "Эталонный JS (если lang=js)"
+    "html": "Эталонный HTML (если lang=html)"${allowCss ? ',\n    "css": "Эталонный CSS (если lang=css)"' : ''}${allowJs ? ',\n    "js": "Эталонный JS (если lang=js)"' : ''}
   }
 }`;
 
@@ -1190,11 +1466,11 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
         const parsed = JSON.parse(raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''));
         if (!parsed?.def?.ru || !parsed?.starter) throw new Error('Неполный ответ ИИ');
         if (rid !== reqIdRef.current) return;
-        const normalized = {
+        const normalized = sanitizeLessonForStage({
           ...parsed,
           lang: LANGS.includes(parsed.lang) ? parsed.lang : (item.lang || 'html'),
-          xp: XP_BY_DIFF[parsed.difficulty] || XP_BY_DIFF[item.diff] || 100
-        };
+          xp: XP_BY_DIFF[parsed.difficulty] || XP_BY_DIFF[item.diff] || 60
+        }, stageState);
         lessonCacheRef.current[item.name] = normalized;
         setLesson(normalized);
         applyCode(normalized.starter, normalized.lang);
@@ -1227,12 +1503,16 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
       setCheckRes(null);
       try {
         const cur = codeRef.current;
+        const allowCss = stageState.unlockedLangs.includes('css');
+        const allowJs = stageState.unlockedLangs.includes('js');
         const verifyPrompt = `Ты проверяешь практическое задание ученика в VS School.
-Изучаемая команда: ${lesson.name} (${lesson.lang}).
+Текущий этап ученика: ${stageState.activeStageObj.title.ru}.
+Изучаемая тема: ${lesson.name} (${lesson.lang}).
 Условие: ${lesson.taskDesc?.ru}
 Стартовый код: ${JSON.stringify(lesson.starter?.[lesson.lang] || '')}
+${!allowCss ? 'ВАЖНО: Ученик изучает ТОЛЬКО HTML. НИКОГДА не требуй CSS, классы class="..." или JavaScript!' : ''}
 Код ученика:
-HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
+HTML:\n${cur.html}${allowCss ? `\nCSS:\n${cur.css}` : ''}${allowJs ? `\nJS:\n${cur.js}` : ''}
 Верни ТОЛЬКО JSON: {"ok": true/false, "msg": "Краткий доброжелательный ответ на русском (1-2 предложения)."}`;
         const res = await fetch('https://gemini-proxy-lms.msleaderindustry.workers.dev', {
           method: 'POST',
@@ -1253,28 +1533,52 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
     }
 
     function onLessonSolved(customMsg) {
-      const gained = lesson.xp || 100;
+      const gained = lesson.xp || 60;
       setMasteryCount(m => m + 1);
-      setCheckRes({ ok: true, msg: customMsg || ui(`Отлично! Задание выполнено верно (+${gained} XP).`, `Great job! (+${gained} XP)`, `Ажойиб! (+${gained} XP)`) });
       const already = progress.completed.includes(lesson.name);
+      const nextCompleted = already ? progress.completed : [...progress.completed, lesson.name];
       const next = {
         xp: progress.xp + gained,
-        completed: already ? progress.completed : [...progress.completed, lesson.name],
+        completed: nextCompleted,
         streak: progress.streak + 1
       };
+      const prevStage = computeStageState(progress.completed);
+      const nextStage = computeStageState(nextCompleted);
+      let unlockBanner = '';
+      if (!prevStage.htmlDone && nextStage.htmlDone) {
+        unlockBanner = ui(' 🎉 Этап 1 (HTML) пройден — открыт Этап 2: CSS!', ' 🎉 Stage 1 (HTML) complete — Stage 2: CSS unlocked!', ' 🎉 1-босқич (HTML) тугади — CSS очилди!');
+      } else if (!prevStage.cssDone && nextStage.cssDone) {
+        unlockBanner = ui(' 🎉 Этап 2 (CSS) пройден — открыт Этап 3: JavaScript!', ' 🎉 Stage 2 (CSS) complete — Stage 3: JavaScript unlocked!', ' 🎉 2-босқич (CSS) тугади — JavaScript очилди!');
+      }
+      setCheckRes({ ok: true, msg: (customMsg || ui(`Отлично! Тема освоена (+${gained} XP).`, `Great job! (+${gained} XP)`, `Ажойиб! (+${gained} XP)`)) + unlockBanner });
       setProgress(next);
       saveCloud(next);
-      showToast(`+${gained} XP`);
+      showToast(unlockBanner ? unlockBanner.trim() : `+${gained} XP`);
     }
 
     function stepCommand(delta) {
-      const idx = ALL_ITEMS.findIndex(x => x.name === activeItem.name);
-      const nextIdx = (idx + delta + ALL_ITEMS.length) % ALL_ITEMS.length;
-      loadLessonFor(ALL_ITEMS[nextIdx], false);
+      const coreIdx = CORE_TOPIC_ORDER.indexOf(activeItem?.name);
+      if (coreIdx >= 0) {
+        const targetIdx = coreIdx + delta;
+        if (targetIdx >= 0 && targetIdx < CORE_TOPIC_ORDER.length) {
+          const targetItem = ITEM_MAP[CORE_TOPIC_ORDER[targetIdx].toLowerCase()];
+          if (targetItem) {
+            loadLessonFor(targetItem, false);
+            return;
+          }
+        }
+      }
+      const unlockedPool = ALL_ITEMS.filter(x => stageState.isItemUnlocked(x));
+      if (!unlockedPool.length) return;
+      const idx = unlockedPool.findIndex(x => x.name === activeItem?.name);
+      const nextIdx = idx < 0 ? 0 : (idx + delta + unlockedPool.length) % unlockedPool.length;
+      loadLessonFor(unlockedPool[nextIdx], false);
     }
 
     function randomCommand() {
-      const pick = ALL_ITEMS[Math.floor(Math.random() * ALL_ITEMS.length)];
+      const unlockedPool = ALL_ITEMS.filter(x => stageState.isItemUnlocked(x));
+      if (!unlockedPool.length) return;
+      const pick = unlockedPool[Math.floor(Math.random() * unlockedPool.length)];
       loadLessonFor(pick, false);
     }
 
@@ -1283,10 +1587,19 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
       const q = (explicitQ !== undefined ? explicitQ : customCmd).trim();
       if (!q || isGenerating) return;
       const found = ITEM_MAP[q.toLowerCase()] || ALL_ITEMS.find(x => x.name.toLowerCase().includes(q.toLowerCase()));
-      if (found) loadLessonFor(found, false);
-      else {
+      if (found) {
+        loadLessonFor(found, false);
+      } else {
         const guessLang = q.startsWith('<') ? 'html' : (q.includes(':') || q.includes('-')) && !q.includes('(') ? 'css' : 'js';
-        loadLessonFor({ name: q, lang: guessLang, diff: 'medium', short: 'Урок ИИ', category: 'Магия ИИ' }, true);
+        if (!stageState.unlockedLangs.includes(guessLang)) {
+          showToast('🔒 ' + ui(
+            `Тема относится к ${guessLang.toUpperCase()}. Сначала заверши текущий этап (${stageState.activeStageObj.title.ru})!`,
+            `This belongs to ${guessLang.toUpperCase()}. Complete your current stage first!`,
+            `Бу мавзу ${guessLang.toUpperCase()} га тегишли. Аввал жорий босқични тугатинг!`
+          ));
+          return;
+        }
+        loadLessonFor({ name: q, lang: guessLang, diff: 'easy', short: 'Урок ИИ', category: 'Магия ИИ' }, true, true);
       }
       setCustomCmd('');
       setGlobalQ('');
@@ -1379,7 +1692,7 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
     };
 
     return React.createElement("section", { className: `vs-studio theme-${theme}`, "aria-label": "VS School Encyclopedia" },
-      React.createElement("style", null, VS_STYLES + VS_FX + VS_FX2 + VS_FX3 + VS_FX4 + VS_FX5),
+      React.createElement("style", null, VS_STYLES + VS_FX + VS_FX2 + VS_FX3 + VS_FX4 + VS_FX5 + VS_STAGE_CSS),
 
       /* HERO HEADER */
       React.createElement("header", { className: "vse-hero" },
@@ -1475,17 +1788,20 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
           globalQ && React.createElement("button", { type: "button", className: "vse-gsearch-clear", onClick: () => setGlobalQ('') },
             React.createElement(SIcon, { name: "x", size: 14 })),
           globalOpen && globalQ.trim() && React.createElement("div", { className: "vse-gsearch-drop" },
-            globalMatches.length ? globalMatches.map(m => React.createElement("button", {
-              key: m.name, type: "button", className: "vse-gsearch-item",
-              onMouseDown: () => { loadLessonFor(m, false); setGlobalQ(''); }
-            },
-              React.createElement("span", { style: { display: 'flex', alignItems: 'center', gap: 8 } },
-                React.createElement("span", { className: `vse-dot ${m.diff}` }),
-                React.createElement("b", { style: { fontFamily: 'Consolas,monospace', color: 'var(--vs-accent)' } }, m.name),
-                React.createElement("span", { style: { color: 'var(--vs-text-dim)' } }, m.short)
-              ),
-              React.createElement("span", { style: { fontSize: 10, fontWeight: 800, color: 'var(--vs-text-dim2)' } }, m.lang.toUpperCase())
-            )) : React.createElement("button", {
+            globalMatches.length ? globalMatches.map(m => {
+              const locked = !stageState.isItemUnlocked(m);
+              return React.createElement("button", {
+                key: m.name, type: "button", className: `vse-gsearch-item ${locked ? 'locked' : ''}`,
+                onMouseDown: () => { loadLessonFor(m, false); if (!locked) setGlobalQ(''); }
+              },
+                React.createElement("span", { style: { display: 'flex', alignItems: 'center', gap: 8 } },
+                  locked ? React.createElement(SIcon, { name: "lock", size: 12, style: { color: 'var(--vs-text-dim2)' } }) : React.createElement("span", { className: `vse-dot ${m.diff}` }),
+                  React.createElement("b", { style: { fontFamily: 'Consolas,monospace', color: 'var(--vs-accent)' } }, m.name),
+                  React.createElement("span", { style: { color: 'var(--vs-text-dim)' } }, m.short)
+                ),
+                React.createElement("span", { style: { fontSize: 10, fontWeight: 800, color: 'var(--vs-text-dim2)' } }, m.lang.toUpperCase())
+              );
+            }) : React.createElement("button", {
               type: "button", className: "vse-gsearch-item",
               onMouseDown: () => handleCustomGenerate(null, globalQ)
             }, React.createElement(SIcon, { name: "sparkles", size: 14, style: { color: 'var(--vs-accent)' } }), ui(`Создать ИИ-урок по «${globalQ}»`, `Generate AI lesson for "${globalQ}"`, `«${globalQ}» учун ИИ-дарс яратиш`))
@@ -1567,14 +1883,21 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
                 catItems.map(item => {
                   const isDone = progress.completed.includes(item.name);
                   const isAct = activeItem?.name === item.name;
+                  const lockReason = stageState.getItemLockReason(item, ui);
+                  const isLocked = !!lockReason;
                   return React.createElement("button", {
                     key: item.name, type: "button",
-                    className: `vse-item-btn ${isAct ? 'active' : ''} ${isDone ? 'done' : ''}`,
+                    title: lockReason || item.short,
+                    className: `vse-item-btn ${isAct ? 'active' : ''} ${isDone ? 'done' : ''} ${isLocked ? 'locked' : ''}`,
                     onClick: () => loadLessonFor(item, false)
                   },
                     React.createElement("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: 6 } },
                       React.createElement("span", { className: "vse-item-code" }, item.name),
-                      isDone ? React.createElement("span", { className: "vsx-done" }, React.createElement(SIcon, { name: "check", size: 12 })) : React.createElement("span", { className: `vse-dot ${item.diff}` })
+                      isDone
+                        ? React.createElement("span", { className: "vsx-done" }, React.createElement(SIcon, { name: "check", size: 12 }))
+                        : isLocked
+                          ? React.createElement(SIcon, { name: "lock", size: 12, style: { color: 'var(--vs-text-dim2)' } })
+                          : React.createElement("span", { className: `vse-dot ${item.diff}` })
                     ),
                     React.createElement("span", { className: "vse-item-short" }, item.short)
                   );
@@ -1587,6 +1910,67 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
 
       /* MAIN CONTENT AREA */
       React.createElement("div", { className: "vse-body" },
+        mode === 'learn' && React.createElement("div", { className: "vse-roadmap" },
+          React.createElement("div", { className: "vse-rm-top" },
+            React.createElement("div", { className: "vse-rm-stages" },
+              stageState.stages.map(st => {
+                const unlocked = stageState.isStageUnlocked(st.id);
+                const isCur = stageState.currentStage === st.id;
+                return React.createElement("button", {
+                  key: st.id, type: "button",
+                  className: `vse-rm-stage ${isCur ? 'active' : ''} ${st.completed ? 'done' : ''} ${!unlocked ? 'locked' : ''}`,
+                  style: { '--st-c': st.accent },
+                  onClick: () => {
+                    if (!unlocked) {
+                      const prev = stageState.stages[st.num - 2];
+                      showToast('🔒 ' + ui(
+                        `Сначала заверши ${prev.title.ru} (${prev.doneCount}/${prev.total})`,
+                        `Finish ${prev.title.en} (${prev.doneCount}/${prev.total}) first`,
+                        `Аввал ${prev.title.uz} (${prev.doneCount}/${prev.total}) ни тугатинг`
+                      ));
+                      return;
+                    }
+                    const nextT = st.topics.find(t => !stageState.doneSet.has(t)) || st.topics[0];
+                    const it = ITEM_MAP[nextT.toLowerCase()];
+                    if (it) loadLessonFor(it, false);
+                  }
+                },
+                  React.createElement("span", { className: "vse-rm-dot" },
+                    st.completed ? React.createElement(SIcon, { name: "check", size: 12 })
+                      : !unlocked ? React.createElement(SIcon, { name: "lock", size: 11 })
+                        : st.num
+                  ),
+                  React.createElement("span", { className: "vse-rm-meta" },
+                    React.createElement("span", null, st.title[lang] || st.title.ru),
+                    React.createElement("small", null, `${st.doneCount}/${st.total} · ${st.subtitle[lang] || st.subtitle.ru}`)
+                  )
+                );
+              })
+            ),
+            React.createElement("button", {
+              type: "button", className: "vs-btn vs-btn-sm vs-primary",
+              onClick: () => loadLessonFor(stageState.nextCoreItem, false)
+            }, React.createElement(SIcon, { name: "play", size: 12 }), ui(`Следующий шаг: ${stageState.nextCoreItem?.name}`, `Next step: ${stageState.nextCoreItem?.name}`, `Кейинги қадам: ${stageState.nextCoreItem?.name}`))
+          ),
+          React.createElement("div", { className: "vse-rm-steps" },
+            stageState.activeStageObj.topics.map((tName, idx) => {
+              const it = ITEM_MAP[tName.toLowerCase()];
+              const done = stageState.doneSet.has(tName);
+              const act = activeItem?.name === tName;
+              const unlocked = it ? stageState.isItemUnlocked(it) : false;
+              return React.createElement("button", {
+                key: tName, type: "button",
+                className: `vse-rm-step ${act ? 'active' : ''} ${done ? 'done' : ''} ${!unlocked ? 'locked' : ''}`,
+                onClick: () => it && loadLessonFor(it, false)
+              },
+                done ? React.createElement(SIcon, { name: "check", size: 11 })
+                  : !unlocked ? React.createElement(SIcon, { name: "lock", size: 10 })
+                    : React.createElement("span", null, `${idx + 1}.`),
+                React.createElement("span", null, tName)
+              );
+            })
+          )
+        ),
         mode === 'learn' ? (
           isGenerating ? React.createElement("div", { className: "vse-skel" },
             React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 10, color: 'var(--vs-accent)', fontWeight: 700, fontSize: 14 } },
@@ -1671,7 +2055,21 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
                   onCopyLine: line => { navigator.clipboard?.writeText(line); showToast(ui('Строка скопирована', 'Line copied', 'Қатор нусхаланди')); }
                 }),
                 Array.isArray(lesson.params) && lesson.params.length > 0 && React.createElement(ParamsList, { params: lesson.params, ui }),
-                lesson.remember && React.createElement(NoteCard, { text: tText(lesson.remember), ui })
+                lesson.remember && React.createElement(NoteCard, { text: tText(lesson.remember), ui }),
+                !practiceUnlocked && React.createElement("div", { className: "vse-theory-ready-bar" },
+                  React.createElement("span", null, ui('Шаг 1 из 2: прочитал объяснение и разобрал пример?', 'Step 1 of 2: read the explanation & example?', '1/2-қадам: тушунтириш ва мисолни ўқидингизми?')),
+                  React.createElement("button", {
+                    type: "button", className: "vs-btn vs-btn-sm vs-primary",
+                    onClick: () => {
+                      setPracticeUnlocked(true);
+                      setQuest(q => ({ ...q, read: true }));
+                      setTimeout(() => {
+                        const ta = Array.from(document.querySelectorAll('.vs-studio .vs-code-ta')).find(t => t.offsetParent !== null);
+                        if (ta) { ta.focus(); if (ta.scrollIntoView) ta.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+                      }, 60);
+                    }
+                  }, ui('Понятно — перейти к практике', 'Got it — start practice', 'Тушунарли — амалиётга ўтиш'), React.createElement(SIcon, { name: "arrowRight", size: 13 }))
+                )
               ),
 
               /* RIGHT: LIVE CODE PRACTICE + PREVIEW + CONSOLE */
@@ -1691,14 +2089,28 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
                 ),
                 React.createElement(TaskBox, { text: tText(lesson.taskDesc), ui, xp: lesson.xp }),
 
-                React.createElement("div", { className: "vse-studio-box" },
+                !practiceUnlocked ? React.createElement("div", { className: "vse-practice-lock" },
+                  React.createElement(SIcon, { name: "book", size: 28, style: { color: 'var(--vs-accent)' } }),
+                  React.createElement("strong", null, ui('Сначала изучи теорию и пример слева', 'Read the explanation & example first', 'Аввал чапдаги назария ва мисолни ўқинг')),
+                  React.createElement("p", null, ui('Мы изучаем код шаг за шагом: сначала разбери, как работает новая конструкция, а затем нажми кнопку ниже, чтобы открыть редактор.', 'We learn step by step: understand the new construct first, then open the code editor.', 'Қадамма-қадам ўрганамиз: аввал янги тегни тушуниб олинг, сўнг редакторни очинг.')),
+                  React.createElement("button", {
+                    type: "button", className: "vs-btn vs-primary",
+                    onClick: () => { setPracticeUnlocked(true); setQuest(q => ({ ...q, read: true })); }
+                  }, ui('Открыть редактор и выполнить задание', 'Open editor & start practice', 'Редакторни очиш'), React.createElement(SIcon, { name: "arrowRight", size: 14 }))
+                ) : React.createElement("div", { className: "vse-studio-box" },
                   React.createElement("div", { className: "vse-tabs-bar" },
                     React.createElement("div", { className: "vse-file-tabs" },
-                      LANGS.map(l => React.createElement("button", {
+                      stageState.unlockedLangs.map(l => React.createElement("button", {
                         key: l, type: "button",
                         className: `vse-file-tab ${activeTab === l ? 'active' : ''}`,
                         onClick: () => setActiveTab(l)
-                      }, React.createElement("span", { className: "vse-file-dot", style: { background: LANG_META[l].accent } }), LANG_META[l].short))
+                      }, React.createElement("span", { className: "vse-file-dot", style: { background: LANG_META[l].accent } }), LANG_META[l].short)),
+                      stageState.unlockedLangs.length < 3 && React.createElement("span", { className: "vse-stage-pill-info" },
+                        React.createElement(SIcon, { name: "lock", size: 11 }),
+                        stageState.unlockedLangs.length === 1
+                          ? ui('Только HTML (CSS откроется на Этапе 2)', 'HTML only (CSS unlocks in Stage 2)', 'Фақат HTML (CSS 2-босқичда очилади)')
+                          : ui('HTML + CSS (JS откроется на Этапе 3)', 'HTML + CSS (JS unlocks in Stage 3)', 'HTML + CSS (JS 3-босқичда очилади)')
+                      )
                     ),
                     React.createElement("div", { style: { display: 'flex', gap: 5, alignItems: 'center' } },
                       [['code', 'Код'], ['split', 'Рядом'], ['preview', 'Сайт']].map(([vId, lbl]) => React.createElement("button", {
@@ -1711,7 +2123,7 @@ HTML:\n${cur.html}\nCSS:\n${cur.css}\nJS:\n${cur.js}
                   ),
                   React.createElement("div", { className: `vse-ed-grid view-${edView}` },
                     edView !== 'preview' && React.createElement("div", { className: "vse-ed-wrap" },
-                      LANGS.map(l => React.createElement(EditorPane, {
+                      stageState.unlockedLangs.map(l => React.createElement(EditorPane, {
                         key: l, lang: l, value: code[l], isActive: activeTab === l,
                         onChange: v => updateEditor(l, v),
                         onKeyDown: e => handleKeyDown(e, l),
