@@ -3695,6 +3695,30 @@ window.reportLmsError?.(error, {"section":"hotkeys","source":"12_hotkeys.js","li
     }, []);
     return allowed;
   }
+
+  const WIDE_CSS = `
+div:has(> .hx){width:100%!important;max-width:min(1600px,calc(100vw - 112px))!important;margin-left:auto!important;margin-right:auto!important}
+.hx{width:100%!important;max-width:1600px!important;margin-left:auto!important;margin-right:auto!important}
+.hx-unified{max-width:100%!important}
+@media (min-width:1080px){
+  .hx .hx-shell{padding:36px 44px}
+}
+@container (min-width:960px){
+  .hx .hx-hero{grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr);gap:40px;margin:16px 0 36px}
+  .hx .hx-hero p{max-width:620px;font-size:15px}
+  .hx .hx-key-art{width:270px;margin-left:auto;margin-right:36px;transform:scale(1.12);transform-origin:center}
+  .hx .hx-bank-grid{gap:16px}
+  .hx .hx-bank{padding:20px 22px}
+  .hx .hx-theory-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .hx .hx-task h3{max-width:880px}
+  .hx .hx-context{max-width:760px}
+}
+@media (max-width:900px){
+  div:has(> .hx){max-width:100%!important}
+  .hx{max-width:100%!important}
+}
+`;
+
   function HotkeyTrainer({
     theme
   } = {}) {
@@ -3760,7 +3784,7 @@ window.reportLmsError?.(error, {"section":"hotkeys","source":"12_hotkeys.js","li
         style.id = 'hotkey-trainer-v5-styles';
         document.head.appendChild(style);
       }
-      style.textContent = CSS + ASSIGN_CSS;
+      style.textContent = CSS + ASSIGN_CSS + WIDE_CSS;
       return () => {
         alive.current = false;
         ++requestVersion.current;
