@@ -943,14 +943,42 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 .vs-studio .vsx-attn{animation:vsx-attn .8s ease-in-out 2!important}
 
 /* ---- terminal (theme-aware, one-shot lines + equalizer) ---- */
-.vs-studio .vsx-term{flex:1;min-height:92px;display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:13px;border:1px solid var(--vs-border);background:var(--vs-bg-deep);font:11.5px/1.6 'Cascadia Code',Consolas,monospace;color:var(--vs-text-dim);overflow:hidden}
-.vs-studio .vsx-tl{animation:vsx-term .5s ease-out backwards;animation-delay:calc(var(--i,0) * .3s)}
+.vs-studio .vsx-term{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;padding:12px 14px 11px;border-radius:14px;border:1px solid var(--vs-border);background:var(--vs-bg-deep);font:11.5px/1.6 'Cascadia Code',Consolas,monospace;color:var(--vs-text-dim);overflow:hidden}
+.vs-studio .vsx-term-top{display:flex;align-items:center;gap:6px;padding-bottom:8px;margin-bottom:4px;border-bottom:1px dashed var(--vs-border)}
+.vs-studio .vsx-term-top i{width:7px;height:7px;border-radius:50%;background:#fb7185}
+.vs-studio .vsx-term-top i:nth-child(2){background:#fbbf24}
+.vs-studio .vsx-term-top i:nth-child(3){background:#2dd4bf}
+.vs-studio .vsx-term-top span{margin-left:4px;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--vs-text-dim2)}
+.vs-studio .vsx-term-top b{margin-left:auto;font-size:10px;font-weight:800;color:var(--vs-mint);padding:2px 7px;border-radius:99px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.3)}
+.vs-studio .vsx-tl{animation:vsx-term .5s ease-out backwards;animation-delay:calc(var(--i,0) * .25s)}
 .vs-studio .vsx-tl b{color:var(--vs-mint);font-weight:700}
 .vs-studio .vsx-tl.ok{color:var(--vs-mint);font-weight:700}
 .vs-studio .vsx-tl.bad{color:var(--vs-rose);font-weight:700}
 .vs-studio .vsx-tl.last::after{content:"";display:inline-block;width:7px;height:13px;margin-left:5px;vertical-align:-2px;background:var(--vs-accent);animation:vsfx-blink 1s steps(1) infinite}
-.vs-studio .vsx-wave{margin-top:auto;display:flex;align-items:flex-end;gap:3px;height:34px;padding-top:10px}
-.vs-studio .vsx-wave i{flex:1;max-width:9px;height:100%;border-radius:3px;background:linear-gradient(180deg,var(--vs-accent),var(--vs-mint));opacity:.6;transform-origin:bottom;animation:vsx-wave 1.7s ease-in-out infinite;animation-delay:calc(var(--i,0) * 70ms)}
+.vs-studio .vsx-wave{margin-top:8px;display:flex;align-items:flex-end;gap:3px;height:22px;padding-top:4px}
+.vs-studio .vsx-wave i{flex:1;max-width:10px;height:100%;border-radius:3px;background:linear-gradient(180deg,var(--vs-accent),var(--vs-mint));opacity:.65;transform-origin:bottom;animation:vsx-wave 1.7s ease-in-out infinite;animation-delay:calc(var(--i,0) * 65ms)}
+
+/* ---- section roadmap & stage cheatsheet cards inside quest ---- */
+.vs-studio .vsx-sec-map{display:flex;flex-direction:column;gap:10px;padding:13px 14px;border-radius:14px;border:1px solid var(--vs-border);background:var(--vs-panel)}
+.vs-studio .vsx-sec-map-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.vs-studio .vsx-sec-map-title{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;color:var(--vs-text)}
+.vs-studio .vsx-sec-map-title svg{color:var(--vs-accent)}
+.vs-studio .vsx-sec-map-cnt{font:800 10.5px Consolas,monospace;color:var(--vs-mint);padding:2px 8px;border-radius:99px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.35)}
+.vs-studio .vsx-sec-bar{height:4px;border-radius:99px;background:var(--vs-card);overflow:hidden}
+.vs-studio .vsx-sec-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--vs-accent),var(--vs-mint));transition:width .5s cubic-bezier(.16,1,.3,1)}
+.vs-studio .vsx-sec-chips{display:flex;flex-wrap:wrap;gap:6px}
+.vs-studio .vsx-chip-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:9px;border:1px solid var(--vs-border);background:var(--vs-bg-deep);color:var(--vs-text-dim);font:700 11px 'Cascadia Code',Consolas,monospace;transition:all .18s ease}
+.vs-studio .vsx-chip-btn:hover:not(.locked){border-color:var(--vs-accent);color:var(--vs-text);transform:translateY(-1px)}
+.vs-studio .vsx-chip-btn.cur{border-color:var(--vs-accent);background:var(--vs-glow);color:var(--vs-text);box-shadow:0 4px 14px -6px var(--vs-accent)}
+.vs-studio .vsx-chip-btn.done{border-color:rgba(45,212,191,.45);background:rgba(45,212,191,.1);color:var(--vs-mint)}
+.vs-studio .vsx-chip-btn.locked{opacity:.48;cursor:not-allowed}
+
+.vs-studio .vsx-cheat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vs-studio .vsx-cheat-item{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;border:1px solid var(--vs-border);background:var(--vs-panel);transition:border-color .2s,transform .2s}
+.vs-studio .vsx-cheat-item:hover{border-color:var(--vs-border-hi);transform:translateY(-1px)}
+.vs-studio .vsx-cheat-item code{font:700 11px 'Cascadia Code',Consolas,monospace;color:var(--vs-accent)}
+.vs-studio .vsx-cheat-item span{font-size:11px;line-height:1.45;color:var(--vs-text-dim)}
+@media(max-width:540px){.vs-studio .vsx-cheat{grid-template-columns:1fr}}
 
 /* ---- profile card ---- */
 .vs-studio .vsx-pc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:18px;padding:22px 24px;border:1px solid var(--vs-border);border-radius:20px;background:linear-gradient(135deg,var(--vs-glow),transparent 55%),var(--vs-panel);box-shadow:0 20px 50px -28px var(--vs-accent)}
@@ -2005,11 +2033,71 @@ HTML:\n${cur.html}${allowCss ? `\nCSS:\n${cur.css}` : ''}${allowJs ? `\nJS:\n${c
                       React.createElement("span", null, `${Math.min(masteryCount, REQUIRED_MASTERY)}/${REQUIRED_MASTERY}`)
                     ),
                     React.createElement("div", { className: "vsx-term" },
+                      React.createElement("div", { className: "vsx-term-top" },
+                        React.createElement("i", null), React.createElement("i", null), React.createElement("i", null),
+                        React.createElement("span", null, "TERMINAL"),
+                        React.createElement("b", null, `${learningState.currentStage.toUpperCase()} · LIVE`)
+                      ),
                       React.createElement("div", { className: "vsx-tl", style: { '--i': 0 } }, React.createElement("b", null, "$ "), `${ui('урок загружен', 'lesson loaded', 'дарс юкланди')}: ${lesson.name}`),
                       React.createElement("div", { className: "vsx-tl", style: { '--i': 1 } }, React.createElement("b", null, "$ "), ui('предпросмотр готов', 'live preview ready', 'натижа тайёр')),
                       React.createElement("div", { key: lastLine[0], className: `vsx-tl last ${lastLine[1]}`, style: { '--i': 2 } }, React.createElement("b", null, "$ "), lastLine[0]),
-                      React.createElement("div", { className: "vsx-wave", "aria-hidden": "true" }, Array.from({ length: 30 }, (_, n) => React.createElement("i", { key: n, style: { '--i': n } })))
-                    )
+                      React.createElement("div", { className: "vsx-wave", "aria-hidden": "true" }, Array.from({ length: 32 }, (_, n) => React.createElement("i", { key: n, style: { '--i': n } })))
+                    ),
+                    (() => {
+                      const catName = activeItem?.category || categories[0];
+                      const catList = (WEB_DATABASE[catName] || []).map(([n, l, d, sh]) => ({ name: n, lang: l, diff: d, short: sh, category: catName }));
+                      const doneInCat = catList.filter(x => progress.completed.includes(x.name)).length;
+                      const catPct = Math.round((doneInCat / Math.max(1, catList.length)) * 100);
+                      const curIdx = Math.max(0, catList.findIndex(x => x.name === activeItem?.name));
+                      const startIdx = Math.max(0, Math.min(curIdx - 2, Math.max(0, catList.length - 8)));
+                      const slice = catList.slice(startIdx, startIdx + 8);
+                      const stageTips = learningState.currentStage === 'html' ? [
+                        ['<тег>...</тег>', ui('Всегда закрывай парные теги со слешем', 'Always close paired tags with a slash', 'Жуфт тегларни доим слеш билан ёпинг')],
+                        ['<h1> → <h2> → <h3>', ui('Соблюдай порядок уровней заголовков', 'Keep heading levels in logical order', 'Сарлавҳа даражаларини тартибда сақланг')],
+                        ['атрибут="значение"', ui('Значения атрибутов пиши в кавычках', 'Always wrap attribute values in quotes', 'Атрибут қийматларини қўштирноққа олинг')],
+                        ['Этап 1 · HTML', ui('Сейчас только чистый HTML — без CSS и JS', 'Pure HTML only — CSS & JS unlock next', 'Ҳозир фақат тоза HTML — CSS ва JS кейин')]
+                      ] : learningState.currentStage === 'css' ? [
+                        ['селектор { ... }', ui('Выбери элемент и задай свойства в скобках', 'Pick an element and write rules in braces', 'Элементни танлаб, қоидаларни қавсда ёзинг')],
+                        ['свойство: значение;', ui('Ставь двоеточие и точку с запятой', 'Use a colon and end lines with a semicolon', 'Икки нуқта ва нуқтали вергул қўйинг')],
+                        ['padding / margin', ui('padding — внутри, margin — снаружи блока', 'padding is inside, margin is outside', 'padding — ичкаридан, margin — ташқаридан')],
+                        ['Этап 2 · CSS', ui('Оформляй HTML-теги без JavaScript', 'Style HTML elements before JavaScript', 'JavaScript сиз HTML элементларини безанг')]
+                      ] : [
+                        ['const / let', ui('Используй const по умолчанию, let — если меняется', 'Use const by default, let when reassigned', 'Асосан const, ўзгарса let ишлатинг')],
+                        ['console.log()', ui('Проверяй значения переменных в консоли', 'Inspect values in the JS console', 'Қийматларни консолда текширинг')],
+                        ['querySelector()', ui('Находи элементы страницы по CSS-селектору', 'Find DOM elements via CSS selector', 'Элементларни CSS-селектор орқали топинг')],
+                        ['addEventListener()', ui('Реагируй на клики и ввод пользователя', 'Respond to clicks and user input', 'Клик ва фойдаланувчи амалларига жавоб беринг')]
+                      ];
+                      return React.createElement(React.Fragment, null,
+                        React.createElement("div", { className: "vsx-sec-map" },
+                          React.createElement("div", { className: "vsx-sec-map-head" },
+                            React.createElement("span", { className: "vsx-sec-map-title" },
+                              React.createElement(SIcon, { name: "layers", size: 13 }),
+                              catName
+                            ),
+                            React.createElement("span", { className: "vsx-sec-map-cnt" }, `${doneInCat} / ${catList.length} · ${catPct}%`)
+                          ),
+                          React.createElement("div", { className: "vsx-sec-bar" }, React.createElement("i", { style: { width: `${catPct}%` } })),
+                          React.createElement("div", { className: "vsx-sec-chips" },
+                            slice.map(it => {
+                              const isDone = progress.completed.includes(it.name);
+                              const isCur = activeItem?.name === it.name;
+                              const isLocked = !learningState.isUnlocked(it);
+                              return React.createElement("button", {
+                                key: it.name, type: "button",
+                                className: `vsx-chip-btn ${isCur ? 'cur' : ''} ${isDone ? 'done' : ''} ${isLocked ? 'locked' : ''}`,
+                                onClick: () => loadLessonFor(it, false)
+                              }, isDone ? '✓ ' : isLocked ? '🔒 ' : '', it.name);
+                            })
+                          )
+                        ),
+                        React.createElement("div", { className: "vsx-cheat" },
+                          stageTips.map(([k, desc], idx) => React.createElement("div", { key: idx, className: "vsx-cheat-item" },
+                            React.createElement("code", null, k),
+                            React.createElement("span", null, desc)
+                          ))
+                        )
+                      );
+                    })()
                   );
                 })()
               )
